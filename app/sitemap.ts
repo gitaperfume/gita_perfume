@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { href, locales } from "@/lib/i18n";
 import { guides } from "@/lib/guides";
-import { categories, products, sizePages } from "@/lib/products";
+import { categories, sizePages } from "@/lib/products";
 import { site } from "@/lib/site";
 
 export const dynamic = "force-static";
@@ -23,7 +23,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...guides.map((g) => [`/panduan/${g.slug}`, "monthly", 0.7, new Date(`${g.updated}T00:00:00Z`)] as Entry),
     ...categories.map((c) => [`/catalog/${c.slug}`, "weekly", 0.8] as Entry),
     ...sizePages.map((s) => [`/catalog/${s.slug}`, "weekly", 0.8] as Entry),
-    ...products.map((p) => [`/products/${p.slug}`, "monthly", 0.7] as Entry),
   ];
   return pages.flatMap(([path, changeFrequency, priority, lastModified]) =>
     locales.map((lang) => ({
