@@ -1,5 +1,5 @@
 // Catalog data from the client's catalog "Katalog Gita Parfum, Oktober 2026" (PDF).
-// Photos: public/images/products/<slug>.jpg (cut from the same PDF).
+// Photos: public/images/products/<slug>.jpg (cut from the same PDF). Products are shown as cards only (no page per product).
 // In Phase 2 this moves to a CMS / database (dynamic catalog).
 export type Shape =
   | "round"
@@ -421,6 +421,16 @@ export const getCategories = (lang: Lang) => (lang === "id" ? categoriesId : cat
 export const getProducts = (lang: Lang) => (lang === "id" ? productsId : productsEn);
 export const getCategory = (slug: string, lang: Lang) => getCategories(lang).find((c) => c.slug === slug);
 export const getProduct = (slug: string, lang: Lang) => getProducts(lang).find((p) => p.slug === slug);
+
+/**
+ * Products have no page of their own (client's request, 2026-11-30): the catalog, category and size pages
+ * are the pages Google indexes. Old /products/<slug> links redirect here, to the product's card on its
+ * category page (see middleware.ts).
+ */
+export const productCardPath = (slug: string) => {
+  const p = productsEn.find((x) => x.slug === slug);
+  return p ? `/catalog/${p.category}#${p.slug}` : "/catalog";
+};
 export const productsIn = (cat: string, lang: Lang) => getProducts(lang).filter((p) => p.category === cat);
 
 /** Language-neutral lists (slugs only), for static params and the sitemap. */
@@ -439,9 +449,6 @@ export function kindOf(p: Product, lang: Lang) {
 
 /** Sizes written the way people search them: "30ml, 50ml, 100ml". */
 export const sizesShort = (p: Product) => p.sizes.map((s) => s.replace(" ", "")).join(", ");
-
-/** Search title for a product page, e.g. "ADG Doff, Botol Spray Parfum 30ml, 50ml, 100ml". */
-export const productTitle = (p: Product, lang: Lang) => `${p.name}, ${kindOf(p, lang)} ${sizesShort(p)}`;
 
 /** Photo alt text, e.g. "ADG Doff, botol spray parfum kaca 30ml, 50ml, 100ml". */
 export function productAlt(p: Product, lang: Lang) {
