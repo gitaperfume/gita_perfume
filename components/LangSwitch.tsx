@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LOCALE_COOKIE, langLabel, locales, type Lang } from "@/lib/i18n";
+import { langLabel, locales, rememberLang, type Lang } from "@/lib/i18n";
 
 /**
  * ID | EN switch. Each option is a plain link to the same page in the other language (crawlable),
@@ -11,9 +11,6 @@ import { LOCALE_COOKIE, langLabel, locales, type Lang } from "@/lib/i18n";
 export default function LangSwitch({ lang, label }: { lang: Lang; label: string }) {
   const pathname = usePathname() || `/${lang}`;
   const rest = pathname.replace(/^\/(id|en)(?=\/|$)/, "");
-  const remember = (l: Lang) => {
-    document.cookie = `${LOCALE_COOKIE}=${l}; path=/; max-age=31536000; samesite=lax`;
-  };
   return (
     <nav className="lang-switch" aria-label={label}>
       {locales.map((l) =>
@@ -30,7 +27,7 @@ export default function LangSwitch({ lang, label }: { lang: Lang; label: string 
             className="lang-opt"
             title={langLabel[l].name}
             aria-label={langLabel[l].name}
-            onClick={() => remember(l)}
+            onClick={() => rememberLang(l)}
           >
             {langLabel[l].short}
           </Link>

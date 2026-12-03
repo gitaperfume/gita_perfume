@@ -63,3 +63,8 @@ export function langFromAcceptLanguage(header: string | null | undefined): Lang 
   }
   return defaultLocale;
 }
+
+/** Remembers a language picked with the switch (browser only), so "/" opens in it next time. */
+export function rememberLang(lang: Lang) {
+  document.cookie = `${LOCALE_COOKIE}=${lang}; path=/; max-age=31536000; samesite=lax`;
+}

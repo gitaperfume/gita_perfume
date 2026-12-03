@@ -1,5 +1,5 @@
-import { describe, expect, it } from "vitest";
-import { alternates, href, isLang, langFromAcceptLanguage } from "./i18n";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { alternates, href, isLang, langFromAcceptLanguage, rememberLang } from "./i18n";
 
 describe("isLang", () => {
   it("accepts only the site languages", () => {
@@ -47,5 +47,16 @@ describe("langFromAcceptLanguage", () => {
     ["en;q=0,id;q=0.5", "id"],
   ])("%j -> %s", (header, expected) => {
     expect(langFromAcceptLanguage(header)).toBe(expected);
+  });
+});
+
+describe("rememberLang", () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("writes the NEXT_LOCALE cookie for a year", () => {
+    const doc = { cookie: "" };
+    vi.stubGlobal("document", doc);
+    rememberLang("en");
+    expect(doc.cookie).toBe("NEXT_LOCALE=en; path=/; max-age=31536000; samesite=lax");
   });
 });
