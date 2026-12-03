@@ -1,6 +1,6 @@
 // Languages of the site. Every page lives under /id/... (Indonesian) and /en/... (English).
-// Visitors who open "/" or an old unprefixed link are sent to their browser's language by middleware.ts
-// (Indonesian when the browser asks for neither). Keep this file free of Node APIs: middleware imports it.
+// Visitors who open "/" or an old unprefixed link are sent to their browser's language by proxy.ts
+// (Indonesian when the browser asks for neither). Keep this file free of Node APIs: proxy imports it.
 
 export const locales = ["id", "en"] as const;
 export type Lang = (typeof locales)[number];

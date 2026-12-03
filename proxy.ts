@@ -5,7 +5,7 @@ import { LOCALE_COOKIE, isLang, langFromAcceptLanguage } from "@/lib/i18n";
 // "/catalog") is redirected to the visitor's language: the language they picked with the switch (cookie),
 // else their browser / device language (Accept-Language), else Indonesian.
 // Search engine crawlers send no Accept-Language, so they land on Indonesian and find English via hreflang.
-export function middleware(req: NextRequest) {
+export function proxy(req: NextRequest) {
   const { pathname, search } = req.nextUrl;
   const first = pathname.split("/")[1];
   if (isLang(first)) return NextResponse.next();
