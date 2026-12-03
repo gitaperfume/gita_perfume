@@ -4,6 +4,7 @@ import { getDict } from "@/lib/dictionaries";
 import { href, type Lang } from "@/lib/i18n";
 import { navFor, site, waLink } from "@/lib/site";
 import LangSwitch from "./LangSwitch";
+import MobileMenu from "./MobileMenu";
 
 export default function Header({ lang }: { lang: Lang }) {
   const t = getDict(lang);
@@ -32,18 +33,15 @@ export default function Header({ lang }: { lang: Lang }) {
             <a className="btn btn-sm" href={waLink(t.wa.quote)} target="_blank" rel="noopener">{c.getQuote}</a>
           </nav>
           <LangSwitch lang={lang} label={c.language} />
-          {/* No-JS mobile menu */}
-          <details className="nav-mobile">
-            <summary aria-label={c.openMenu}>
-              <span /><span /><span />
-            </summary>
+          {/* Opens without JavaScript; closes itself after navigation */}
+          <MobileMenu label={c.openMenu}>
             <nav aria-label={c.mobileNav}>
               {nav.map((n) => (
                 <Link key={n.href} href={n.href}>{n.label}</Link>
               ))}
               <a className="btn" href={waLink(t.wa.quote)} target="_blank" rel="noopener">{c.getQuoteWa}</a>
             </nav>
-          </details>
+          </MobileMenu>
         </div>
       </div>
     </header>
