@@ -4,8 +4,6 @@ import { guides } from "@/lib/guides";
 import { categories, products, sizePages } from "@/lib/products";
 import { site } from "@/lib/site";
 
-export const dynamic = "force-static";
-
 type Freq = MetadataRoute.Sitemap[number]["changeFrequency"];
 type Entry = [path: string, freq: Freq, priority: number, lastModified?: Date];
 

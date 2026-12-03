@@ -10,6 +10,9 @@ const securityHeaders = [
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   poweredByHeader: false,
+  // ADR 0005. partialPrefetching stays off so unknown slugs answer 404, not 200 (soft 404).
+  cacheComponents: true,
+  partialPrefetching: false,
   trailingSlash: false,
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];

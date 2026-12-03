@@ -1,3 +1,4 @@
+import { cacheLife } from "next/cache";
 import Link from "next/link";
 import { getDict } from "@/lib/dictionaries";
 import { href, type Lang } from "@/lib/i18n";
@@ -43,8 +44,15 @@ export default function Footer({ lang }: { lang: Lang }) {
         </address>
       </div>
       <div className="container footer-bottom">
-        <span>© {new Date().getFullYear()} {t.rights(site.name)}</span>
+        <span>© <CurrentYear /> {t.rights(site.name)}</span>
       </div>
     </footer>
   );
+}
+
+/** The year changes at runtime, so it is cached (refreshed daily) instead of fixed at build time. */
+async function CurrentYear() {
+  "use cache";
+  cacheLife("days");
+  return <>{new Date().getFullYear()}</>;
 }

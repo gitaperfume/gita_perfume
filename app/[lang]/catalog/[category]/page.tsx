@@ -7,8 +7,6 @@ import { categories, getCategory, getSizePage, productsIn, productsWithSize, siz
 
 type Params = { params: Promise<{ lang: string; category: string }> };
 
-export const dynamicParams = false;
-
 // /catalog/<category> for the 7 closure categories, and /catalog/30ml, /50ml, /100ml for the size pages.
 export function generateStaticParams() {
   const slugs = [...categories.map((c) => c.slug), ...sizePages.map((s) => s.slug)];

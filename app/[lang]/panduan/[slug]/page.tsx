@@ -15,8 +15,6 @@ import { businessId, site, waLink } from "@/lib/site";
 
 type Params = { params: Promise<{ lang: string; slug: string }> };
 
-export const dynamicParams = false;
-
 export function generateStaticParams() {
   return locales.flatMap((lang) => guides.map((g) => ({ lang, slug: g.slug })));
 }
