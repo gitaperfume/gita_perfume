@@ -5,12 +5,11 @@ import { productPhotos } from "@/lib/images";
 import { notFound } from "next/navigation";
 import BottleArt from "@/components/BottleArt";
 import Breadcrumbs from "@/components/Breadcrumbs";
-import JsonLd from "@/components/JsonLd";
 import ProductCard from "@/components/ProductCard";
 import { getDict } from "@/lib/dictionaries";
 import { alternates, href, isLang, locales, type Lang } from "@/lib/i18n";
 import { getCategory, getProduct, getProducts, kindOf, productAlt, products, productsIn, productTitle } from "@/lib/products";
-import { site, waLink } from "@/lib/site";
+import { waLink } from "@/lib/site";
 
 type Params = { params: Promise<{ lang: string; slug: string }> };
 
@@ -125,22 +124,6 @@ export default async function ProductPage({ params }: Params) {
           <div className="product-grid">{related.map((r) => <ProductCard key={r.slug} p={r} lang={lang} />)}</div>
         </div>
       </section>
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "Product",
-          name: productTitle(p, lang),
-          sku: p.code,
-          description: p.summary,
-          category: cat.name,
-          material: p.material,
-          brand: { "@type": "Brand", name: site.name },
-          url: `${site.url}${href(lang, `/products/${p.slug}`)}`,
-          inLanguage: lang,
-          ...(photos.length ? { image: photos.map((s) => `${site.url}${s}`) } : {}),
-          // Phase 2: add image, offers (price / availability) once real data exists.
-        }}
-      />
     </>
   );
 }
