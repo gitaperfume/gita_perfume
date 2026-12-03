@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import "../globals.css";
+import { sans, serif } from "@/lib/fonts";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WhatsAppFab from "@/components/WhatsAppFab";
@@ -62,15 +63,7 @@ export default async function RootLayout({ children, params }: Props) {
     publisher: { "@id": businessId },
   };
   return (
-    <html lang={lang} data-scroll-behavior="smooth">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap"
-        />
-      </head>
+    <html lang={lang} className={`${serif.variable} ${sans.variable}`} data-scroll-behavior="smooth">
       <body>
         <a href="#main" className="skip-link">{t.common.skip}</a>
         <Header lang={lang} />
