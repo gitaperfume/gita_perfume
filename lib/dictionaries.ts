@@ -275,7 +275,6 @@ const en = {
     homeH: "Tips for choosing perfume bottles",
     allGuides: "All guides",
   },
-  hours: "Mon–Sat, 08:00–17:00 WIB", // PLACEHOLDER
   notFound: { h: "Page not found", p: "The page you’re looking for doesn’t exist.", btn: "Browse the catalog" },
 };
 
@@ -567,7 +566,6 @@ const id: Dict = {
     homeH: "Tips memilih botol parfum",
     allGuides: "Semua panduan",
   },
-  hours: "Senin–Sabtu, 08.00–17.00 WIB", // PLACEHOLDER
   notFound: { h: "Halaman tidak ditemukan", p: "Halaman yang dicari tidak ada.", btn: "Lihat katalog" },
 };
 

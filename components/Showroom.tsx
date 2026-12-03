@@ -3,7 +3,7 @@ import Link from "next/link";
 import { captionFromFile, showroomPhotos } from "@/lib/images";
 import { getDict } from "@/lib/dictionaries";
 import { href, type Lang } from "@/lib/i18n";
-import { site, waLink } from "@/lib/site";
+import { hoursText, site, waLink } from "@/lib/site";
 
 const key = (src: string) => src.split("/").pop()!.replace(/\.[^.]+$/, "").replace(/^\d+[-_ ]*/, "");
 
@@ -57,7 +57,7 @@ export default function Showroom({ variant, lang }: { variant: "home" | "about";
           </div>
           <a href={waLink(t.wa.visit)} className="link-arrow" target="_blank" rel="noopener">{s.book}</a>
         </div>
-        <p className="lead">{s.aboutLead(site.address.city, t.hours)}</p>
+        <p className="lead">{s.aboutLead(site.address.city, hoursText(lang))}</p>
         <div className="showroom-gallery">
           {photos.map((src) => (
             <figure key={src} className="showroom-figure">

@@ -8,7 +8,7 @@ import { buildingPhoto } from "@/lib/images";
 import { getDict } from "@/lib/dictionaries";
 import { alternates, href, isLang, type Lang } from "@/lib/i18n";
 import { getCategories } from "@/lib/products";
-import { site, waLink, mapsEmbed, mapsLink } from "@/lib/site";
+import { hoursText, site, waLink, mapsEmbed, mapsLink } from "@/lib/site";
 
 type Props = { params: Promise<{ lang: string }> };
 
@@ -64,7 +64,7 @@ export default async function ContactPage({ params }: Props) {
               <span className="eyebrow">{c.showroom}</span>
               <strong>{site.address.street}</strong>
               <span>{site.address.city} {site.address.postalCode}, Indonesia</span>
-              <span className="muted small">{t.hours}</span>
+              <span className="muted small">{hoursText(lang)}</span>
             </div>
             <div className="map-embed">
               <iframe

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { getDict } from "@/lib/dictionaries";
 import { href, type Lang } from "@/lib/i18n";
 import { getCategories } from "@/lib/products";
-import { navFor, site, waLink } from "@/lib/site";
+import { hoursText, navFor, site, waLink } from "@/lib/site";
 import ShopeeIcon from "./ShopeeIcon";
 
 export default function Footer({ lang }: { lang: Lang }) {
@@ -39,7 +39,7 @@ export default function Footer({ lang }: { lang: Lang }) {
           <p><a href={waLink(d.wa.default)} target="_blank" rel="noopener">WhatsApp {site.phone}</a><br />
           <a href={`mailto:${site.email}`}>{site.email}</a></p>
           <p><a className="footer-shop" href={site.shopee.url} target="_blank" rel="noopener"><ShopeeIcon size={16} /> {t.shopee}</a></p>
-          <p className="muted">{d.hours}</p>
+          <p className="muted">{hoursText(lang)}</p>
         </address>
       </div>
       <div className="container footer-bottom">

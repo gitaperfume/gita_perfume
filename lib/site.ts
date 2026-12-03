@@ -1,4 +1,5 @@
 import { getDict } from "./dictionaries";
+import { hoursLabel, openingHoursSpec, type OpeningHours } from "./hours";
 import { href, type Lang } from "./i18n";
 
 // Central business info. Everything marked PLACEHOLDER must be confirmed by the client.
@@ -29,7 +30,8 @@ export const site = {
     postalCode: "10140",
     country: "ID",
   },
-  hours: "Mon–Sat, 08:00–17:00 WIB", // PLACEHOLDER
+  // PLACEHOLDER: confirm with the client. The only place opening hours are written.
+  hours: { from: "Mo", to: "Sa", opens: "08:00", closes: "17:00" } as OpeningHours,
   founded: "2015", // PLACEHOLDER
   shopee: {
     url: shopeeUrl,
@@ -85,7 +87,7 @@ export function businessLd(lang: Lang, description: string, media: { image?: str
     email: site.email,
     telephone: site.phone,
     foundingDate: site.founded,
-    openingHours: "Mo-Sa 08:00-17:00", // PLACEHOLDER, same as site.hours
+    openingHours: openingHoursSpec(site.hours),
     hasMap: mapsLink,
     areaServed: { "@type": "Country", name: "Indonesia" },
     knowsAbout: ["botol parfum", "botol spray parfum", "botol parfum kaca", "tutup botol parfum", "perfume bottles"],
@@ -100,3 +102,6 @@ export function businessLd(lang: Lang, description: string, media: { image?: str
     sameAs: Object.values(site.socials),
   };
 }
+
+/** Opening hours as shown on the page, in the page language. */
+export const hoursText = (lang: Lang) => hoursLabel(site.hours, lang);
