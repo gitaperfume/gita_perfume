@@ -1,9 +1,19 @@
+// Security headers for every response. HSTS is not set here: Vercel already sends it for
+// HTTPS domains. A Content-Security-Policy is a separate task (Google Maps embed, wa.me links).
+const securityHeaders = [
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "X-Frame-Options", value: "DENY" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), browsing-topics=()" },
+];
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // Static export keeps the mockup host-anywhere. Remove for Phase 2 (dynamic catalog / CMS).
-  output: process.env.STATIC_EXPORT === "1" ? "export" : undefined,
-  // Vercel optimises photos automatically; the static export cannot.
-  images: { unoptimized: process.env.STATIC_EXPORT === "1" },
+  poweredByHeader: false,
   trailingSlash: false,
+  async headers() {
+    return [{ source: "/:path*", headers: securityHeaders }];
+  },
 };
+
 export default nextConfig;
