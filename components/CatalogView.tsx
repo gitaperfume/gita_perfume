@@ -50,6 +50,7 @@ export default function CatalogView({ lang, title, intro, items, active }: Props
             ))}
           </nav>
           <p className="muted small result-count">{t.count(items.length)}</p>
+          <h2 className="sr-only">{t.listH}</h2>
           <div className="product-grid">
             {items.map((p) => <ProductCard key={p.slug} p={p} lang={lang} />)}
           </div>

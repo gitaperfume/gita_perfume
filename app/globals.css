@@ -5,7 +5,7 @@
   --ink: #1f1b16;
   --muted: #6b6258;
   --line: #e2d8c8;
-  --gold: #8a6a3a;
+  --gold: #75582f; /* ≥5:1 on every light background (5.9:1 on --bg, 5.4:1 on --tint): WCAG AA for small text. Was #8a6a3a (4.5:1 / 4.1:1). */
   --gold-2: #b08a4a;
   --dark: #1f1b16;
   --wa: #25d366;
@@ -293,6 +293,7 @@ header .guide-meta { margin: -4px 0 18px; }
 .site-footer { background: #17130f; color: #d8cdbd; padding: 64px 0 24px; font-size: .95rem; }
 .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.2fr; gap: 32px; }
 .footer-brand { color: #fff; margin-bottom: 10px; }
+.footer-brand em { color: #d6b680; } /* --gold is only 2.8:1 on the dark footer; this light gold is 9.6:1 */
 .site-footer .muted { color: #a3978a; }
 .footer-h { font: 600 .78rem var(--sans); text-transform: uppercase; letter-spacing: .14em; color: #d6b680; margin-bottom: 14px; }
 .site-footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }

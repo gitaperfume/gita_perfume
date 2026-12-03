@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { captionFromFile, clientLogos } from "@/lib/images";
 import { getDict } from "@/lib/dictionaries";
 import type { Lang } from "@/lib/i18n";
@@ -26,8 +27,15 @@ export default function ClientLogos({ lang }: { lang: Lang }) {
                 return (
                   <li key={src} className="client-logo" title={name}>
                     {/* Shown in each brand's original colours */}
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={src} alt={name} className="logo-img" loading="lazy" width={600} height={200} />
+                    <Image
+                      src={src}
+                      alt={name}
+                      className="logo-img"
+                      width={600}
+                      height={200}
+                      sizes="(max-width: 640px) 45vw, 200px"
+                      unoptimized={src.endsWith(".svg")}
+                    />
                   </li>
                 );
               })
