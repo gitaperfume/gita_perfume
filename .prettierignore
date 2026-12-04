@@ -7,3 +7,5 @@ next-env.d.ts
 lib/products.ts
 # Plans, ADRs and audits are kept exactly as written.
 docs
+# Personal Claude Code settings, never committed.
+.claude/settings.local.json
