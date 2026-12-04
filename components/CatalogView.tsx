@@ -30,7 +30,7 @@ export default function CatalogView({ lang, title, intro, items, active }: Props
           <CatalogSearch
             label={t.searchLabel}
             placeholder={t.searchPh}
-            countLabel={{ one: t.count(1), many: t.count(-1).replace("-1", "{n}") }}
+            countLabel={t.countTpl}
             noResults={t.noResults}
           />
           <nav aria-label={t.catsAria} className="chips">

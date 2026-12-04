@@ -1,6 +1,8 @@
 // Catalog data from the client's catalog "Katalog Gita Parfum, Oktober 2026" (PDF).
 // Photos: public/images/products/<slug>.jpg (cut from the same PDF).
 // In Phase 2 this moves to a CMS / database (dynamic catalog).
+import type { Lang } from "./i18n";
+
 export type Shape =
   | "round"
   | "square"
@@ -412,8 +414,6 @@ const productsId: Product[] = rows.map((r, i) => {
 
 const categoriesEn: Category[] = categoryRows.map(({ slug, name, blurb, title, shape }) => ({ slug, name, blurb, title, shape }));
 const categoriesId: Category[] = categoryRows.map(({ slug, nameId, blurbId, titleId, shape }) => ({ slug, name: nameId, blurb: blurbId, title: titleId, shape }));
-
-type Lang = "id" | "en";
 
 /** Category list in the given language. Slugs are the same in both languages. */
 export const getCategories = (lang: Lang) => (lang === "id" ? categoriesId : categoriesEn);

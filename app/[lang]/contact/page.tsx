@@ -87,7 +87,7 @@ export default async function ContactPage({ params }: Props) {
           </div>
 
           <WaForm className="form" aria-labelledby="form-h" number={site.whatsapp} greeting={t.wa.default}
-            labels={{ name: c.name, company: c.company, phone: c.phone, email: c.emailLabel, category: lang === "id" ? "Produk" : "Product", qty: lang === "id" ? "Jumlah" : "Quantity", message: c.message }}>
+            labels={{ name: c.name, company: c.company, phone: c.phone, email: c.emailLabel, category: c.interest, qty: c.qty, message: c.message }}>
             <h2 id="form-h">{c.formH}</h2>
             <div className="form-row">
               <label>{c.name}<input name="name" autoComplete="name" required /></label>
@@ -107,7 +107,7 @@ export default async function ContactPage({ params }: Props) {
               <label>{c.qty}
                 <select name="qty" defaultValue="">
                   <option value="" disabled>{c.chooseRange}</option>
-                  {(lang === "id" ? ["1–100 pcs", "100–500 pcs", "500–2.000 pcs", "2.000+ pcs"] : ["1–100 pcs", "100–500 pcs", "500–2,000 pcs", "2,000+ pcs"]).map((o) => <option key={o}>{o}</option>)}
+                  {c.qtyOptions.map((o) => <option key={o}>{o}</option>)}
                 </select>
               </label>
             </div>

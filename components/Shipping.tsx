@@ -1,12 +1,8 @@
 import Image from "next/image";
-import { captionFromFile, shippingPhotos } from "@/lib/images";
+import { captionFromFile, photoKey, shippingPhotos } from "@/lib/images";
 import { getDict } from "@/lib/dictionaries";
 import type { Lang } from "@/lib/i18n";
 import { site, waLink } from "@/lib/site";
-
-// Descriptive alt text and captions per language live in lib/dictionaries.ts (keyed by file name);
-// new photos fall back to their file name.
-const key = (src: string) => src.split("/").pop()!.replace(/\.[^.]+$/, "").replace(/^\d+[-_ ]*/, "");
 
 /**
  * "From container to your door": shipping / logistics photos from /public/images/shipping,
@@ -15,8 +11,10 @@ const key = (src: string) => src.split("/").pop()!.replace(/\.[^.]+$/, "").repla
 export default function Shipping({ lang }: { lang: Lang }) {
   const t = getDict(lang);
   const s = t.shipping;
-  const caption = (src: string) => s.captions[key(src)] ?? captionFromFile(src);
-  const altFor = (src: string) => `${s.altText[key(src)] ?? caption(src)}, ${site.address.city}`;
+  // Descriptive alt text and captions per language live in lib/dictionaries.ts (keyed by file name);
+  // new photos fall back to their file name.
+  const caption = (src: string) => s.captions[photoKey(src)] ?? captionFromFile(src);
+  const altFor = (src: string) => `${s.altText[photoKey(src)] ?? caption(src)}, ${site.address.city}`;
   const photos = shippingPhotos().slice(0, 4);
   if (photos.length === 0) return null;
   return (

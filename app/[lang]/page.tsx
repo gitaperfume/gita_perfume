@@ -23,16 +23,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { alternates: alternates(lang, "/") };
 }
 
-// Hidden until the client has real customer quotes. To bring the section back,
-// replace these placeholders with real testimonials and set SHOW_TESTIMONIALS to true.
-const SHOW_TESTIMONIALS = false;
-
-const testimonials = [
-  { q: "The square 50 ml bottles made our launch look premium at a price we could afford. Samples arrived in three days.", n: "Founder, local niche perfume brand" },
-  { q: "Consistent quality across reorders, and the team answers WhatsApp quickly. Our refill shop relies on them.", n: "Owner, perfume refill shop" },
-  { q: "They helped us match caps, pumps and boxes in one order, which saved us weeks.", n: "Brand manager, home-fragrance label" },
-];
-
 export default async function Home({ params }: Props) {
   const lang = (await params).lang as Lang;
   const t = getDict(lang);
@@ -174,23 +164,6 @@ export default async function Home({ params }: Props) {
           </div>
         </div>
       </section>
-
-      {SHOW_TESTIMONIALS && (
-      <section className="section" aria-labelledby="test-h">
-        <div className="container">
-          <p className="eyebrow">{h.testEyebrow}</p>
-          <h2 id="test-h">{h.testH}</h2>
-          <div className="quote-grid">
-            {testimonials.map((t) => (
-              <figure key={t.n} className="quote">
-                <blockquote>“{t.q}”</blockquote>
-                <figcaption className="muted small">— {t.n}</figcaption>
-              </figure>
-            ))}
-          </div>
-        </div>
-      </section>
-      )}
 
       <section className="cta-band">
         <div className="container cta-band-inner">

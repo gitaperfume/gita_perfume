@@ -49,6 +49,10 @@ export const buildingPhoto = () => find("images", "building");
 /** Showroom photos (home + about): every image in /public/images/showroom, in filename order. */
 export const showroomPhotos = () => list("images/showroom");
 
+/** Lookup key for per-photo captions and alt text: "/images/showroom/01-front-desk.jpg" -> "front-desk". */
+export const photoKey = (src: string) =>
+  src.split("/").pop()!.replace(/\.[^.]+$/, "").replace(/^\d+[-_ ]*/, "");
+
 /** Turns "02-screen-printing.jpg" into "Screen printing" for alt text and captions. */
 export function captionFromFile(src: string) {
   const base = src.split("/").pop()!.replace(/\.[^.]+$/, "").replace(/^\d+[-_ ]*/, "").replace(/[-_]+/g, " ");

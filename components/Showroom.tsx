@@ -1,11 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import { captionFromFile, showroomPhotos } from "@/lib/images";
+import { captionFromFile, photoKey, showroomPhotos } from "@/lib/images";
 import { getDict } from "@/lib/dictionaries";
 import { href, type Lang } from "@/lib/i18n";
 import { hoursText, site, waLink } from "@/lib/site";
-
-const key = (src: string) => src.split("/").pop()!.replace(/\.[^.]+$/, "").replace(/^\d+[-_ ]*/, "");
 
 /**
  * Showroom photos from /public/images/showroom.
@@ -15,7 +13,7 @@ const key = (src: string) => src.split("/").pop()!.replace(/\.[^.]+$/, "").repla
 export default function Showroom({ variant, lang }: { variant: "home" | "about"; lang: Lang }) {
   const t = getDict(lang);
   const s = t.showroom;
-  const caption = (src: string) => s.captions[key(src)] ?? captionFromFile(src);
+  const caption = (src: string) => s.captions[photoKey(src)] ?? captionFromFile(src);
   const altFor = (src: string) => s.alt(caption(src), site.name, site.address.city);
   const photos = showroomPhotos();
   if (photos.length === 0) return null;

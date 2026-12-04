@@ -27,7 +27,7 @@ export default function ProductCard({ p, lang }: { p: Product; lang: Lang }) {
         <div className="card-body">
           <p className="eyebrow">{getCategory(p.category, lang)?.name}{p.badge === "New" && <> · <strong>{getDict(lang).product.newBadge}</strong></>}</p>
           <h3>{p.name}</h3>
-          <p className="muted small">{p.sizes.join(" · ")} — {lang === "id" ? "Min." : "MOQ"} {p.moq}</p>
+          <p className="muted small">{p.sizes.join(" · ")} — {getDict(lang).product.moqShort} {p.moq}</p>
         </div>
       </Link>
     </article>

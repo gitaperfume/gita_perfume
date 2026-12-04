@@ -1,12 +1,8 @@
 import Image from "next/image";
-import { captionFromFile, facilityPhotos } from "@/lib/images";
+import { captionFromFile, facilityPhotos, photoKey } from "@/lib/images";
 import { getDict } from "@/lib/dictionaries";
 import type { Lang } from "@/lib/i18n";
 import { site, waLink } from "@/lib/site";
-
-// Descriptive alt text and captions per language live in lib/dictionaries.ts (keyed by file name);
-// new photos fall back to their file name.
-const key = (src: string) => src.split("/").pop()!.replace(/\.[^.]+$/, "").replace(/^\d+[-_ ]*/, "");
 
 /**
  * Warehouse / ready-stock photos from /public/images/facility, shown in natural colour
@@ -20,8 +16,10 @@ export default function Warehouse({ variant, lang, tone = "natural" }: { variant
   const t = getDict(lang);
   const w = t.warehouse;
   const askStock = t.wa.stock;
-  const caption = (src: string) => w.captions[key(src)] ?? captionFromFile(src);
-  const altFor = (src: string) => w.alt(w.altText[key(src)] ?? caption(src), site.name, site.address.city);
+  // Descriptive alt text and captions per language live in lib/dictionaries.ts (keyed by file name);
+  // new photos fall back to their file name.
+  const caption = (src: string) => w.captions[photoKey(src)] ?? captionFromFile(src);
+  const altFor = (src: string) => w.alt(w.altText[photoKey(src)] ?? caption(src), site.name, site.address.city);
   const photos = facilityPhotos();
   if (photos.length === 0) return null;
   const toneCls = tone === "bronze" ? " wh-bronze" : "";
