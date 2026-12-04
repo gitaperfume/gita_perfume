@@ -19,7 +19,9 @@ export default function ClientLogos({ lang }: { lang: Lang }) {
   return (
     <section className="clients" aria-labelledby="clients-h">
       <div className="container">
-        <h2 id="clients-h" className="clients-h">{t.h}</h2>
+        <h2 id="clients-h" className="clients-h">
+          {t.h}
+        </h2>
         <ul className="clients-grid">
           {logos.length > 0
             ? logos.map((src) => {
@@ -40,7 +42,9 @@ export default function ClientLogos({ lang }: { lang: Lang }) {
                 );
               })
             : SAMPLE.map((s) => (
-                <li key={s.name} className={`client-logo client-word ${s.style}`}>{s.name}</li>
+                <li key={s.name} className={`client-logo client-word ${s.style}`}>
+                  {s.name}
+                </li>
               ))}
         </ul>
         {logos.length === 0 && <p className="clients-note">{t.note}</p>}

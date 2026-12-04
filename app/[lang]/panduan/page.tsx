@@ -40,12 +40,16 @@ export default async function GuidesPage({ params }: Props) {
       <section className="section section-tight">
         <div className="container">
           <div className="guide-grid">
-            {list.map((g) => <GuideCard key={g.slug} g={g} lang={lang} />)}
+            {list.map((g) => (
+              <GuideCard key={g.slug} g={g} lang={lang} />
+            ))}
           </div>
           <aside className="note-box">
             <h2>{t.askH}</h2>
             <p>{t.askP}</p>
-            <a className="btn btn-sm" href={waLink(t.wa)} target="_blank" rel="noopener">{t.askBtn}</a>
+            <a className="btn btn-sm" href={waLink(t.wa)} target="_blank" rel="noopener">
+              {t.askBtn}
+            </a>
           </aside>
         </div>
       </section>

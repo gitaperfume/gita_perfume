@@ -44,7 +44,14 @@ function renderShape(shape: Shape, g: string, c: string, raw: string) {
           <rect x="54" y="46" width="12" height="10" fill="#bdbdbd" />
           <circle cx="60" cy="102" r="44" fill={g} {...stroke} />
           <path d="M20 112 a44 44 0 0 0 80 0 z" {...liquid} />
-          <path d="M34 82 q6 -14 20 -18" stroke="#fff" strokeWidth="4" fill="none" opacity="0.7" strokeLinecap="round" />
+          <path
+            d="M34 82 q6 -14 20 -18"
+            stroke="#fff"
+            strokeWidth="4"
+            fill="none"
+            opacity="0.7"
+            strokeLinecap="round"
+          />
         </>
       );
     case "square":
@@ -92,7 +99,16 @@ function renderShape(shape: Shape, g: string, c: string, raw: string) {
       return (
         <>
           {[-14, -6, 2, 10, 18].map((dx, i) => (
-            <line key={i} x1={58 + dx / 3} y1="70" x2={60 + dx * 2} y2={8 + (i % 2) * 6} stroke="#8a6a3a" strokeWidth="2" strokeLinecap="round" />
+            <line
+              key={i}
+              x1={58 + dx / 3}
+              y1="70"
+              x2={60 + dx * 2}
+              y2={8 + (i % 2) * 6}
+              stroke="#8a6a3a"
+              strokeWidth="2"
+              strokeLinecap="round"
+            />
           ))}
           <rect x="50" y="62" width="20" height="10" rx="2" fill={c} />
           <rect x="28" y="72" width="64" height="74" rx="10" fill={g} {...stroke} />

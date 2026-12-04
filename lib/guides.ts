@@ -58,7 +58,12 @@ export const guides: Guide[] = [
     updated: "2026-11-23",
     cover: "/images/hero.jpg",
     coverPos: "50% 60%",
-    catalog: ["/catalog/30ml", "/catalog/screw-spray-bottles", "/catalog/easy-pump-spray-bottles", "/catalog/mini-travel-sprays"],
+    catalog: [
+      "/catalog/30ml",
+      "/catalog/screw-spray-bottles",
+      "/catalog/easy-pump-spray-bottles",
+      "/catalog/mini-travel-sprays",
+    ],
     id: {
       title: "Cara memilih botol parfum",
       seoTitle: "Cara Memilih Botol Parfum untuk Jualan dan Brand Sendiri",
@@ -95,7 +100,9 @@ export const guides: Guide[] = [
             "**Easy pump (semi press):** spray ditekan sampai terkunci, tanpa alat. Rapat, tapi tidak dibuat untuk sering dibuka.",
             "**Crimp (press):** spray dijepit dengan alat crimping. Paling rapat dan rapi seperti parfum pabrikan, tapi tidak bisa dibuka lagi.",
           ],
-          after: ["Penjelasan lengkapnya ada di [perbedaan botol spray drat, easy pump dan crimp](/panduan/perbedaan-botol-spray-drat-easy-pump-crimp)."],
+          after: [
+            "Penjelasan lengkapnya ada di [perbedaan botol spray drat, easy pump dan crimp](/panduan/perbedaan-botol-spray-drat-easy-pump-crimp).",
+          ],
         },
         {
           h: "Cek kualitas kaca",
@@ -185,7 +192,9 @@ export const guides: Guide[] = [
             "**Easy pump (semi-press):** the sprayer is pushed on until it locks, no tool needed. Tight, but not made to be opened often.",
             "**Crimp (press):** the sprayer is clamped on with a crimping tool. The tightest and neatest finish, like factory perfume, but it cannot be opened again.",
           ],
-          after: ["Read more in [screw, easy-pump and crimp spray bottles compared](/panduan/perbedaan-botol-spray-drat-easy-pump-crimp)."],
+          after: [
+            "Read more in [screw, easy-pump and crimp spray bottles compared](/panduan/perbedaan-botol-spray-drat-easy-pump-crimp).",
+          ],
         },
         {
           h: "Check the glass",
@@ -253,12 +262,15 @@ export const guides: Guide[] = [
         "Apa beda botol spray parfum drat (ulir), easy pump dan crimp (press)? Cara pasang, kelebihan, kekurangan, dan mana yang cocok untuk refill atau brand parfum.",
       intro:
         "Botol spray parfum dibedakan dari cara spray dipasang ke leher botol. Ada tiga jenis yang paling umum: drat, easy pump dan crimp. Ketiganya bisa dipakai untuk parfum alkohol, tapi cara pasang dan kegunaannya berbeda.",
-      coverAlt: "Botol spray parfum drat warna-warni, botol easy pump hitam doff, dan botol crimp kotak bening dengan spray terlepas",
+      coverAlt:
+        "Botol spray parfum drat warna-warni, botol easy pump hitam doff, dan botol crimp kotak bening dengan spray terlepas",
       coverCaption: "Dari kiri: botol spray drat, easy pump dan crimp.",
       sections: [
         {
           h: "Botol spray drat (ulir / putar)",
-          p: ["Leher botol punya ulir, dan spray dipasang dengan cara diputar. Spray bisa dilepas dan dipasang lagi kapan saja."],
+          p: [
+            "Leher botol punya ulir, dan spray dipasang dengan cara diputar. Spray bisa dilepas dan dipasang lagi kapan saja.",
+          ],
           list: [
             "**Kelebihan:** dipasang tanpa alat, bisa diisi ulang berkali-kali, dan spray bisa diganti kalau rusak.",
             "**Kekurangan:** sambungan ulir terlihat, jadi kurang rapi dibanding crimp. Spray harus dikencangkan dengan benar supaya tidak merembes.",
@@ -278,7 +290,9 @@ export const guides: Guide[] = [
         },
         {
           h: "Botol spray crimp (press)",
-          p: ["Spray crimp dipasang dengan alat crimping (tang atau mesin press) yang menjepit ring logam di sekeliling leher botol. Hasilnya tertutup rapat dan permanen."],
+          p: [
+            "Spray crimp dipasang dengan alat crimping (tang atau mesin press) yang menjepit ring logam di sekeliling leher botol. Hasilnya tertutup rapat dan permanen.",
+          ],
           list: [
             "**Kelebihan:** paling rapat dan paling rapi. Cara ini dipakai kebanyakan parfum pabrikan.",
             "**Kekurangan:** butuh alat crimping, dan botol tidak bisa diisi ulang setelah spray dipasang.",
@@ -331,7 +345,8 @@ export const guides: Guide[] = [
         "What is the difference between screw-neck, easy-pump and crimp perfume spray bottles? How each is fitted, pros and cons, and which suits refills or a perfume brand.",
       intro:
         "Perfume spray bottles differ in how the sprayer is fitted to the neck. There are three common types: screw neck, easy pump and crimp. All three work for alcohol-based perfume, but they are fitted and used differently.",
-      coverAlt: "Colourful screw-neck spray bottles, matte black easy-pump bottles and clear square crimp bottles with a loose sprayer",
+      coverAlt:
+        "Colourful screw-neck spray bottles, matte black easy-pump bottles and clear square crimp bottles with a loose sprayer",
       coverCaption: "From left: screw-neck, easy-pump and crimp spray bottles.",
       sections: [
         {
@@ -356,7 +371,9 @@ export const guides: Guide[] = [
         },
         {
           h: "Crimp (press) spray bottles",
-          p: ["A crimp sprayer is fitted with a crimping tool (pliers or a press) that clamps a metal ring around the neck. The seal is tight and permanent."],
+          p: [
+            "A crimp sprayer is fitted with a crimping tool (pliers or a press) that clamps a metal ring around the neck. The seal is tight and permanent.",
+          ],
           list: [
             "**Pros:** the tightest and neatest finish. Most factory-made perfumes use it.",
             "**Cons:** needs a crimping tool, and the bottle cannot be refilled once the sprayer is on.",
@@ -421,7 +438,9 @@ export const guides: Guide[] = [
       sections: [
         {
           h: "Kira-kira berapa kali semprot?",
-          p: ["Satu kali semprot biasanya mengeluarkan sekitar 0,1 ml parfum, tergantung jenis spray. Jadi perkiraannya seperti ini:"],
+          p: [
+            "Satu kali semprot biasanya mengeluarkan sekitar 0,1 ml parfum, tergantung jenis spray. Jadi perkiraannya seperti ini:",
+          ],
           table: [
             ["Ukuran", "Perkiraan semprotan", "Biasa dipakai untuk"],
             ["3–15 ml", "30–150 kali", "Tester, decant, travel"],
@@ -490,7 +509,8 @@ export const guides: Guide[] = [
         "Perfume bottle sizes compared: roughly how many sprays in 30 ml, 50 ml and 100 ml, when each size is used, and the size most sellers start with.",
       intro:
         "Bottle size affects the selling price, how long the perfume lasts and the cost of packaging. Here is a comparison of the most common perfume bottle sizes, to help you choose for your product.",
-      coverAlt: "Shelves with hundreds of perfume bottles in many sizes at the Gita Perfume Bottle showroom, Central Jakarta",
+      coverAlt:
+        "Shelves with hundreds of perfume bottles in many sizes at the Gita Perfume Bottle showroom, Central Jakarta",
       sections: [
         {
           h: "Roughly how many sprays?",
@@ -871,15 +891,33 @@ export const plain = (s: string) => s.replace(/\*\*(.+?)\*\*/g, "$1").replace(/\
 
 /** Estimated reading time in minutes (200 words per minute). */
 export function readingMinutes(t: GuideText) {
-  const text = [t.intro, ...t.sections.flatMap((s) => [s.h, ...(s.p ?? []), ...(s.list ?? []), ...(s.after ?? []), ...(s.table ?? []).flat()]), ...t.faq.flatMap((f) => [f.q, f.a])].join(" ");
+  const text = [
+    t.intro,
+    ...t.sections.flatMap((s) => [
+      s.h,
+      ...(s.p ?? []),
+      ...(s.list ?? []),
+      ...(s.after ?? []),
+      ...(s.table ?? []).flat(),
+    ]),
+    ...t.faq.flatMap((f) => [f.q, f.a]),
+  ].join(" ");
   return Math.max(2, Math.round(plain(text).split(/\s+/).length / 200));
 }
 
 /** "2026-11-23" -> "23 November 2026" / "November 23, 2026". */
 export function formatDate(iso: string, lang: Lang) {
-  return new Intl.DateTimeFormat(lang === "id" ? "id-ID" : "en-US", { dateStyle: "long", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
+  return new Intl.DateTimeFormat(lang === "id" ? "id-ID" : "en-US", { dateStyle: "long", timeZone: "UTC" }).format(
+    new Date(`${iso}T00:00:00Z`),
+  );
 }
 
 /** Anchor id for a section heading: "Pilih ukuran botol" -> "pilih-ukuran-botol". */
 export const anchor = (h: string) =>
-  h.toLowerCase().normalize("NFKD").replace(/[^\w\s-]/g, "").trim().replace(/\s+/g, "-").replace(/-+/g, "-");
+  h
+    .toLowerCase()
+    .normalize("NFKD")
+    .replace(/[^\w\s-]/g, "")
+    .trim()
+    .replace(/\s+/g, "-")
+    .replace(/-+/g, "-");

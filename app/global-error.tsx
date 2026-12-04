@@ -16,9 +16,13 @@ export default function GlobalError({ retry }: { error: unknown; retry: () => vo
             <p className="lead">
               Halaman gagal dimuat. Silakan coba lagi.
               <br />
-              <span className="muted" lang="en">Something went wrong. Please try again.</span>
+              <span className="muted" lang="en">
+                Something went wrong. Please try again.
+              </span>
             </p>
-            <button type="button" className="btn" onClick={() => retry()}>Coba lagi / Try again</button>
+            <button type="button" className="btn" onClick={() => retry()}>
+              Coba lagi / Try again
+            </button>
           </div>
         </section>
       </body>

@@ -23,16 +23,30 @@ export default function Shipping({ lang }: { lang: Lang }) {
         <div className="section-head">
           <div>
             <p className="eyebrow">{s.eyebrow}</p>
-            <h2 id="ship-h">{s.h1}<em>{s.hem}</em></h2>
+            <h2 id="ship-h">
+              {s.h1}
+              <em>{s.hem}</em>
+            </h2>
           </div>
-          <a href={waLink(t.wa.shipping)} className="link-arrow" target="_blank" rel="noopener">{s.ask}</a>
+          <a href={waLink(t.wa.shipping)} className="link-arrow" target="_blank" rel="noopener">
+            {s.ask}
+          </a>
         </div>
         <p className="lead">{s.lead}</p>
         <ol className="ship-steps">
           {photos.map((src, i) => (
             <li key={src} className="ship-step">
-              <div className="ship-img"><Image src={src} alt={altFor(src)} fill sizes="(max-width: 640px) 72vw, (max-width: 1024px) 45vw, 280px" /></div>
-              <p className="ship-cap"><span className="usp-num">0{i + 1}</span> {caption(src)}</p>
+              <div className="ship-img">
+                <Image
+                  src={src}
+                  alt={altFor(src)}
+                  fill
+                  sizes="(max-width: 640px) 72vw, (max-width: 1024px) 45vw, 280px"
+                />
+              </div>
+              <p className="ship-cap">
+                <span className="usp-num">0{i + 1}</span> {caption(src)}
+              </p>
             </li>
           ))}
         </ol>

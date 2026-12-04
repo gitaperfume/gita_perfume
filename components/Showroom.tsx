@@ -24,17 +24,26 @@ export default function Showroom({ variant, lang }: { variant: "home" | "about";
       <section className="section section-tint" aria-labelledby="showroom-h">
         <div className="container showroom-split">
           <div className={`showroom-stack${inset ? "" : " single"}`}>
-            <div className="showroom-main"><Image src={main} alt={altFor(main)} fill sizes="(max-width: 860px) 70vw, 420px" /></div>
+            <div className="showroom-main">
+              <Image src={main} alt={altFor(main)} fill sizes="(max-width: 860px) 70vw, 420px" />
+            </div>
             {inset && (
-              <div className="showroom-inset"><Image src={inset} alt={altFor(inset)} fill sizes="(max-width: 860px) 40vw, 240px" /></div>
+              <div className="showroom-inset">
+                <Image src={inset} alt={altFor(inset)} fill sizes="(max-width: 860px) 40vw, 240px" />
+              </div>
             )}
           </div>
           <div>
             <p className="eyebrow">{s.eyebrow}</p>
-            <h2 id="showroom-h">{s.homeH1}<em>{s.homeHem}</em></h2>
+            <h2 id="showroom-h">
+              {s.homeH1}
+              <em>{s.homeHem}</em>
+            </h2>
             <p className="lead">{s.homeLead(site.address.city)}</p>
             <div className="cta-row">
-              <Link href={`${href(lang, "/about")}#showroom`} className="btn">{s.tour}</Link>
+              <Link href={`${href(lang, "/about")}#showroom`} className="btn">
+                {s.tour}
+              </Link>
               <a href={waLink(t.wa.visit)} className="btn btn-ghost" target="_blank" rel="noopener">
                 {s.book}
               </a>
@@ -53,13 +62,22 @@ export default function Showroom({ variant, lang }: { variant: "home" | "about";
             <p className="eyebrow">{s.eyebrow}</p>
             <h2 id="showroom-h">{s.aboutH}</h2>
           </div>
-          <a href={waLink(t.wa.visit)} className="link-arrow" target="_blank" rel="noopener">{s.book}</a>
+          <a href={waLink(t.wa.visit)} className="link-arrow" target="_blank" rel="noopener">
+            {s.book}
+          </a>
         </div>
         <p className="lead">{s.aboutLead(site.address.city, hoursText(lang))}</p>
         <div className="showroom-gallery">
           {photos.map((src) => (
             <figure key={src} className="showroom-figure">
-              <div className="showroom-img"><Image src={src} alt={altFor(src)} fill sizes="(max-width: 640px) 100vw, (max-width: 1180px) 50vw, 560px" /></div>
+              <div className="showroom-img">
+                <Image
+                  src={src}
+                  alt={altFor(src)}
+                  fill
+                  sizes="(max-width: 640px) 100vw, (max-width: 1180px) 50vw, 560px"
+                />
+              </div>
               <figcaption>{caption(src)}</figcaption>
             </figure>
           ))}

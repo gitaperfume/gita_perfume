@@ -64,11 +64,18 @@ export default async function GuidePage({ params }: Params) {
       <article>
         <header className="page-hero">
           <div className="container narrow">
-            <Breadcrumbs lang={lang} items={[{ href: href(lang, "/panduan"), label: d.common.guides }, { href: href(lang, `/panduan/${g.slug}`), label: t.title }]} />
+            <Breadcrumbs
+              lang={lang}
+              items={[
+                { href: href(lang, "/panduan"), label: d.common.guides },
+                { href: href(lang, `/panduan/${g.slug}`), label: t.title },
+              ]}
+            />
             <p className="eyebrow">{ui.eyebrow}</p>
             <h1 className="guide-h1">{t.title}</h1>
             <p className="guide-meta">
-              {ui.updated} <time dateTime={g.updated}>{formatDate(g.updated, lang)}</time> · {ui.minRead(readingMinutes(t))}
+              {ui.updated} <time dateTime={g.updated}>{formatDate(g.updated, lang)}</time> ·{" "}
+              {ui.minRead(readingMinutes(t))}
             </p>
             <p className="lead">{t.intro}</p>
           </div>
@@ -77,16 +84,33 @@ export default async function GuidePage({ params }: Params) {
         <div className="container narrow guide-body">
           <figure className="guide-cover">
             <span className="guide-cover-img">
-              <Image src={g.cover} alt={t.coverAlt} fill priority sizes="(max-width: 860px) 100vw, 760px" style={{ objectPosition: g.coverPos }} />
+              <Image
+                src={g.cover}
+                alt={t.coverAlt}
+                fill
+                priority
+                sizes="(max-width: 860px) 100vw, 760px"
+                style={{ objectPosition: g.coverPos }}
+              />
             </span>
             {t.coverCaption && <figcaption className="muted small">{t.coverCaption}</figcaption>}
           </figure>
 
           <nav className="guide-toc" aria-labelledby="toc-h">
-            <p id="toc-h" className="guide-toc-h">{ui.toc}</p>
+            <p id="toc-h" className="guide-toc-h">
+              {ui.toc}
+            </p>
             <ol>
-              {t.sections.map((s) => <li key={s.h}><a href={`#${anchor(s.h)}`}>{s.h}</a></li>)}
-              {t.faq.length > 0 && <li><a href="#faq">{ui.faqH}</a></li>}
+              {t.sections.map((s) => (
+                <li key={s.h}>
+                  <a href={`#${anchor(s.h)}`}>{s.h}</a>
+                </li>
+              ))}
+              {t.faq.length > 0 && (
+                <li>
+                  <a href="#faq">{ui.faqH}</a>
+                </li>
+              )}
             </ol>
           </nav>
 
@@ -95,38 +119,70 @@ export default async function GuidePage({ params }: Params) {
             return (
               <section key={s.h} className="guide-section" aria-labelledby={anchor(s.h)}>
                 <h2 id={anchor(s.h)}>{s.h}</h2>
-                {s.p?.map((x) => <p key={x}><RichText text={x} lang={lang} /></p>)}
+                {s.p?.map((x) => (
+                  <p key={x}>
+                    <RichText text={x} lang={lang} />
+                  </p>
+                ))}
                 {s.list && (
                   <List className="guide-list">
-                    {s.list.map((x) => <li key={x}><RichText text={x} lang={lang} /></li>)}
+                    {s.list.map((x) => (
+                      <li key={x}>
+                        <RichText text={x} lang={lang} />
+                      </li>
+                    ))}
                   </List>
                 )}
                 {s.table && (
                   <div className="guide-table-wrap">
                     <table className="guide-table">
                       <thead>
-                        <tr>{s.table[0].map((c, i) => <th key={i} scope="col">{c}</th>)}</tr>
+                        <tr>
+                          {s.table[0].map((c, i) => (
+                            <th key={i} scope="col">
+                              {c}
+                            </th>
+                          ))}
+                        </tr>
                       </thead>
                       <tbody>
                         {s.table.slice(1).map((row) => (
                           <tr key={row[0]}>
-                            {row.map((c, i) => (i === 0 ? <th key={i} scope="row">{c}</th> : <td key={i}>{c}</td>))}
+                            {row.map((c, i) =>
+                              i === 0 ? (
+                                <th key={i} scope="row">
+                                  {c}
+                                </th>
+                              ) : (
+                                <td key={i}>{c}</td>
+                              ),
+                            )}
                           </tr>
                         ))}
                       </tbody>
                     </table>
                   </div>
                 )}
-                {s.after?.map((x) => <p key={x}><RichText text={x} lang={lang} /></p>)}
+                {s.after?.map((x) => (
+                  <p key={x}>
+                    <RichText text={x} lang={lang} />
+                  </p>
+                ))}
               </section>
             );
           })}
 
           {g.catalog.length > 0 && (
             <nav className="guide-products" aria-labelledby="gp-h">
-              <h2 id="gp-h" className="guide-products-h">{ui.products}</h2>
+              <h2 id="gp-h" className="guide-products-h">
+                {ui.products}
+              </h2>
               <div className="chips chips-wrap">
-                {g.catalog.map((p) => <Link key={p} href={href(lang, p)} className="chip">{catalogLabel(p, lang)}</Link>)}
+                {g.catalog.map((p) => (
+                  <Link key={p} href={href(lang, p)} className="chip">
+                    {catalogLabel(p, lang)}
+                  </Link>
+                ))}
               </div>
             </nav>
           )}
@@ -136,7 +192,12 @@ export default async function GuidePage({ params }: Params) {
               <h2 id="faq">{ui.faqH}</h2>
               <div className="faq">
                 {t.faq.map((f) => (
-                  <details key={f.q}><summary>{f.q}</summary><p><RichText text={f.a} lang={lang} /></p></details>
+                  <details key={f.q}>
+                    <summary>{f.q}</summary>
+                    <p>
+                      <RichText text={f.a} lang={lang} />
+                    </p>
+                  </details>
                 ))}
               </div>
             </section>
@@ -145,7 +206,9 @@ export default async function GuidePage({ params }: Params) {
           <aside className="note-box">
             <h2>{ui.askH}</h2>
             <p>{ui.askP}</p>
-            <a className="btn btn-sm" href={waLink(ui.wa)} target="_blank" rel="noopener">{ui.askBtn}</a>
+            <a className="btn btn-sm" href={waLink(ui.wa)} target="_blank" rel="noopener">
+              {ui.askBtn}
+            </a>
           </aside>
         </div>
       </article>
@@ -155,9 +218,15 @@ export default async function GuidePage({ params }: Params) {
           <div className="container">
             <div className="section-head">
               <h2 id="more-h">{ui.moreH}</h2>
-              <Link href={href(lang, "/panduan")} className="link-arrow">{ui.allGuides}</Link>
+              <Link href={href(lang, "/panduan")} className="link-arrow">
+                {ui.allGuides}
+              </Link>
             </div>
-            <div className="guide-grid">{more.map((x) => <GuideCard key={x.slug} g={x} lang={lang} headingLevel={3} />)}</div>
+            <div className="guide-grid">
+              {more.map((x) => (
+                <GuideCard key={x.slug} g={x} lang={lang} headingLevel={3} />
+              ))}
+            </div>
           </div>
         </section>
       )}

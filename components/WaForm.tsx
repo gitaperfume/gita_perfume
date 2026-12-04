@@ -5,7 +5,12 @@
  * and opens wa.me with it (new tab on desktop, the WhatsApp app on phones). No server or email needed.
  */
 export default function WaForm({
-  number, greeting, labels, className, children, ...rest
+  number,
+  greeting,
+  labels,
+  className,
+  children,
+  ...rest
 }: {
   number: string;
   greeting: string;

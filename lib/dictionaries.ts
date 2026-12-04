@@ -8,9 +8,17 @@ const en = {
     description:
       "Wholesale perfume bottles from Jakarta, Indonesia: glass spray bottles, roll-ons and caps in 30, 50 and 100 ml. No minimum order, custom logo printing, shipping across Indonesia.",
     keywords: [
-      "perfume bottle supplier Indonesia", "wholesale perfume bottles", "perfume bottle supplier Jakarta",
-      "glass perfume bottle", "perfume spray bottle", "roll-on perfume bottle", "custom perfume bottle Indonesia",
-      "perfume bottles no minimum order", "30 ml perfume bottle", "50 ml perfume bottle", "100 ml perfume bottle",
+      "perfume bottle supplier Indonesia",
+      "wholesale perfume bottles",
+      "perfume bottle supplier Jakarta",
+      "glass perfume bottle",
+      "perfume spray bottle",
+      "roll-on perfume bottle",
+      "custom perfume bottle Indonesia",
+      "perfume bottles no minimum order",
+      "30 ml perfume bottle",
+      "50 ml perfume bottle",
+      "100 ml perfume bottle",
     ],
     tagline: "Perfume bottles & packaging, made to order",
     aboutTitle: "About Us, Perfume Bottle Supplier in Jakarta",
@@ -31,7 +39,8 @@ const en = {
       `${count} glass perfume bottle models in ${n} ml from our catalog, ready stock and pre-order. Ready stock from 1 pc, pre-order (PO) from 10,000 pcs, logo printing available.`,
     sizeDesc: (n: string, count: number) =>
       `Wholesale ${n} ml perfume bottles: ${count} glass spray bottle models, no minimum order on ready stock, custom logo printing. Gita Perfume Bottle, Jakarta, Indonesia.`,
-    productDesc: (summary: string, sizes: string, moq: string) => summary.includes(moq) ? `${summary} Sizes: ${sizes}.` : `${summary} Sizes: ${sizes}. MOQ ${moq}.`,
+    productDesc: (summary: string, sizes: string, moq: string) =>
+      summary.includes(moq) ? `${summary} Sizes: ${sizes}.` : `${summary} Sizes: ${sizes}. MOQ ${moq}.`,
   },
   common: {
     skip: "Skip to content",
@@ -66,8 +75,13 @@ const en = {
     lead: (name: string) =>
       `${name} is a perfume bottle supplier in Jakarta, Indonesia: glass spray bottles, roll-ons, caps and custom packaging for perfume brands, refill shops and resellers. No minimum order on ready stock, custom logo, shipping across Indonesia.`,
     browse: "Browse the catalog",
-    stats: [["Bottle models", "200+"], ["Brands served", "1,500+"], ["Ready stock from", "1 pc"]] as [string, string][],
-    heroAlt: (name: string) => `Red, black and clear glass perfume bottles with gold and black caps on display at ${name}, Jakarta`,
+    stats: [
+      ["Bottle models", "200+"],
+      ["Brands served", "1,500+"],
+      ["Ready stock from", "1 pc"],
+    ] as [string, string][],
+    heroAlt: (name: string) =>
+      `Red, black and clear glass perfume bottles with gold and black caps on display at ${name}, Jakarta`,
     catEyebrow: "What we make",
     catH: "Perfume bottle categories",
     sizesAria: "Popular sizes",
@@ -133,12 +147,13 @@ const en = {
     h1: "From container ",
     hem: "to your door",
     ask: "Ask about shipping",
-    lead:
-      "New stock arrives by the container load. Every order is wrapped in bubble wrap and fragile tape, then sent anywhere in Indonesia by truck, cargo or courier, or picked up from our warehouse.",
+    lead: "New stock arrives by the container load. Every order is wrapped in bubble wrap and fragile tape, then sent anywhere in Indonesia by truck, cargo or courier, or picked up from our warehouse.",
     altText: {
-      "container-arrives": "Shipping container of perfume bottles arriving at the Gita Perfume Bottle warehouse at night",
+      "container-arrives":
+        "Shipping container of perfume bottles arriving at the Gita Perfume Bottle warehouse at night",
       "unloading-into-the-warehouse": "Cartons of perfume bottles being unloaded from a container into the warehouse",
-      "orders-packed-and-wrapped": "Customer orders of perfume bottles wrapped in bubble wrap and fragile tape, ready to ship",
+      "orders-packed-and-wrapped":
+        "Customer orders of perfume bottles wrapped in bubble wrap and fragile tape, ready to ship",
       "loaded-for-delivery": "Boxed perfume bottles being loaded onto a truck for delivery",
     } as Record<string, string>,
     captions: {} as Record<string, string>,
@@ -202,17 +217,33 @@ const en = {
     formNote: "Sending opens WhatsApp with your message filled in.",
     faqH: "Frequently asked questions",
     faqs: [
-      { q: "What is your minimum order quantity?", a: "Ready stock has no minimum order: you can buy from 1 pc as long as the item is in stock. Pre-order (PO) bottles, including the GP series, have a minimum order of 10,000 pcs. Custom printing and custom moulds may need a larger run; ask us for details." },
-      { q: "Can you print my logo on the bottle?", a: "Yes. We offer screen printing, hot-stamping, frosting and colour spray. A digital proof is sent before production." },
-      { q: "How long does production take?", a: "Ready-stock items ship in 1–3 working days. Custom orders usually take 2–4 weeks after sample approval." },
+      {
+        q: "What is your minimum order quantity?",
+        a: "Ready stock has no minimum order: you can buy from 1 pc as long as the item is in stock. Pre-order (PO) bottles, including the GP series, have a minimum order of 10,000 pcs. Custom printing and custom moulds may need a larger run; ask us for details.",
+      },
+      {
+        q: "Can you print my logo on the bottle?",
+        a: "Yes. We offer screen printing, hot-stamping, frosting and colour spray. A digital proof is sent before production.",
+      },
+      {
+        q: "How long does production take?",
+        a: "Ready-stock items ship in 1–3 working days. Custom orders usually take 2–4 weeks after sample approval.",
+      },
       { q: "Do you ship outside Jakarta?", a: "Yes, we ship to all of Indonesia via cargo and courier partners." },
-      { q: "Where is your store?", a: "Our warehouse and showroom are at Jl. KH. Hasyim Ashari No. 137, Jakarta Pusat 10140. You can visit in person, or order on WhatsApp and Shopee." },
-      { q: "Do you sell wholesale?", a: "Yes. Wholesale prices depend on the model, size and quantity. Send us the model and quantity on WhatsApp for a quote." },
+      {
+        q: "Where is your store?",
+        a: "Our warehouse and showroom are at Jl. KH. Hasyim Ashari No. 137, Jakarta Pusat 10140. You can visit in person, or order on WhatsApp and Shopee.",
+      },
+      {
+        q: "Do you sell wholesale?",
+        a: "Yes. Wholesale prices depend on the model, size and quantity. Send us the model and quantity on WhatsApp for a quote.",
+      },
     ],
   },
   catalog: {
     h1: "Product catalog",
-    intro: "Glass perfume bottles from 3 ml to 150 ml, from our October 2026 catalog. Ready stock from 1 pc, pre-order (PO) bottles from 10,000 pcs. All items can be customised with your logo.",
+    intro:
+      "Glass perfume bottles from 3 ml to 150 ml, from our October 2026 catalog. Ready stock from 1 pc, pre-order (PO) bottles from 10,000 pcs. All items can be customised with your logo.",
     all: "All",
     catsAria: "Product categories",
     countTpl: { one: "{n} product", many: "{n} products" },
@@ -223,7 +254,8 @@ const en = {
     searchPh: "Search by name, size or type, e.g. 30 ml, roll on, GP28",
     noResults: "No bottles match your search. Try another word, or ask us on WhatsApp.",
     noteH: "Can’t find the right bottle?",
-    noteP: "We stock over 200 models and can source custom moulds. Send us a photo or reference and we’ll find a match.",
+    noteP:
+      "We stock over 200 models and can source custom moulds. Send us a photo or reference and we’ll find a match.",
     noteBtn: "Ask our team",
   },
   product: {
@@ -248,7 +280,8 @@ const en = {
     photoN: (name: string, n: number) => `${name}, photo ${n}`,
   },
   footer: {
-    blurb: (tagline: string) => `${tagline}. Perfume bottle supplier in Jakarta, serving perfume brands, refill shops and resellers across Indonesia.`,
+    blurb: (tagline: string) =>
+      `${tagline}. Perfume bottle supplier in Jakarta, serving perfume brands, refill shops and resellers across Indonesia.`,
     products: "Products",
     company: "Company",
     contact: "Contact",
@@ -288,10 +321,21 @@ const id: Dict = {
     description:
       "Jual botol parfum grosir dan satuan di Jakarta Pusat. Botol spray parfum, roll-on dan tutup botol parfum kaca ukuran 30ml, 50ml, 100ml. Harga murah, tanpa minimal order, bisa custom logo.",
     keywords: [
-      "botol parfum", "supplier botol parfum", "jual botol parfum", "botol parfum Jakarta",
-      "grosir botol parfum Jakarta Pusat", "botol parfum grosir", "botol parfum murah", "botol parfum custom",
-      "botol parfum tanpa minimal order", "botol parfum 30ml", "botol parfum 50ml", "botol parfum 100ml",
-      "botol spray parfum", "botol parfum kaca", "tutup botol parfum",
+      "botol parfum",
+      "supplier botol parfum",
+      "jual botol parfum",
+      "botol parfum Jakarta",
+      "grosir botol parfum Jakarta Pusat",
+      "botol parfum grosir",
+      "botol parfum murah",
+      "botol parfum custom",
+      "botol parfum tanpa minimal order",
+      "botol parfum 30ml",
+      "botol parfum 50ml",
+      "botol parfum 100ml",
+      "botol spray parfum",
+      "botol parfum kaca",
+      "tutup botol parfum",
     ],
     tagline: "Supplier botol parfum dan kemasan",
     aboutTitle: "Tentang Kami, Supplier Botol Parfum Jakarta Pusat",
@@ -312,7 +356,8 @@ const id: Dict = {
       `${count} model botol parfum kaca ukuran ${n} ml dari katalog kami, ready stock dan pre-order. Ready stock mulai 1 pcs, pre-order (PO) minimal 10.000 pcs, bisa cetak logo.`,
     sizeDesc: (n: string, count: number) =>
       `Jual botol parfum ${n}ml: ${count} model botol spray parfum kaca. Harga grosir, ready stock tanpa minimal order, bisa custom logo. Gita Perfume Bottle, Jakarta Pusat.`,
-    productDesc: (summary: string, sizes: string, moq: string) => summary.includes(moq) ? `${summary} Ukuran: ${sizes}.` : `${summary} Ukuran: ${sizes}. Minimal order ${moq}.`,
+    productDesc: (summary: string, sizes: string, moq: string) =>
+      summary.includes(moq) ? `${summary} Ukuran: ${sizes}.` : `${summary} Ukuran: ${sizes}. Minimal order ${moq}.`,
   },
   common: {
     skip: "Langsung ke isi halaman",
@@ -347,8 +392,13 @@ const id: Dict = {
     lead: (name: string) =>
       `${name} menjual botol parfum kaca, botol spray parfum, roll-on, tutup botol parfum dan kemasan, ukuran 30ml, 50ml, 100ml dan lainnya. Ready stock tanpa minimal order, bisa cetak logo, dikirim dari Jakarta Pusat ke seluruh Indonesia.`,
     browse: "Lihat katalog",
-    stats: [["Model botol", "200+"], ["Brand pelanggan", "1.500+"], ["Ready stock mulai", "1 pcs"]] as [string, string][],
-    heroAlt: (name: string) => `Botol parfum kaca merah, hitam dan bening dengan tutup gold dan hitam di showroom ${name}, Jakarta Pusat`,
+    stats: [
+      ["Model botol", "200+"],
+      ["Brand pelanggan", "1.500+"],
+      ["Ready stock mulai", "1 pcs"],
+    ] as [string, string][],
+    heroAlt: (name: string) =>
+      `Botol parfum kaca merah, hitam dan bening dengan tutup gold dan hitam di showroom ${name}, Jakarta Pusat`,
     catEyebrow: "Produk",
     catH: "Kategori botol parfum",
     sizesAria: "Ukuran populer",
@@ -378,7 +428,10 @@ const id: Dict = {
     ctaWa: "Chat WhatsApp",
     ctaForm: "Isi formulir",
   },
-  clients: { h: "Dipakai brand parfum di seluruh Indonesia", note: "Contoh logo. Logo klien asli akan dipasang di sini." },
+  clients: {
+    h: "Dipakai brand parfum di seluruh Indonesia",
+    note: "Contoh logo. Logo klien asli akan dipasang di sini.",
+  },
   showroom: {
     eyebrow: "Showroom",
     homeH1: "Showroom botol parfum ",
@@ -421,8 +474,7 @@ const id: Dict = {
     h1: "Pengiriman ",
     hem: "ke seluruh Indonesia",
     ask: "Tanya ongkos kirim",
-    lead:
-      "Setiap pesanan dibungkus bubble wrap dan lakban fragile, lalu dikirim lewat truk, kargo atau kurir. Pesanan juga bisa diambil di gudang kami.",
+    lead: "Setiap pesanan dibungkus bubble wrap dan lakban fragile, lalu dikirim lewat truk, kargo atau kurir. Pesanan juga bisa diambil di gudang kami.",
     altText: {
       "container-arrives": "Kontainer botol parfum tiba di gudang Gita Perfume Bottle",
       "unloading-into-the-warehouse": "Dus botol parfum dibongkar dari kontainer ke gudang",
@@ -443,8 +495,7 @@ const id: Dict = {
     storyH: "Cerita singkat",
     story1: (name: string, year: string) =>
       `${name} mulai berjualan botol parfum pada tahun ${year}, awalnya untuk toko-toko refill parfum. Sekarang kami juga menyediakan cetak logo, tutup dan kemasan.`,
-    story2:
-      "Pelanggan kami antara lain brand parfum lokal, toko refill dan seller marketplace di seluruh Indonesia.",
+    story2: "Pelanggan kami antara lain brand parfum lokal, toko refill dan seller marketplace di seluruh Indonesia.",
     photoAlt: (name: string) => `Botol parfum kaca dengan tutup gold, rose gold dan hitam di showroom ${name}`,
     headerAlt: (name: string) => `Rak botol parfum di showroom ${name}, Jakarta Pusat`,
     valuesEyebrow: "Layanan",
@@ -495,17 +546,33 @@ const id: Dict = {
     formNote: "Setelah klik Kirim, WhatsApp akan terbuka dengan pesan yang sudah terisi.",
     faqH: "Pertanyaan umum",
     faqs: [
-      { q: "Berapa minimal order?", a: "Barang ready stock tidak ada minimal order, bisa beli mulai 1 pcs selama stok tersedia. Botol pre-order (PO), termasuk seri GP, minimal order 10.000 pcs. Untuk cetak logo atau cetakan custom, silakan tanya jumlah minimalnya." },
-      { q: "Apakah bisa cetak logo di botol?", a: "Bisa. Tersedia sablon, hot stamping, frosting dan spray warna. Desain dikirim dulu untuk dicek sebelum produksi." },
-      { q: "Berapa lama proses produksi?", a: "Barang ready stock dikirim dalam 1–3 hari kerja. Order custom sekitar 2–4 minggu setelah sampel disetujui." },
+      {
+        q: "Berapa minimal order?",
+        a: "Barang ready stock tidak ada minimal order, bisa beli mulai 1 pcs selama stok tersedia. Botol pre-order (PO), termasuk seri GP, minimal order 10.000 pcs. Untuk cetak logo atau cetakan custom, silakan tanya jumlah minimalnya.",
+      },
+      {
+        q: "Apakah bisa cetak logo di botol?",
+        a: "Bisa. Tersedia sablon, hot stamping, frosting dan spray warna. Desain dikirim dulu untuk dicek sebelum produksi.",
+      },
+      {
+        q: "Berapa lama proses produksi?",
+        a: "Barang ready stock dikirim dalam 1–3 hari kerja. Order custom sekitar 2–4 minggu setelah sampel disetujui.",
+      },
       { q: "Apakah bisa kirim ke luar Jakarta?", a: "Bisa, kami kirim ke seluruh Indonesia lewat kargo dan kurir." },
-      { q: "Di mana lokasi toko?", a: "Gudang dan showroom kami di Jl. KH. Hasyim Ashari No. 137, Jakarta Pusat 10140. Bisa datang langsung, atau order lewat WhatsApp dan Shopee." },
-      { q: "Apakah bisa beli grosir?", a: "Bisa. Harga grosir tergantung model, ukuran dan jumlah order. Kirim model dan jumlahnya lewat WhatsApp untuk info harga." },
+      {
+        q: "Di mana lokasi toko?",
+        a: "Gudang dan showroom kami di Jl. KH. Hasyim Ashari No. 137, Jakarta Pusat 10140. Bisa datang langsung, atau order lewat WhatsApp dan Shopee.",
+      },
+      {
+        q: "Apakah bisa beli grosir?",
+        a: "Bisa. Harga grosir tergantung model, ukuran dan jumlah order. Kirim model dan jumlahnya lewat WhatsApp untuk info harga.",
+      },
     ],
   },
   catalog: {
     h1: "Katalog botol parfum",
-    intro: "Botol parfum kaca dan botol spray parfum ukuran 3 ml sampai 150 ml, dari katalog Oktober 2026. Ready stock mulai 1 pcs, botol pre-order (PO) minimal 10.000 pcs. Semua bisa cetak logo.",
+    intro:
+      "Botol parfum kaca dan botol spray parfum ukuran 3 ml sampai 150 ml, dari katalog Oktober 2026. Ready stock mulai 1 pcs, botol pre-order (PO) minimal 10.000 pcs. Semua bisa cetak logo.",
     all: "Semua",
     catsAria: "Kategori produk",
     countTpl: { one: "{n} produk", many: "{n} produk" },

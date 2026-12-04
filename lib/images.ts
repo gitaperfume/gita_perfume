@@ -35,7 +35,8 @@ export function productPhotos(slug: string): string[] {
 export const categoryPhoto = (slug: string) => find("images/categories", slug);
 export const heroPhoto = () => find("images", "hero");
 export const aboutPhoto = () => find("images", "about");
-export const logoFile = () => find("images", "logo") ?? (fs.existsSync(path.join(PUBLIC, "images/logo.svg")) ? "/images/logo.svg" : undefined);
+export const logoFile = () =>
+  find("images", "logo") ?? (fs.existsSync(path.join(PUBLIC, "images/logo.svg")) ? "/images/logo.svg" : undefined);
 
 /** Warehouse / ready-stock photos (home + about): every image in /public/images/facility, in filename order. */
 export const facilityPhotos = () => list("images/facility");
@@ -51,11 +52,20 @@ export const showroomPhotos = () => list("images/showroom");
 
 /** Lookup key for per-photo captions and alt text: "/images/showroom/01-front-desk.jpg" -> "front-desk". */
 export const photoKey = (src: string) =>
-  src.split("/").pop()!.replace(/\.[^.]+$/, "").replace(/^\d+[-_ ]*/, "");
+  src
+    .split("/")
+    .pop()!
+    .replace(/\.[^.]+$/, "")
+    .replace(/^\d+[-_ ]*/, "");
 
 /** Turns "02-screen-printing.jpg" into "Screen printing" for alt text and captions. */
 export function captionFromFile(src: string) {
-  const base = src.split("/").pop()!.replace(/\.[^.]+$/, "").replace(/^\d+[-_ ]*/, "").replace(/[-_]+/g, " ");
+  const base = src
+    .split("/")
+    .pop()!
+    .replace(/\.[^.]+$/, "")
+    .replace(/^\d+[-_ ]*/, "")
+    .replace(/[-_]+/g, " ");
   // Keep the file's own capitals (e.g. "ZF-Parfume" -> "ZF Parfume"); otherwise capitalise the first letter.
   return base === base.toLowerCase() ? base.charAt(0).toUpperCase() + base.slice(1) : base;
 }

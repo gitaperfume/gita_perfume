@@ -19,11 +19,21 @@ function pageFor(slug: string, lang: Lang) {
   const size = getSizePage(slug);
   if (size) {
     const items = productsWithSize(size.size, lang);
-    return { title: m.sizeTitle(size.n), intro: m.sizeIntro(size.n, items.length), description: m.sizeDesc(size.n, items.length), items };
+    return {
+      title: m.sizeTitle(size.n),
+      intro: m.sizeIntro(size.n, items.length),
+      description: m.sizeDesc(size.n, items.length),
+      items,
+    };
   }
   const c = getCategory(slug, lang);
   if (!c) return null;
-  return { title: c.title, intro: c.blurb, description: m.categoryDesc(c.blurb, c.slug === "pre-order-bottles"), items: productsIn(c.slug, lang) };
+  return {
+    title: c.title,
+    intro: c.blurb,
+    description: m.categoryDesc(c.blurb, c.slug === "pre-order-bottles"),
+    items: productsIn(c.slug, lang),
+  };
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {

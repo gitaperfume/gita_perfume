@@ -31,7 +31,7 @@ export default function LangSwitch({ lang, label }: { lang: Lang; label: string 
           >
             {langLabel[l].short}
           </Link>
-        )
+        ),
       )}
     </nav>
   );

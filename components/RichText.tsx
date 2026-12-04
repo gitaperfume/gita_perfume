@@ -16,14 +16,24 @@ export default function RichText({ text, lang }: { text: string; lang: Lang }) {
       const to = m[3];
       out.push(
         to.startsWith("/") ? (
-          <Link key={m.index} href={href(lang, to)}>{m[2]}</Link>
+          <Link key={m.index} href={href(lang, to)}>
+            {m[2]}
+          </Link>
         ) : (
-          <a key={m.index} href={to} target="_blank" rel="noopener">{m[2]}</a>
-        )
+          <a key={m.index} href={to} target="_blank" rel="noopener">
+            {m[2]}
+          </a>
+        ),
       );
     }
     last = m.index! + m[0].length;
   }
   if (last < text.length) out.push(text.slice(last));
-  return <>{out.map((n, i) => <Fragment key={i}>{n}</Fragment>)}</>;
+  return (
+    <>
+      {out.map((n, i) => (
+        <Fragment key={i}>{n}</Fragment>
+      ))}
+    </>
+  );
 }

@@ -13,7 +13,9 @@ export const site = {
   // so canonical links, sitemap and social previews point at a page that exists.
   url:
     process.env.NEXT_PUBLIC_SITE_URL ||
-    (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "https://gitaperfume.vercel.app"),
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : "https://gitaperfume.vercel.app"),
   // Search engines may index the PRODUCTION deployment only. Vercel preview builds (one per PR)
   // and local dev stay noindex so duplicates never reach Google.
   // Set NEXT_PUBLIC_ALLOW_INDEXING=0 in Vercel to hide production too.

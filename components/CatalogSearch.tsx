@@ -12,7 +12,12 @@ import { useRef, useState } from "react";
  * hiding them is a side effect of the user's typing, and the empty-result message is set in the
  * same event.
  */
-export default function CatalogSearch({ label, placeholder, countLabel, noResults }: {
+export default function CatalogSearch({
+  label,
+  placeholder,
+  countLabel,
+  noResults,
+}: {
   label: string;
   placeholder: string;
   countLabel: { one: string; many: string };
@@ -42,7 +47,9 @@ export default function CatalogSearch({ label, placeholder, countLabel, noResult
 
   return (
     <div className="catalog-search" ref={ref}>
-      <label className="sr-only" htmlFor="catalog-q">{label}</label>
+      <label className="sr-only" htmlFor="catalog-q">
+        {label}
+      </label>
       <input
         id="catalog-q"
         type="search"
@@ -52,7 +59,11 @@ export default function CatalogSearch({ label, placeholder, countLabel, noResult
         autoComplete="off"
         enterKeyHint="search"
       />
-      {shown === 0 && <p className="muted catalog-empty" role="status">{noResults}</p>}
+      {shown === 0 && (
+        <p className="muted catalog-empty" role="status">
+          {noResults}
+        </p>
+      )}
     </div>
   );
 }

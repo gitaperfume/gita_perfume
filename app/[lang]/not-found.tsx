@@ -11,8 +11,16 @@ export default function NotFound() {
     <section className="section">
       <div className="container narrow" style={{ textAlign: "center" }}>
         <h1>{t.h}</h1>
-        <p className="lead">{t.p}<br /><span className="muted" lang="en">{en.p}</span></p>
-        <Link href={`/${defaultLocale}/catalog`} className="btn">{t.btn}</Link>
+        <p className="lead">
+          {t.p}
+          <br />
+          <span className="muted" lang="en">
+            {en.p}
+          </span>
+        </p>
+        <Link href={`/${defaultLocale}/catalog`} className="btn">
+          {t.btn}
+        </Link>
       </div>
     </section>
   );

@@ -28,7 +28,9 @@ export default async function Home({ params }: Props) {
   const t = getDict(lang);
   const h = t.home;
   const categories = getCategories(lang);
-  const featured = getProducts(lang).filter((p) => p.featured).slice(0, 8);
+  const featured = getProducts(lang)
+    .filter((p) => p.featured)
+    .slice(0, 8);
   const hero = heroPhoto();
   return (
     <>
@@ -36,16 +38,26 @@ export default async function Home({ params }: Props) {
         <div className="container hero-grid">
           <div className="hero-copy">
             <p className="eyebrow">{h.eyebrow}</p>
-            <h1>{h.h1a}<em>{h.h1em}</em></h1>
+            <h1>
+              {h.h1a}
+              <em>{h.h1em}</em>
+            </h1>
             <p className="lead">{h.lead(site.name)}</p>
             <div className="cta-row">
-              <Link href={href(lang, "/catalog")} className="btn">{h.browse}</Link>
+              <Link href={href(lang, "/catalog")} className="btn">
+                {h.browse}
+              </Link>
               <a href={waLink(t.wa.quote)} className="btn btn-ghost" target="_blank" rel="noopener">
                 {t.common.getQuoteWa}
               </a>
             </div>
             <dl className="stats">
-              {h.stats.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
+              {h.stats.map(([k, v]) => (
+                <div key={k}>
+                  <dt>{k}</dt>
+                  <dd>{v}</dd>
+                </div>
+              ))}
             </dl>
           </div>
           {hero ? (
@@ -54,9 +66,15 @@ export default async function Home({ params }: Props) {
             </div>
           ) : (
             <div className="hero-art" aria-hidden="true">
-              <div className="hero-bottle b1"><BottleArt shape="tall" glass="#dde3e6" cap="#1f1b16" /></div>
-              <div className="hero-bottle b2"><BottleArt shape="square" glass="#e9dfd0" cap="#b08a4a" /></div>
-              <div className="hero-bottle b3"><BottleArt shape="round" glass="#f2d9d0" cap="#b08a4a" /></div>
+              <div className="hero-bottle b1">
+                <BottleArt shape="tall" glass="#dde3e6" cap="#1f1b16" />
+              </div>
+              <div className="hero-bottle b2">
+                <BottleArt shape="square" glass="#e9dfd0" cap="#b08a4a" />
+              </div>
+              <div className="hero-bottle b3">
+                <BottleArt shape="round" glass="#f2d9d0" cap="#b08a4a" />
+              </div>
             </div>
           )}
         </div>
@@ -71,28 +89,39 @@ export default async function Home({ params }: Props) {
               <p className="eyebrow">{h.catEyebrow}</p>
               <h2 id="cat-h">{h.catH}</h2>
             </div>
-            <Link href={href(lang, "/catalog")} className="link-arrow">{h.viewCatalog}</Link>
+            <Link href={href(lang, "/catalog")} className="link-arrow">
+              {h.viewCatalog}
+            </Link>
           </div>
           <div className="cat-grid">
             {categories.map((c) => {
               const photo = categoryPhoto(c.slug);
               return (
-              <Link key={c.slug} href={href(lang, `/catalog/${c.slug}`)} className="cat-tile">
-                {photo ? (
-                  <span className="cat-photo"><Image src={photo} alt={c.title} fill sizes="96px" /></span>
-                ) : (
-                  <BottleArt shape={c.shape} title={c.name} glass={c.shape === "box" ? "#2d2a26" : "#e9dfd0"} cap="#b08a4a" />
-                )}
-                <h3>{c.name}</h3>
-                <p className="muted small">{c.blurb}</p>
-              </Link>
+                <Link key={c.slug} href={href(lang, `/catalog/${c.slug}`)} className="cat-tile">
+                  {photo ? (
+                    <span className="cat-photo">
+                      <Image src={photo} alt={c.title} fill sizes="96px" />
+                    </span>
+                  ) : (
+                    <BottleArt
+                      shape={c.shape}
+                      title={c.name}
+                      glass={c.shape === "box" ? "#2d2a26" : "#e9dfd0"}
+                      cap="#b08a4a"
+                    />
+                  )}
+                  <h3>{c.name}</h3>
+                  <p className="muted small">{c.blurb}</p>
+                </Link>
               );
             })}
           </div>
           <nav aria-label={h.sizesAria} className="chips chips-sizes">
             <span className="chips-label">{h.sizesAria}:</span>
             {sizePages.map((s) => (
-              <Link key={s.slug} href={href(lang, `/catalog/${s.slug}`)} className="chip">{h.sizeLink(s.n)}</Link>
+              <Link key={s.slug} href={href(lang, `/catalog/${s.slug}`)} className="chip">
+                {h.sizeLink(s.n)}
+              </Link>
             ))}
           </nav>
         </div>
@@ -122,10 +151,14 @@ export default async function Home({ params }: Props) {
               <p className="eyebrow">{h.featEyebrow}</p>
               <h2 id="feat-h">{h.featH}</h2>
             </div>
-            <Link href={href(lang, "/catalog")} className="link-arrow">{h.allProducts}</Link>
+            <Link href={href(lang, "/catalog")} className="link-arrow">
+              {h.allProducts}
+            </Link>
           </div>
           <div className="product-grid">
-            {featured.map((p) => <ProductCard key={p.slug} p={p} lang={lang} />)}
+            {featured.map((p) => (
+              <ProductCard key={p.slug} p={p} lang={lang} />
+            ))}
           </div>
         </div>
       </section>
@@ -157,10 +190,16 @@ export default async function Home({ params }: Props) {
               <p className="eyebrow">{t.guides.homeEyebrow}</p>
               <h2 id="guides-h">{t.guides.homeH}</h2>
             </div>
-            <Link href={href(lang, "/panduan")} className="link-arrow">{t.guides.allGuides}</Link>
+            <Link href={href(lang, "/panduan")} className="link-arrow">
+              {t.guides.allGuides}
+            </Link>
           </div>
           <div className="guide-grid">
-            {guidesByDate().slice(0, 3).map((g) => <GuideCard key={g.slug} g={g} lang={lang} headingLevel={3} />)}
+            {guidesByDate()
+              .slice(0, 3)
+              .map((g) => (
+                <GuideCard key={g.slug} g={g} lang={lang} headingLevel={3} />
+              ))}
           </div>
         </div>
       </section>
@@ -172,8 +211,12 @@ export default async function Home({ params }: Props) {
             <p>{h.ctaP}</p>
           </div>
           <div className="cta-row">
-            <a href={waLink(t.wa.default)} className="btn btn-light" target="_blank" rel="noopener">{h.ctaWa}</a>
-            <Link href={href(lang, "/contact")} className="btn btn-outline-light">{h.ctaForm}</Link>
+            <a href={waLink(t.wa.default)} className="btn btn-light" target="_blank" rel="noopener">
+              {h.ctaWa}
+            </a>
+            <Link href={href(lang, "/contact")} className="btn btn-outline-light">
+              {h.ctaForm}
+            </Link>
           </div>
         </div>
       </section>

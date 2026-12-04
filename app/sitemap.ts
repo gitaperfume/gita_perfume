@@ -29,7 +29,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: lastModified ?? now,
       changeFrequency,
       priority,
-      alternates: { languages: { ...Object.fromEntries(locales.map((l) => [l, u(href(l, path))])), "x-default": u(path === "/" ? "/" : href("id", path)) } },
-    }))
+      alternates: {
+        languages: {
+          ...Object.fromEntries(locales.map((l) => [l, u(href(l, path))])),
+          "x-default": u(path === "/" ? "/" : href("id", path)),
+        },
+      },
+    })),
   );
 }

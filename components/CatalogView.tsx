@@ -34,9 +34,20 @@ export default function CatalogView({ lang, title, intro, items, active }: Props
             noResults={t.noResults}
           />
           <nav aria-label={t.catsAria} className="chips">
-            <Link href={href(lang, "/catalog")} className={!active ? "chip active" : "chip"} aria-current={!active ? "page" : undefined}>{t.all}</Link>
+            <Link
+              href={href(lang, "/catalog")}
+              className={!active ? "chip active" : "chip"}
+              aria-current={!active ? "page" : undefined}
+            >
+              {t.all}
+            </Link>
             {categories.map((c) => (
-              <Link key={c.slug} href={href(lang, `/catalog/${c.slug}`)} className={active === c.slug ? "chip active" : "chip"} aria-current={active === c.slug ? "page" : undefined}>
+              <Link
+                key={c.slug}
+                href={href(lang, `/catalog/${c.slug}`)}
+                className={active === c.slug ? "chip active" : "chip"}
+                aria-current={active === c.slug ? "page" : undefined}
+              >
                 {c.name}
               </Link>
             ))}
@@ -44,7 +55,12 @@ export default function CatalogView({ lang, title, intro, items, active }: Props
           <nav aria-label={t.sizesAria} className="chips chips-sizes">
             <span className="chips-label">{t.sizesAria}:</span>
             {sizePages.map((s) => (
-              <Link key={s.slug} href={href(lang, `/catalog/${s.slug}`)} className={active === s.slug ? "chip active" : "chip"} aria-current={active === s.slug ? "page" : undefined}>
+              <Link
+                key={s.slug}
+                href={href(lang, `/catalog/${s.slug}`)}
+                className={active === s.slug ? "chip active" : "chip"}
+                aria-current={active === s.slug ? "page" : undefined}
+              >
                 {s.size}
               </Link>
             ))}
@@ -52,12 +68,16 @@ export default function CatalogView({ lang, title, intro, items, active }: Props
           <p className="muted small result-count">{t.count(items.length)}</p>
           <h2 className="sr-only">{t.listH}</h2>
           <div className="product-grid">
-            {items.map((p) => <ProductCard key={p.slug} p={p} lang={lang} />)}
+            {items.map((p) => (
+              <ProductCard key={p.slug} p={p} lang={lang} />
+            ))}
           </div>
           <aside className="note-box">
             <h2>{t.noteH}</h2>
             <p>{t.noteP}</p>
-            <Link href={href(lang, "/contact")} className="btn btn-sm">{t.noteBtn}</Link>
+            <Link href={href(lang, "/contact")} className="btn btn-sm">
+              {t.noteBtn}
+            </Link>
           </aside>
         </div>
       </section>

@@ -12,7 +12,15 @@ import { site, waLink } from "@/lib/site";
  * "about": captioned gallery on the About page.
  * tone="bronze" gives a warm monochrome look instead of natural colour.
  */
-export default function Warehouse({ variant, lang, tone = "natural" }: { variant: "band" | "strip" | "about"; lang: Lang; tone?: "natural" | "bronze" }) {
+export default function Warehouse({
+  variant,
+  lang,
+  tone = "natural",
+}: {
+  variant: "band" | "strip" | "about";
+  lang: Lang;
+  tone?: "natural" | "bronze";
+}) {
   const t = getDict(lang);
   const w = t.warehouse;
   const askStock = t.wa.stock;
@@ -28,7 +36,9 @@ export default function Warehouse({ variant, lang, tone = "natural" }: { variant
     return (
       <div className={`wh-strip${toneCls}`}>
         {photos.slice(0, 3).map((src) => (
-          <div key={src} className="wh-img"><Image src={src} alt={altFor(src)} fill sizes="(max-width: 640px) 50vw, 380px" /></div>
+          <div key={src} className="wh-img">
+            <Image src={src} alt={altFor(src)} fill sizes="(max-width: 640px) 50vw, 380px" />
+          </div>
         ))}
       </div>
     );
@@ -42,11 +52,15 @@ export default function Warehouse({ variant, lang, tone = "natural" }: { variant
             <p className="eyebrow">{w.readyEyebrow}</p>
             <h2 id="stock-h">{w.bandH(site.address.city)}</h2>
           </div>
-          <a href={waLink(askStock)} className="link-arrow" target="_blank" rel="noopener">{w.check}</a>
+          <a href={waLink(askStock)} className="link-arrow" target="_blank" rel="noopener">
+            {w.check}
+          </a>
         </div>
         <div className="wh-band">
           {photos.slice(0, 3).map((src) => (
-            <div key={src} className="wh-img"><Image src={src} alt={altFor(src)} fill sizes="(max-width: 640px) 100vw, 34vw" /></div>
+            <div key={src} className="wh-img">
+              <Image src={src} alt={altFor(src)} fill sizes="(max-width: 640px) 100vw, 34vw" />
+            </div>
           ))}
         </div>
       </section>
@@ -61,13 +75,22 @@ export default function Warehouse({ variant, lang, tone = "natural" }: { variant
             <p className="eyebrow">{w.eyebrow}</p>
             <h2 id="stock-h">{w.aboutH(site.address.city)}</h2>
           </div>
-          <a href={waLink(askStock)} className="link-arrow" target="_blank" rel="noopener">{w.check}</a>
+          <a href={waLink(askStock)} className="link-arrow" target="_blank" rel="noopener">
+            {w.check}
+          </a>
         </div>
         <p className="lead">{w.aboutLead}</p>
         <div className="wh-gallery">
           {photos.map((src) => (
             <figure key={src} className="wh-figure">
-              <div className="wh-img"><Image src={src} alt={altFor(src)} fill sizes="(max-width: 640px) 100vw, (max-width: 1180px) 33vw, 380px" /></div>
+              <div className="wh-img">
+                <Image
+                  src={src}
+                  alt={altFor(src)}
+                  fill
+                  sizes="(max-width: 640px) 100vw, (max-width: 1180px) 33vw, 380px"
+                />
+              </div>
               <figcaption>{caption(src)}</figcaption>
             </figure>
           ))}

@@ -65,7 +65,9 @@ export default async function RootLayout({ children, params }: Props) {
   return (
     <html lang={lang} className={`${serif.variable} ${sans.variable}`} data-scroll-behavior="smooth">
       <body>
-        <a href="#main" className="skip-link">{t.common.skip}</a>
+        <a href="#main" className="skip-link">
+          {t.common.skip}
+        </a>
         <Header lang={lang} />
         <main id="main">{children}</main>
         <Footer lang={lang} />

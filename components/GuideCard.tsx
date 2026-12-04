@@ -12,7 +12,13 @@ export default function GuideCard({ g, lang, headingLevel = 2 }: { g: Guide; lan
     <article className="guide-card">
       <Link href={href(lang, `/panduan/${g.slug}`)} className="guide-card-link">
         <span className="guide-card-img">
-          <Image src={g.cover} alt="" fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 380px" style={{ objectPosition: g.coverPos }} />
+          <Image
+            src={g.cover}
+            alt=""
+            fill
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 380px"
+            style={{ objectPosition: g.coverPos }}
+          />
         </span>
         <span className="guide-card-body">
           <span className="guide-meta">{ui.minRead(readingMinutes(t))}</span>
