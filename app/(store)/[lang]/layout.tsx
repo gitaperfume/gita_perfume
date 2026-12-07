@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
-import "../globals.css";
+import "../../globals.css";
 import { sans, serif } from "@/lib/fonts";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
