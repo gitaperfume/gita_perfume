@@ -50,7 +50,8 @@ function catalogLabel(path: string, lang: Lang) {
 }
 
 export default async function GuidePage({ params }: Params) {
-  const { lang, slug } = (await params) as { lang: Lang; slug: string };
+  const { lang, slug } = await params;
+  if (!isLang(lang)) notFound();
   const g = getGuide(slug);
   if (!g) notFound();
   const d = getDict(lang);

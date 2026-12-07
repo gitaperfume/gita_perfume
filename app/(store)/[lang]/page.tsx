@@ -1,3 +1,4 @@
+import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
@@ -11,7 +12,7 @@ import Shipping from "@/components/Shipping";
 import Warehouse from "@/components/Warehouse";
 import { getDict } from "@/lib/dictionaries";
 import { guidesByDate } from "@/lib/guides";
-import { alternates, href, isLang, type Lang } from "@/lib/i18n";
+import { alternates, href, isLang } from "@/lib/i18n";
 import { getCategories, getProducts, sizePages } from "@/lib/products";
 import { site, waLink } from "@/lib/site";
 
@@ -24,7 +25,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function Home({ params }: Props) {
-  const lang = (await params).lang as Lang;
+  const { lang } = await params;
+  if (!isLang(lang)) notFound();
   const t = getDict(lang);
   const h = t.home;
   const categories = getCategories(lang);

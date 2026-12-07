@@ -1,3 +1,4 @@
+import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
@@ -7,7 +8,7 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import Showroom from "@/components/Showroom";
 import Warehouse from "@/components/Warehouse";
 import { getDict } from "@/lib/dictionaries";
-import { alternates, href, isLang, type Lang } from "@/lib/i18n";
+import { alternates, href, isLang } from "@/lib/i18n";
 import { site } from "@/lib/site";
 
 type Props = { params: Promise<{ lang: string }> };
@@ -26,7 +27,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function AboutPage({ params }: Props) {
-  const lang = (await params).lang as Lang;
+  const { lang } = await params;
+  if (!isLang(lang)) notFound();
   const t = getDict(lang);
   const a = t.about;
   const story = aboutPhoto();

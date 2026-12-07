@@ -27,4 +27,14 @@ describe("proxy", () => {
     const res = proxy(req("/about", { "accept-language": "en", cookie: "NEXT_LOCALE=id" }));
     expect(res.headers.get("location")).toBe("http://localhost/id/about");
   });
+
+  it.each(["/admin", "/admin/products", "/api/health"])("leaves %s alone", (path) => {
+    const res = proxy(req(path, { "accept-language": "en" }));
+    expect(res.headers.get("location")).toBeNull();
+  });
+
+  it("still redirects paths that only start with the same letters", () => {
+    const res = proxy(req("/administrasi"));
+    expect(res.headers.get("location")).toBe("http://localhost/id/administrasi");
+  });
 });

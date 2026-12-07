@@ -50,7 +50,8 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 }
 
 export default async function CategoryPage({ params }: Params) {
-  const { lang, category } = (await params) as { lang: Lang; category: string };
+  const { lang, category } = await params;
+  if (!isLang(lang)) notFound();
   const page = pageFor(category, lang);
   if (!page) notFound();
   return <CatalogView lang={lang} title={page.title} intro={page.intro} items={page.items} active={category} />;

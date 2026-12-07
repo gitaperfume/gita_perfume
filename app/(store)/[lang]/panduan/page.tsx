@@ -1,10 +1,11 @@
+import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import GuideCard from "@/components/GuideCard";
 import JsonLd from "@/components/JsonLd";
 import { getDict } from "@/lib/dictionaries";
 import { guidesByDate } from "@/lib/guides";
-import { alternates, href, isLang, type Lang } from "@/lib/i18n";
+import { alternates, href, isLang } from "@/lib/i18n";
 import { site, waLink } from "@/lib/site";
 
 type Props = { params: Promise<{ lang: string }> };
@@ -22,7 +23,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function GuidesPage({ params }: Props) {
-  const lang = (await params).lang as Lang;
+  const { lang } = await params;
+  if (!isLang(lang)) notFound();
   const d = getDict(lang);
   const t = d.guides;
   const list = guidesByDate();

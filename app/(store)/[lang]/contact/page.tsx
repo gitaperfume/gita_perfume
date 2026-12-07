@@ -1,3 +1,4 @@
+import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Breadcrumbs from "@/components/Breadcrumbs";
@@ -6,7 +7,7 @@ import ShopeeIcon from "@/components/ShopeeIcon";
 import WaForm from "@/components/WaForm";
 import { buildingPhoto } from "@/lib/images";
 import { getDict } from "@/lib/dictionaries";
-import { alternates, href, isLang, type Lang } from "@/lib/i18n";
+import { alternates, href, isLang } from "@/lib/i18n";
 import { getCategories } from "@/lib/products";
 import { hoursText, site, waLink, mapsEmbed, mapsLink } from "@/lib/site";
 
@@ -26,7 +27,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function ContactPage({ params }: Props) {
-  const lang = (await params).lang as Lang;
+  const { lang } = await params;
+  if (!isLang(lang)) notFound();
   const t = getDict(lang);
   const c = t.contact;
   const faqs = c.faqs;

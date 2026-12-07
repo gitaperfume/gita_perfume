@@ -1,7 +1,8 @@
+import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import CatalogView from "@/components/CatalogView";
 import { getDict } from "@/lib/dictionaries";
-import { alternates, href, isLang, type Lang } from "@/lib/i18n";
+import { alternates, href, isLang } from "@/lib/i18n";
 import { getProducts } from "@/lib/products";
 
 type Props = { params: Promise<{ lang: string }> };
@@ -19,7 +20,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function CatalogPage({ params }: Props) {
-  const lang = (await params).lang as Lang;
+  const { lang } = await params;
+  if (!isLang(lang)) notFound();
   const t = getDict(lang).catalog;
   return <CatalogView lang={lang} title={t.h1} intro={t.intro} items={getProducts(lang)} />;
 }

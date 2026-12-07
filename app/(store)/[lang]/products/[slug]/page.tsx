@@ -7,7 +7,7 @@ import BottleArt from "@/components/BottleArt";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import ProductCard from "@/components/ProductCard";
 import { getDict } from "@/lib/dictionaries";
-import { alternates, href, isLang, locales, type Lang } from "@/lib/i18n";
+import { alternates, href, isLang, locales } from "@/lib/i18n";
 import {
   getCategory,
   getProduct,
@@ -42,7 +42,8 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 }
 
 export default async function ProductPage({ params }: Params) {
-  const { lang, slug } = (await params) as { lang: Lang; slug: string };
+  const { lang, slug } = await params;
+  if (!isLang(lang)) notFound();
   const t = getDict(lang);
   const tp = t.product;
   const p = getProduct(slug, lang);
