@@ -1,6 +1,7 @@
 # Plan 3: Migrasi styling ke Tailwind CSS v4 dan shadcn/ui (kerangka)
 
-**Tanggal:** 2026-12-02
+**Tanggal:** 2026-12-02 (diperbarui 2026-12-09: halaman per produk sudah dihapus, ada kotak foto Google Drive di
+katalog, dan Vercel Web Analytics sudah terpasang)
 
 **Tujuan:** Mengganti CSS manual (`app/globals.css`) dengan Tailwind CSS v4 dan shadcn/ui sesuai
 [ADR 0007](../adr/0007-tailwind-v4-dan-shadcn-ui.md), **tanpa perubahan tampilan yang tidak disengaja**.
@@ -29,9 +30,10 @@ komponen dilengkapi setelah Plan 2 di-merge, karena Plan 2 memindahkan semua kom
 ## Fase 0: Screenshot test sebagai acuan
 
 - Pasang Playwright (`@playwright/test`), lalu buat `tests/visual/pages.spec.ts` dengan `toHaveScreenshot()`.
-- Halaman: `/id`, `/id/catalog`, `/id/catalog/screw-spray-bottles`, `/id/catalog/30ml`, `/id/products/adg-doff`,
-  `/id/panduan`, satu artikel panduan, `/id/about`, `/id/contact`, halaman 404, serta `/en` dan
-  `/en/products/adg-doff` untuk teks Inggris yang lebih panjang.
+- Halaman: `/id`, `/id/catalog`, `/id/catalog/screw-spray-bottles`, `/id/catalog/30ml`, `/id/panduan`, satu
+  artikel panduan, `/id/about`, `/id/contact`, halaman 404, serta `/en` dan `/en/catalog/screw-spray-bottles`
+  untuk teks Inggris yang lebih panjang. Produk tidak punya halaman sendiri lagi (`/id/products/...` hanya redirect),
+  jadi tampilan produk cukup dites lewat kartunya di halaman kategori.
 - Dua ukuran layar: HP 390×844 dan desktop 1280×800. Tambah satu skenario menu mobile dalam keadaan terbuka.
 - Screenshot halaman penuh (`fullPage: true`), dengan animasi dimatikan (`animations: "disabled"`) dan toleransi
   kecil (misalnya `maxDiffPixelRatio: 0.01`).
@@ -96,11 +98,10 @@ Urutan (satu PR per baris, screenshot test hijau di setiap PR):
 | # | Bagian | File utama | Catatan |
 |---|---|---|---|
 | 1 | Kerangka bersama | `components/Header`, `Footer`, `MobileMenu`, `Breadcrumbs`, `LangSwitch` | Tampil di semua halaman, jadi dikerjakan paling awal |
-| 2 | Katalog | `features/catalog/components/*` | `ProductCard`, chip kategori, kotak pencarian |
-| 3 | Detail produk | `app/(store)/[lang]/products/[slug]/page.tsx` | Galeri, pills ukuran, tabel spesifikasi (`table`) |
-| 4 | Panduan | `features/guides/components/*`, halaman panduan | Tipografi artikel, daftar isi, tabel, FAQ `<details>` |
-| 5 | Beranda dan perusahaan | `app/(store)/[lang]/page.tsx`, `features/company/components/*` | Hero, kategori, showroom, gudang, pengiriman, logo klien |
-| 6 | About, contact, error | Halaman terkait, `features/enquiry/components/WaForm` | Form memakai `input`, `textarea`, `label`, `button` |
+| 2 | Katalog | `features/catalog/components/*` | `ProductCard` (termasuk tulisan "Tanya harga via WhatsApp" dan sorotan `:target` saat dibuka dari link produk lama), `DrivePhotos`, chip kategori, kotak pencarian |
+| 3 | Panduan | `features/guides/components/*`, halaman panduan | Tipografi artikel, daftar isi, tabel (`table`), FAQ `<details>` |
+| 4 | Beranda dan perusahaan | `app/(store)/[lang]/page.tsx`, `features/company/components/*` | Hero, kategori, showroom, gudang, pengiriman, logo klien |
+| 5 | About, contact, error | Halaman terkait, `features/enquiry/components/WaForm` | Form memakai `input`, `textarea`, `label`, `button` |
 
 Di setiap baris: ganti class, hapus aturan CSS lama yang sudah tidak dipakai, jalankan screenshot test, lalu
 perbarui baseline **hanya** untuk perubahan yang disengaja dan sebutkan alasannya di deskripsi PR.
@@ -117,8 +118,9 @@ perbarui baseline **hanya** untuk perubahan yang disengaja dan sebutkan alasanny
 - [ ] Tidak ada lagi CSS lama di luar `@theme`, `base`, dan `@utility`
 - [ ] Screenshot test hijau untuk semua halaman dan kedua ukuran layar
 - [ ] Lighthouse Accessibility ≥ hasil setelah Plan 1. Performance tidak turun lebih dari 3 poin.
-- [ ] JavaScript yang dikirim ke browser tidak bertambah, kecuali dari komponen interaktif yang memang disengaja
-- [ ] `npm run check:site` OK (454 halaman)
+- [ ] JavaScript yang dikirim ke browser tidak bertambah, kecuali dari komponen interaktif yang memang disengaja.
+  Acuannya diukur setelah Vercel Web Analytics terpasang.
+- [ ] `npm run check:site` OK (40 halaman)
 - [ ] `typecheck`, `lint`, `format:check`, `test`, dan `build` hijau
 - [ ] README menjelaskan token tema dan cara menambah komponen shadcn
 
