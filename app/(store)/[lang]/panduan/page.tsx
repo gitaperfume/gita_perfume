@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Breadcrumbs from "@/components/Breadcrumbs";
-import GuideCard from "@/components/GuideCard";
+import GuideCard from "@/features/guides/components/GuideCard";
 import JsonLd from "@/components/JsonLd";
 import { getDict } from "@/lib/dictionaries";
 import { getGuidesByDate } from "@/features/guides/data";

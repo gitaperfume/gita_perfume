@@ -4,7 +4,7 @@ import Image from "next/image";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import JsonLd from "@/components/JsonLd";
 import ShopeeIcon from "@/components/ShopeeIcon";
-import WaForm from "@/components/WaForm";
+import WaForm from "@/features/enquiry/components/WaForm";
 import { buildingPhoto } from "@/lib/media";
 import { getDict } from "@/lib/dictionaries";
 import { alternates, href, isLang } from "@/lib/i18n";

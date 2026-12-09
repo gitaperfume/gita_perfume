@@ -1,8 +1,8 @@
 import Link from "next/link";
-import CatalogSearch from "./CatalogSearch";
-import ProductCard from "./ProductCard";
-import Breadcrumbs from "./Breadcrumbs";
-import JsonLd from "./JsonLd";
+import CatalogSearch from "@/features/catalog/components/CatalogSearch";
+import ProductCard from "@/features/catalog/components/ProductCard";
+import Breadcrumbs from "@/components/Breadcrumbs";
+import JsonLd from "@/components/JsonLd";
 import { getDict } from "@/lib/dictionaries";
 import { href, type Lang } from "@/lib/i18n";
 import { getCategories, getSearchIndex, type Product } from "@/features/catalog/data";

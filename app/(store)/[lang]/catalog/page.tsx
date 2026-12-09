@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import CatalogView from "@/components/CatalogView";
+import CatalogView from "@/features/catalog/components/CatalogView";
 import { getDict } from "@/lib/dictionaries";
 import { alternates, href, isLang } from "@/lib/i18n";
 import { getProducts } from "@/features/catalog/data";

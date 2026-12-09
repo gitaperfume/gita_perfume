@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { productPhotos } from "@/lib/media";
-import BottleArt from "./BottleArt";
+import BottleArt from "@/features/catalog/components/BottleArt";
 import { getDict } from "@/lib/dictionaries";
 import { href, type Lang } from "@/lib/i18n";
 import { getCategory, type Product } from "@/features/catalog/data";

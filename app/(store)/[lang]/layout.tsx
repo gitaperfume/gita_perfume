@@ -4,7 +4,7 @@ import "../../globals.css";
 import { sans, serif } from "@/lib/fonts";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import WhatsAppFab from "@/components/WhatsAppFab";
+import WhatsAppFab from "@/features/enquiry/components/WhatsAppFab";
 import JsonLd from "@/components/JsonLd";
 import { getDict } from "@/lib/dictionaries";
 import { alternates, isLang, locales, ogLocale, type Lang } from "@/lib/i18n";
