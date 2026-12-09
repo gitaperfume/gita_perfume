@@ -30,14 +30,17 @@ CI runs typecheck, lint, format check, tests and build on every pull request.
 
 ## Where things live
 
-- `app/[lang]/` — pages under `/id/...` and `/en/...`: home, `catalog`, `catalog/[category]`, `products/[slug]`,
-  `panduan`, `panduan/[slug]`, `about`, `contact`
-- `proxy.ts` — sends `/` and unprefixed links to the visitor's language (switch cookie → browser language → Indonesian)
-- `lib/site.ts` — business info: name, phone, WhatsApp, address, opening hours
-- `lib/products.ts` — categories and products · `lib/guides.ts` — guide articles · `lib/dictionaries.ts` — UI copy
-- `components/` — UI components
+- `app/(store)/[lang]/` — public pages under `/id/...` and `/en/...` (the route group does not appear in URLs)
+- `features/<feature>/` — everything one feature owns: `components/`, `data/` (types, repository, seed, cached
+  `index.ts`) and `lib.ts`. Features: `catalog`, `guides`, `enquiry` (WhatsApp quote flow), `company`
+- `components/` — shared UI: header, footer, breadcrumbs, JSON-LD
+- `lib/` — cross-cutting: i18n, dictionaries, site info, opening hours, fonts, media (photos)
+- `proxy.ts` — language redirect (skips `/admin` and `/api`)
 - `docs/adr/` — architecture decisions · `docs/plans/` — work plans · `docs/audit/` — audit reports
 - `docs/PHOTO-GUIDE.md` — how photos are picked up from `public/images/`
+
+Pages read data only through `@/features/<feature>/data`. Today the data lives in `seed.ts` files (read-only,
+edited in code); a database can replace it behind the same functions (ADR 0003).
 
 ## Rendering
 

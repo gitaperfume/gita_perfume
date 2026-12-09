@@ -4,7 +4,7 @@ public
 package-lock.json
 next-env.d.ts
 # Catalog rows are kept one product per line on purpose.
-lib/products.ts
+features/catalog/data/seed.ts
 # Plans, ADRs and audits are kept exactly as written.
 docs
 # Personal Claude Code settings, never committed.

@@ -1,5 +1,5 @@
 // All page copy in English and Indonesian. Product names and catalog codes stay as printed in the catalog;
-// product / category text lives in lib/products.ts. Indonesian is the default language of the site.
+// product / category text lives in features/catalog/data/seed.ts. Indonesian is the default language of the site.
 import type { Lang } from "./i18n";
 
 const en = {
@@ -39,8 +39,6 @@ const en = {
       `${count} glass perfume bottle models in ${n} ml from our catalog, ready stock and pre-order. Ready stock from 1 pc, pre-order (PO) from 10,000 pcs, logo printing available.`,
     sizeDesc: (n: string, count: number) =>
       `Wholesale ${n} ml perfume bottles: ${count} glass spray bottle models, no minimum order on ready stock, custom logo printing. Gita Perfume Bottle, Jakarta, Indonesia.`,
-    productDesc: (summary: string, sizes: string, moq: string) =>
-      summary.includes(moq) ? `${summary} Sizes: ${sizes}.` : `${summary} Sizes: ${sizes}. MOQ ${moq}.`,
   },
   common: {
     skip: "Skip to content",
@@ -257,27 +255,16 @@ const en = {
     noteP:
       "We stock over 200 models and can source custom moulds. Send us a photo or reference and we’ll find a match.",
     noteBtn: "Ask our team",
+    driveH: "Full photo catalog",
+    driveP: "Photos of all our bottles and caps on Google Drive.",
+    drivePFolders: "Photos of all our bottles and caps on Google Drive, sorted by size and spray type.",
+    driveBtn: "Open Google Drive",
+    driveFolder: (label: string) => `Photos: ${label}`,
   },
   product: {
     newBadge: "New",
-    preorder: "Pre-order",
-    catalogName: "Catalog name",
-    availability: "Availability",
-    sizesAvail: "Available sizes",
-    material: "Material",
-    neck: "Neck / closure",
-    finishes: "Finishes",
-    moq: "Minimum order",
     moqShort: "MOQ",
-    custom: "Customisation",
-    customVal: "Screen print, hot-stamp, frosting, colour spray",
-    sizes: "Sizes",
-    quote: "Request a quote",
-    ask: "Ask a question",
-    priceNote: "Prices depend on quantity and customisation. We usually reply within one working day.",
-    specs: "Specifications",
-    related: "You may also need",
-    photoN: (name: string, n: number) => `${name}, photo ${n}`,
+    quote: "Get a quote on WhatsApp",
   },
   footer: {
     blurb: (tagline: string) =>
@@ -356,8 +343,6 @@ const id: Dict = {
       `${count} model botol parfum kaca ukuran ${n} ml dari katalog kami, ready stock dan pre-order. Ready stock mulai 1 pcs, pre-order (PO) minimal 10.000 pcs, bisa cetak logo.`,
     sizeDesc: (n: string, count: number) =>
       `Jual botol parfum ${n}ml: ${count} model botol spray parfum kaca. Harga grosir, ready stock tanpa minimal order, bisa custom logo. Gita Perfume Bottle, Jakarta Pusat.`,
-    productDesc: (summary: string, sizes: string, moq: string) =>
-      summary.includes(moq) ? `${summary} Ukuran: ${sizes}.` : `${summary} Ukuran: ${sizes}. Minimal order ${moq}.`,
   },
   common: {
     skip: "Langsung ke isi halaman",
@@ -585,27 +570,16 @@ const id: Dict = {
     noteH: "Tidak menemukan botol yang dicari?",
     noteP: "Kirim foto atau contoh botolnya lewat WhatsApp, kami bantu carikan.",
     noteBtn: "Tanya kami",
+    driveH: "Foto katalog lengkap",
+    driveP: "Foto semua botol dan tutup ada di Google Drive.",
+    drivePFolders: "Foto semua botol dan tutup ada di Google Drive, dipisah per ukuran dan jenis spray.",
+    driveBtn: "Buka Google Drive",
+    driveFolder: (label: string) => `Foto ${label}`,
   },
   product: {
     newBadge: "Baru",
-    preorder: "Pre-order",
-    catalogName: "Nama di katalog",
-    availability: "Ketersediaan",
-    sizesAvail: "Ukuran",
-    material: "Bahan",
-    neck: "Jenis tutup",
-    finishes: "Finishing",
-    moq: "Minimal order",
     moqShort: "Min.",
-    custom: "Custom",
-    customVal: "Sablon, hot stamping, frosting, spray warna",
-    sizes: "Ukuran",
-    quote: "Tanya harga",
-    ask: "Kirim pertanyaan",
-    priceNote: "Harga tergantung jumlah dan custom. Kami balas dalam 1 hari kerja.",
-    specs: "Spesifikasi",
-    related: "Produk lainnya",
-    photoN: (name: string, n: number) => `${name}, foto ${n}`,
+    quote: "Tanya harga via WhatsApp",
   },
   footer: {
     blurb: (tagline: string) => `${tagline} di Jakarta Pusat. Grosir dan satuan, kirim ke seluruh Indonesia.`,

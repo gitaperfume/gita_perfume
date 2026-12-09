@@ -49,3 +49,14 @@ mengembalikan status 404 untuk `notFound()` dengan Partial Prefetching aktif.
   itu pemanggilannya diletakkan di fungsi tulis data, bukan di komponen.
 - Nilai yang berubah saat runtime (misalnya `new Date()`) di Server Component harus berada di dalam `'use cache'`,
   di dalam `<Suspense>`, atau di Client Component. Kalau tidak, build gagal.
+
+## Pembaruan 2026-12-09: halaman per produk dihapus
+
+Atas permintaan klien (30 November 2026), produk tidak lagi punya halaman sendiri. Produk hanya tampil sebagai
+kartu di halaman katalog, kategori, dan ukuran, dan kartunya langsung membuka WhatsApp. Karena itu "detail produk"
+di tabel atas, serta poin soal URL produk dan varian di bagian Konsekuensi, untuk sementara tidak berlaku.
+
+Link lama `/id/products/<slug>` dan `/en/products/<slug>` diarahkan (301) ke kartu produknya, misalnya
+`/id/catalog/screw-spray-bottles#adg-doff`. Redirect ini dikerjakan oleh route handler di
+`app/(store)/[lang]/products/`, bukan di `proxy.ts`, karena `'use cache'` tidak berjalan di Proxy sehingga Proxy
+tidak bisa membaca katalog lewat `features/catalog/data`.

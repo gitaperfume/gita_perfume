@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { logoFile } from "@/lib/images";
+import { logoFile } from "@/lib/media";
 import { getDict } from "@/lib/dictionaries";
 import { href, type Lang } from "@/lib/i18n";
 import { navFor, site, waLink } from "@/lib/site";

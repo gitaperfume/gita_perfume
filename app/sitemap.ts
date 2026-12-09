@@ -1,7 +1,8 @@
 import type { MetadataRoute } from "next";
 import { href, locales } from "@/lib/i18n";
-import { guides } from "@/lib/guides";
-import { categories, products, sizePages } from "@/lib/products";
+import { getCategorySlugs } from "@/features/catalog/data";
+import { getGuides } from "@/features/guides/data";
+import { sizePages } from "@/features/catalog/lib";
 import { site } from "@/lib/site";
 
 type Freq = MetadataRoute.Sitemap[number]["changeFrequency"];
@@ -9,8 +10,9 @@ type Entry = [path: string, freq: Freq, priority: number, lastModified?: Date];
 
 // Every page appears once per language (/id/..., /en/...), each listing its other-language versions
 // as hreflang alternates so Google pairs them.
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
+  const [guides, categorySlugs] = await Promise.all([getGuides(), getCategorySlugs()]);
   const u = (p: string) => `${site.url}${p}`;
   const pages: Entry[] = [
     ["/", "weekly", 1],
@@ -19,9 +21,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ["/contact", "monthly", 0.7],
     ["/panduan", "weekly", 0.7],
     ...guides.map((g) => [`/panduan/${g.slug}`, "monthly", 0.7, new Date(`${g.updated}T00:00:00Z`)] as Entry),
-    ...categories.map((c) => [`/catalog/${c.slug}`, "weekly", 0.8] as Entry),
+    ...categorySlugs.map((slug) => [`/catalog/${slug}`, "weekly", 0.8] as Entry),
     ...sizePages.map((s) => [`/catalog/${s.slug}`, "weekly", 0.8] as Entry),
-    ...products.map((p) => [`/products/${p.slug}`, "monthly", 0.7] as Entry),
   ];
   return pages.flatMap(([path, changeFrequency, priority, lastModified]) =>
     locales.map((lang) => ({

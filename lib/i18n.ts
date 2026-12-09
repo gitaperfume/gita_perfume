@@ -27,7 +27,7 @@ export function href(lang: Lang, path: string) {
 
 /**
  * Canonical + hreflang alternates for a page, for Next's `metadata.alternates`.
- * `path` is the language-neutral path ("/", "/catalog", "/products/x").
+ * `path` is the language-neutral path ("/", "/catalog", "/catalog/30ml").
  * x-default points to "/" for the home page (which picks the visitor's language) and to the
  * Indonesian page elsewhere.
  */

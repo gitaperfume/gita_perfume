@@ -10,7 +10,7 @@ Product photos on a **white background** blend into the cream cards, so the whit
 
 | What | How many | Shape | Folder & file name |
 |---|---|---|---|
-| Each product | 1 main + up to 5 extra angles | Portrait 4:5 (e.g. 1600×2000) | `public/images/products/<product>.jpg`, `<product>-2.jpg` … `<product>-6.jpg` |
+| Each product | 1 main (extra angles `-2` … `-6` are kept but not shown while products have no page of their own) | Portrait 4:5 (e.g. 1600×2000) | `public/images/products/<product>.jpg`, `<product>-2.jpg` … `<product>-6.jpg` |
 | Each category (optional) | 1 | Portrait 4:5 | `public/images/categories/<category>.jpg` |
 | Home page hero | 1 | Portrait 4:5, min 1200×1500 | `public/images/hero.jpg` |
 | About page (team or shop front) | 1 | Portrait 4:5 | `public/images/about.jpg` |
@@ -21,8 +21,9 @@ Product photos on a **white background** blend into the cream cards, so the whit
 | Client brand logos ("Trusted by" strip) | up to 12 | Any; PNG with transparent or plain background | `public/images/clients/01-Brand-Name.png` … |
 | Logo (optional) | 1 | Transparent PNG or SVG | `public/images/logo.png` or `logo.svg` |
 
-`<product>` is the product's web name, e.g. `casa-warna`. The full list is in `lib/products.ts`
-(the `slug` field) and in each product page's address. Gallery captions come from the file name:
+`<product>` is the product's web name, e.g. `casa-warna`. The full list is in `features/catalog/data/seed.ts`
+(the `slug` field) and in the address of each product card, e.g. `/id/catalog/screw-spray-bottles#casa-warna`.
+Gallery captions come from the file name:
 `02-screen-printing.jpg` shows as "Screen printing"; the number only sets the order.
 
 Formats: JPG, PNG or WebP. Keep each file under ~2 MB; the site resizes them for phones.
