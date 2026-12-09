@@ -3,8 +3,15 @@ import Link from "next/link";
 import { getDict } from "@/lib/dictionaries";
 import { href, type Lang } from "@/lib/i18n";
 import { getCategories } from "@/features/catalog/data";
+import { container, smallCaps } from "@/lib/styles";
+import { cn } from "@/lib/utils";
 import { hoursText, navFor, site, waLink } from "@/lib/site";
+import { BrandText } from "./Header";
 import ShopeeIcon from "./ShopeeIcon";
+
+const heading = cn(smallCaps, "mt-0 mb-3.5 text-gold-light");
+const list = "m-0 grid list-none gap-2 p-0";
+const link = "no-underline hover:text-white";
 
 export default async function Footer({ lang }: { lang: Lang }) {
   const d = getDict(lang);
@@ -12,57 +19,76 @@ export default async function Footer({ lang }: { lang: Lang }) {
   const categories = await getCategories(lang);
   const nav = navFor(lang);
   return (
-    <footer className="site-footer">
-      <div className="container footer-grid">
+    <footer className="bg-[#17130f] pt-16 pb-6 text-[0.95rem] text-[#d8cdbd]">
+      <div
+        className={cn(container, "grid grid-cols-[1.4fr_1fr_1fr_1.2fr] gap-8 max-lg:grid-cols-2 max-sm:grid-cols-1")}
+      >
         <div>
-          <p className="brand-text footer-brand">
-            Gita <em>Perfume Bottle</em>
-          </p>
-          <p className="muted">{t.blurb(d.meta.tagline)}</p>
+          <BrandText as="p" onDark className="mb-2.5 text-white" />
+          <p className="text-[#a3978a]">{t.blurb(d.meta.tagline)}</p>
         </div>
         <div>
-          <h2 className="footer-h">{t.products}</h2>
-          <ul>
+          <h2 className={heading}>{t.products}</h2>
+          <ul className={list}>
             {categories.map((c) => (
               <li key={c.slug}>
-                <Link href={href(lang, `/catalog/${c.slug}`)}>{c.name}</Link>
+                <Link href={href(lang, `/catalog/${c.slug}`)} className={link}>
+                  {c.name}
+                </Link>
               </li>
             ))}
           </ul>
         </div>
         <div>
-          <h2 className="footer-h">{t.company}</h2>
-          <ul>
+          <h2 className={heading}>{t.company}</h2>
+          <ul className={list}>
             {nav.map((n) => (
               <li key={n.href}>
-                <Link href={n.href}>{n.label}</Link>
+                <Link href={n.href} className={link}>
+                  {n.label}
+                </Link>
               </li>
             ))}
           </ul>
         </div>
-        <address>
-          <h2 className="footer-h">{t.contact}</h2>
+        <address className="not-italic">
+          <h2 className={heading}>{t.contact}</h2>
           <p>
             {site.address.street}
             <br />
             {site.address.city} {site.address.postalCode}, Indonesia
           </p>
           <p>
-            <a href={waLink(d.wa.default)} target="_blank" rel="noopener">
+            <a href={waLink(d.wa.default)} target="_blank" rel="noopener" className={link}>
               WhatsApp {site.phone}
             </a>
             <br />
-            <a href={`mailto:${site.email}`}>{site.email}</a>
+            <a href={`mailto:${site.email}`} className={link}>
+              {site.email}
+            </a>
           </p>
           <p>
-            <a className="footer-shop" href={site.shopee.url} target="_blank" rel="noopener">
+            <a
+              className={cn(
+                link,
+                "inline-flex items-center gap-2 rounded-full border border-[#d6b68066] px-3.5 py-1.5 text-[#e8dccb] transition-[border-color,color,background] duration-200 ease-[ease] hover:border-shopee hover:bg-[#ee4d2d22]",
+              )}
+              href={site.shopee.url}
+              target="_blank"
+              rel="noopener"
+            >
               <ShopeeIcon size={16} /> {t.shopee}
             </a>
           </p>
-          <p className="muted">{hoursText(lang)}</p>
+          <p className="text-[#a3978a]">{hoursText(lang)}</p>
         </address>
       </div>
-      <div className="container footer-bottom">
+      <div
+        className={cn(
+          container,
+          "mt-10 flex flex-wrap justify-between gap-3 border-t border-[#ffffff1a] pt-5 text-[0.85rem]",
+        )}
+      >
         <span>
           © <CurrentYear /> {t.rights(site.name)}
         </span>

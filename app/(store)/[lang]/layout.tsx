@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import { notFound } from "next/navigation";
 import "../../globals.css";
-import { sans, serif } from "@/lib/fonts";
+import { fontVariables } from "@/lib/fonts";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WhatsAppFab from "@/features/enquiry/components/WhatsAppFab";
@@ -64,9 +64,12 @@ export default async function RootLayout({ children, params }: Props) {
     publisher: { "@id": businessId },
   };
   return (
-    <html lang={lang} className={`${serif.variable} ${sans.variable}`} data-scroll-behavior="smooth">
+    <html lang={lang} className={fontVariables} data-scroll-behavior="smooth">
       <body>
-        <a href="#main" className="skip-link">
+        <a
+          href="#main"
+          className="absolute top-2 -left-[999px] z-100 bg-ink px-3.5 py-2 text-white underline focus:left-2"
+        >
           {t.common.skip}
         </a>
         <Header lang={lang} />

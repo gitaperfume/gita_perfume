@@ -11,11 +11,20 @@ export default function Breadcrumbs({ items, lang }: { items: Crumb[]; lang: Lan
   const all = [{ href: href(lang, "/"), label: c.home }, ...items];
   return (
     <>
-      <nav aria-label={c.breadcrumb} className="breadcrumbs">
-        <ol>
+      <nav aria-label={c.breadcrumb}>
+        <ol className="mb-[18px] flex list-none flex-wrap gap-1.5 p-0 text-[0.88rem] text-ink-muted">
           {all.map((c, i) => (
-            <li key={c.href}>
-              {i < all.length - 1 ? <Link href={c.href}>{c.label}</Link> : <span aria-current="page">{c.label}</span>}
+            <li
+              key={c.href}
+              className="not-first:before:mr-1.5 not-first:before:text-[#bfb29c] not-first:before:content-['/']"
+            >
+              {i < all.length - 1 ? (
+                <Link href={c.href} className="no-underline hover:text-gold">
+                  {c.label}
+                </Link>
+              ) : (
+                <span aria-current="page">{c.label}</span>
+              )}
             </li>
           ))}
         </ol>

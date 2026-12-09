@@ -7,6 +7,9 @@ import { getDict } from "@/lib/dictionaries";
 import { getGuidesByDate } from "@/features/guides/data";
 import { alternates, href, isLang } from "@/lib/i18n";
 import { site, waLink } from "@/lib/site";
+import NoteBox from "@/components/NoteBox";
+import { container, eyebrow, guideGrid, lead, pageHero, section, sectionTight } from "@/lib/styles";
+import { cn } from "@/lib/utils";
 
 type Props = { params: Promise<{ lang: string }> };
 
@@ -30,29 +33,27 @@ export default async function GuidesPage({ params }: Props) {
   const list = await getGuidesByDate();
   return (
     <>
-      <section className="page-hero">
-        <div className="container">
+      <section className={pageHero}>
+        <div className={container}>
           <Breadcrumbs lang={lang} items={[{ href: href(lang, "/panduan"), label: d.common.guides }]} />
-          <p className="eyebrow">{t.eyebrow}</p>
+          <p className={eyebrow}>{t.eyebrow}</p>
           <h1>{t.h1}</h1>
-          <p className="lead">{t.lead}</p>
+          <p className={lead}>{t.lead}</p>
         </div>
       </section>
 
-      <section className="section section-tight">
-        <div className="container">
-          <div className="guide-grid">
+      <section className={cn(section, sectionTight)}>
+        <div className={container}>
+          <div className={guideGrid}>
             {list.map((g) => (
               <GuideCard key={g.slug} g={g} lang={lang} />
             ))}
           </div>
-          <aside className="note-box">
-            <h2>{t.askH}</h2>
-            <p>{t.askP}</p>
-            <a className="btn btn-sm" href={waLink(t.wa)} target="_blank" rel="noopener">
+          <NoteBox title={t.askH} text={t.askP}>
+            <a href={waLink(t.wa)} target="_blank" rel="noopener">
               {t.askBtn}
             </a>
-          </aside>
+          </NoteBox>
         </div>
       </section>
 
