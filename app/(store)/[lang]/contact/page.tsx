@@ -5,7 +5,7 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import JsonLd from "@/components/JsonLd";
 import ShopeeIcon from "@/components/ShopeeIcon";
 import WaForm from "@/components/WaForm";
-import { buildingPhoto } from "@/lib/images";
+import { buildingPhoto } from "@/lib/media";
 import { getDict } from "@/lib/dictionaries";
 import { alternates, href, isLang } from "@/lib/i18n";
 import { getCategories } from "@/features/catalog/data";

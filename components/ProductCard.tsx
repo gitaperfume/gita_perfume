@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { productPhotos } from "@/lib/images";
+import { productPhotos } from "@/lib/media";
 import BottleArt from "./BottleArt";
 import { getDict } from "@/lib/dictionaries";
 import { href, type Lang } from "@/lib/i18n";

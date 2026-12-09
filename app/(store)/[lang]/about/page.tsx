@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { aboutPhoto } from "@/lib/images";
+import { aboutPhoto } from "@/lib/media";
 import BottleArt from "@/components/BottleArt";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import Showroom from "@/components/Showroom";

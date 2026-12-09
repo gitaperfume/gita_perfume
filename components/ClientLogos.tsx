@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { captionFromFile, clientLogos } from "@/lib/images";
+import { captionFromFile, clientLogos } from "@/lib/media";
 import { getDict } from "@/lib/dictionaries";
 import type { Lang } from "@/lib/i18n";
 

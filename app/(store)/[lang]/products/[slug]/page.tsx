@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { productPhotos } from "@/lib/images";
+import { productPhotos } from "@/lib/media";
 import { notFound } from "next/navigation";
 import BottleArt from "@/components/BottleArt";
 import Breadcrumbs from "@/components/Breadcrumbs";

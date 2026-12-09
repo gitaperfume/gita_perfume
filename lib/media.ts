@@ -2,8 +2,10 @@ import "server-only";
 import fs from "node:fs";
 import path from "node:path";
 
-// Photos are picked up by FILENAME at build time. Drop a file in /public/images/... and redeploy.
-// No code change needed; anything missing falls back to the drawn placeholder.
+// Single entry point for site photos. Today photos are found by FILE NAME in /public/images at
+// build time (drop a file, redeploy; anything missing falls back to the drawn placeholder).
+// When photos move to object storage (e.g. uploads from an admin), only this module changes:
+// keep the exported function names and return public URLs.
 const PUBLIC = path.join(process.cwd(), "public");
 const EXTS = ["webp", "jpg", "jpeg", "png", "avif"];
 

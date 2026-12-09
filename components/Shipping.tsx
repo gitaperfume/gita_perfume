@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { captionFromFile, photoKey, shippingPhotos } from "@/lib/images";
+import { captionFromFile, photoKey, shippingPhotos } from "@/lib/media";
 import { getDict } from "@/lib/dictionaries";
 import type { Lang } from "@/lib/i18n";
 import { site, waLink } from "@/lib/site";

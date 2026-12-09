@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { captionFromFile, photoKey, showroomPhotos } from "@/lib/images";
+import { captionFromFile, photoKey, showroomPhotos } from "@/lib/media";
 import { getDict } from "@/lib/dictionaries";
 import { href, type Lang } from "@/lib/i18n";
 import { hoursText, site, waLink } from "@/lib/site";

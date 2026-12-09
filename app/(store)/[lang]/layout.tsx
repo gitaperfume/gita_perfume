@@ -8,7 +8,7 @@ import WhatsAppFab from "@/components/WhatsAppFab";
 import JsonLd from "@/components/JsonLd";
 import { getDict } from "@/lib/dictionaries";
 import { alternates, isLang, locales, ogLocale, type Lang } from "@/lib/i18n";
-import { heroPhoto, logoFile } from "@/lib/images";
+import { heroPhoto, logoFile } from "@/lib/media";
 import { businessId, businessLd, site } from "@/lib/site";
 
 type Props = { children: React.ReactNode; params: Promise<{ lang: string }> };

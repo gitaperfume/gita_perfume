@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { captionFromFile, photoKey } from "./images";
+import { captionFromFile, photoKey } from "./media";
 
 describe("captionFromFile", () => {
   it("drops the number prefix and extension, capitalises lowercase names", () => {

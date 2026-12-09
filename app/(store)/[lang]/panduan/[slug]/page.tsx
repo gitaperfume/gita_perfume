@@ -10,7 +10,7 @@ import { getDict } from "@/lib/dictionaries";
 import { getGuide, getGuides } from "@/features/guides/data";
 import { anchor, formatDate, plain, readingMinutes } from "@/features/guides/lib";
 import { alternates, href, isLang, locales, type Lang } from "@/lib/i18n";
-import { logoFile } from "@/lib/images";
+import { logoFile } from "@/lib/media";
 import { getCategory } from "@/features/catalog/data";
 import { getSizePage } from "@/features/catalog/lib";
 import { businessId, site, waLink } from "@/lib/site";
