@@ -11,7 +11,8 @@
     "test:watch": "vitest",
     "typecheck": "next typegen && tsc --noEmit",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "check:site": "node scripts/check-site.mjs http://localhost:3917"
   },
   "dependencies": {
     "next": "16.4.6",
