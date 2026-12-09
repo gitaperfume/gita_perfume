@@ -1,5 +1,6 @@
 import Link from "next/link";
 import CatalogSearch from "./CatalogSearch";
+import DrivePhotos from "./DrivePhotos";
 import ProductCard from "./ProductCard";
 import Breadcrumbs from "./Breadcrumbs";
 import JsonLd from "./JsonLd";
@@ -49,6 +50,7 @@ export default function CatalogView({ lang, title, intro, items, active }: Props
               </Link>
             ))}
           </nav>
+          <DrivePhotos lang={lang} page={active} />
           <p className="muted small result-count">{t.count(items.length)}</p>
           <div className="product-grid">
             {items.map((p) => <ProductCard key={p.slug} p={p} lang={lang} />)}

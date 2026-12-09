@@ -223,6 +223,11 @@ const en = {
     noteH: "Can’t find the right bottle?",
     noteP: "We stock over 200 models and can source custom moulds. Send us a photo or reference and we’ll find a match.",
     noteBtn: "Ask our team",
+    driveH: "Full photo catalog",
+    driveP: "Photos of all our bottles and caps on Google Drive.",
+    drivePFolders: "Photos of all our bottles and caps on Google Drive, sorted by size and spray type.",
+    driveBtn: "Open Google Drive",
+    driveFolder: (label: string) => `Photos: ${label}`,
   },
   product: {
     newBadge: "New",
@@ -498,6 +503,11 @@ const id: Dict = {
     noteH: "Tidak menemukan botol yang dicari?",
     noteP: "Kirim foto atau contoh botolnya lewat WhatsApp, kami bantu carikan.",
     noteBtn: "Tanya kami",
+    driveH: "Foto katalog lengkap",
+    driveP: "Foto semua botol dan tutup ada di Google Drive.",
+    drivePFolders: "Foto semua botol dan tutup ada di Google Drive, dipisah per ukuran dan jenis spray.",
+    driveBtn: "Buka Google Drive",
+    driveFolder: (label: string) => `Foto ${label}`,
   },
   product: {
     newBadge: "Baru",
