@@ -22,10 +22,11 @@ export const guides: Guide[] = [
       "/catalog/screw-spray-bottles",
       "/catalog/easy-pump-spray-bottles",
       "/catalog/mini-travel-sprays",
+      "/catalog/roll-on-bottles",
     ],
     id: {
       title: "Cara memilih botol parfum",
-      seoTitle: "Cara Memilih Botol Parfum untuk Jualan dan Brand Sendiri",
+      seoTitle: "Cara Memilih Botol Parfum untuk Jualan",
       description:
         "Cara memilih botol parfum: tentukan ukuran, jenis spray (drat, easy pump, crimp), cek kualitas kaca, spray dan tutup, lalu coba sampel sebelum beli grosir.",
       intro:
@@ -117,9 +118,9 @@ export const guides: Guide[] = [
     },
     en: {
       title: "How to choose a perfume bottle",
-      seoTitle: "How to Choose a Perfume Bottle for Your Perfume Business",
+      seoTitle: "How to Choose Perfume Bottles for Your Brand",
       description:
-        "How to choose a perfume bottle: pick the size and spray type (screw, easy pump, crimp), check the glass, sprayer and cap, and test samples before buying wholesale.",
+        "How to choose a perfume bottle: pick the size and spray type (screw, easy pump, crimp), check the glass, sprayer and cap, and test samples first.",
       intro:
         "The right bottle keeps perfume from leaking in transit, lasts in daily use and looks neat on the shelf. Here is what to check before you buy perfume bottles, whether for a refill shop, decants or your own perfume brand.",
       coverAlt: "Clear, red and black glass perfume bottles with gold caps in the Gita Perfume Bottle showroom",
@@ -216,7 +217,7 @@ export const guides: Guide[] = [
     catalog: ["/catalog/screw-spray-bottles", "/catalog/easy-pump-spray-bottles", "/catalog/crimp-spray-bottles"],
     id: {
       title: "Perbedaan botol spray drat, easy pump dan crimp",
-      seoTitle: "Perbedaan Botol Parfum Drat, Easy Pump dan Crimp (Press)",
+      seoTitle: "Perbedaan Botol Spray Drat, Easy Pump, Crimp",
       description:
         "Apa beda botol spray parfum drat (ulir), easy pump dan crimp (press)? Cara pasang, kelebihan, kekurangan, dan mana yang cocok untuk refill atau brand parfum.",
       intro:
@@ -299,9 +300,9 @@ export const guides: Guide[] = [
     },
     en: {
       title: "Screw-neck, easy-pump and crimp spray bottles compared",
-      seoTitle: "Screw vs Easy Pump vs Crimp Perfume Spray Bottles",
+      seoTitle: "Screw vs Easy Pump vs Crimp Spray Bottles",
       description:
-        "What is the difference between screw-neck, easy-pump and crimp perfume spray bottles? How each is fitted, pros and cons, and which suits refills or a perfume brand.",
+        "Screw-neck, easy-pump or crimp perfume spray bottles? How each is fitted, the pros and cons, and which suits refill shops or a perfume brand.",
       intro:
         "Perfume spray bottles differ in how the sprayer is fitted to the neck. There are three common types: screw neck, easy pump and crimp. All three work for alcohol-based perfume, but they are fitted and used differently.",
       coverAlt:
@@ -382,13 +383,13 @@ export const guides: Guide[] = [
   {
     slug: "ukuran-botol-parfum",
     published: "2026-11-23",
-    updated: "2026-11-23",
+    updated: "2026-12-10",
     cover: "/images/showroom/01-bottle-display-wall.jpg",
     coverPos: "50% 45%",
-    catalog: ["/catalog/30ml", "/catalog/50ml", "/catalog/100ml", "/catalog/mini-travel-sprays"],
+    catalog: ["/catalog/20ml", "/catalog/30ml", "/catalog/50ml", "/catalog/100ml", "/catalog/mini-travel-sprays"],
     id: {
       title: "Ukuran botol parfum: 30ml, 50ml atau 100ml?",
-      seoTitle: "Ukuran Botol Parfum 30ml, 50ml, 100ml: Mana yang Dipilih?",
+      seoTitle: "Ukuran Botol Parfum: 30ml, 50ml atau 100ml?",
       description:
         "Perbandingan ukuran botol parfum 30ml, 50ml dan 100ml: kira-kira berapa kali semprot, kapan dipakai, dan ukuran yang paling banyak dipilih untuk jualan parfum.",
       intro:
@@ -457,13 +458,13 @@ export const guides: Guide[] = [
         },
         {
           q: "Apakah ada botol parfum ukuran 20ml atau 25ml?",
-          a: "Ada. Selain 30, 50 dan 100 ml, katalog kami juga punya ukuran lain seperti 3, 10, 13, 15, 20 dan 25 ml. Cek di [katalog](/catalog) atau tanya lewat WhatsApp.",
+          a: "Ada. Selain 30, 50 dan 100 ml, katalog kami juga punya ukuran lain seperti 3, 10, 13, 15, 20 dan 25 ml. Lihat [botol parfum 20ml](/catalog/20ml), cek ukuran lain di [katalog](/catalog), atau tanya lewat WhatsApp.",
         },
       ],
     },
     en: {
       title: "Perfume bottle sizes: 30 ml, 50 ml or 100 ml?",
-      seoTitle: "Perfume Bottle Sizes 30 ml, 50 ml, 100 ml: Which to Choose",
+      seoTitle: "Perfume Bottle Sizes: 30, 50 or 100 ml?",
       description:
         "Perfume bottle sizes compared: roughly how many sprays in 30 ml, 50 ml and 100 ml, when each size is used, and the size most sellers start with.",
       intro:
@@ -531,7 +532,7 @@ export const guides: Guide[] = [
         },
         {
           q: "Do you have 20 ml or 25 ml perfume bottles?",
-          a: "Yes. Besides 30, 50 and 100 ml, our catalog has other sizes such as 3, 10, 13, 15, 20 and 25 ml. Browse the [catalog](/catalog) or ask us on WhatsApp.",
+          a: "Yes. Besides 30, 50 and 100 ml, our catalog has other sizes such as 3, 10, 13, 15, 20 and 25 ml. See [20 ml perfume bottles](/catalog/20ml), browse other sizes in the [catalog](/catalog), or ask us on WhatsApp.",
         },
       ],
     },
@@ -545,7 +546,7 @@ export const guides: Guide[] = [
     catalog: ["/catalog/screw-spray-bottles", "/catalog/easy-pump-spray-bottles", "/catalog/crimp-spray-bottles"],
     id: {
       title: "Cara mengisi parfum ke botol spray agar tidak bocor",
-      seoTitle: "Cara Mengisi Botol Parfum Spray agar Tidak Bocor",
+      seoTitle: "Cara Mengisi Botol Parfum agar Tidak Bocor",
       description:
         "Langkah mengisi parfum ke botol spray drat, easy pump dan crimp: alat yang dibutuhkan, batas pengisian, cara memasang spray, dan cara cek bocor.",
       intro:
@@ -619,7 +620,7 @@ export const guides: Guide[] = [
     },
     en: {
       title: "How to fill a perfume spray bottle without leaks",
-      seoTitle: "How to Fill a Perfume Spray Bottle Without Leaks",
+      seoTitle: "How to Fill a Perfume Bottle Without Leaks",
       description:
         "How to fill screw-neck, easy-pump and crimp perfume spray bottles: what you need, how full to fill, how to fit the sprayer and how to check for leaks.",
       intro:
@@ -701,7 +702,7 @@ export const guides: Guide[] = [
     catalog: ["/catalog/frosted-gradient-bottles", "/catalog/pre-order-bottles", "/catalog/30ml"],
     id: {
       title: "Cara membuat botol parfum custom dengan logo sendiri",
-      seoTitle: "Botol Parfum Custom Logo: Pilihan Cetak dan Cara Order",
+      seoTitle: "Botol Parfum Custom Logo: Cara Cetak & Order",
       description:
         "Pilihan cetak logo di botol parfum: sablon, hot stamping, grafir, frosting dan spray warna. Cara order botol parfum custom dari pilih model sampai pengiriman.",
       intro:
@@ -770,9 +771,9 @@ export const guides: Guide[] = [
     },
     en: {
       title: "How to make custom perfume bottles with your logo",
-      seoTitle: "Custom Logo Perfume Bottles: Printing Options and How to Order",
+      seoTitle: "Custom Logo Perfume Bottles: How to Order",
       description:
-        "Logo options for perfume bottles: screen printing, hot stamping, engraving, frosting and colour spray. How to order custom perfume bottles, from choosing a model to delivery.",
+        "Logo options for perfume bottles: screen printing, hot stamping, engraving, frosting and colour spray, and how to order custom bottles.",
       intro:
         "A logo on the bottle makes your perfume look like a brand product, not just a refill. Here are the logo printing options for glass perfume bottles and how to order custom bottles from Gita Perfume Bottle.",
       coverAlt: "Glass perfume bottles with Gita Parfume Bottle printed on the glass",

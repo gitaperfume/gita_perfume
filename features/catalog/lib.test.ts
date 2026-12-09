@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { memoryCatalog } from "./data/memory";
-import { buildSearchIndex, getSizePage, productCardPath } from "./lib";
+import { buildSearchIndex, getSizePage, productCardPath, sizePages } from "./lib";
 
 const [en, id, catEn, catId] = await Promise.all([
   memoryCatalog.listProducts("en"),
@@ -26,8 +26,14 @@ describe("buildSearchIndex", () => {
 
 describe("helpers", () => {
   it("finds size pages", () => {
+    expect(getSizePage("20ml")?.size).toBe("20 ml");
     expect(getSizePage("30ml")?.size).toBe("30 ml");
     expect(getSizePage("31ml")).toBeUndefined();
+  });
+
+  // A size page with only a handful of bottles is a thin page for Google: keep it out of sizePages instead.
+  it.each(sizePages.map((s) => [s.slug, s.size] as const))("size page %s has at least 10 models", (_slug, size) => {
+    expect(id.filter((p) => p.sizes.includes(size)).length).toBeGreaterThanOrEqual(10);
   });
 
   it("points a product at its card on its category page", async () => {
