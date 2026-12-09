@@ -21,7 +21,7 @@ export function middleware(req: NextRequest) {
 }
 
 export const config = {
-  // Skip Next internals, metadata routes (robots, sitemap, icons, OG image) and any file with an extension
+  // Skip Next internals, Vercel Analytics (/_vercel/insights), metadata routes (robots, sitemap, icons, OG image) and any file with an extension
   // (photos, the Search Console verification file).
-  matcher: ["/((?!_next/|api/|opengraph-image|icon|apple-icon|.*\\..*).*)"],
+  matcher: ["/((?!_next/|_vercel/|api/|opengraph-image|icon|apple-icon|.*\\..*).*)"],
 };
