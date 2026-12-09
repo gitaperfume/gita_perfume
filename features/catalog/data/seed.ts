@@ -1,5 +1,5 @@
 // Catalog data from the client's catalog "Katalog Gita Parfum, Oktober 2026" (PDF).
-// Photos: public/images/products/<slug>.jpg (cut from the same PDF).
+// Photos: public/images/products/<slug>.jpg (cut from the same PDF). Products are shown as cards only (no page per product).
 // In Phase 2 this moves to a CMS / database (dynamic catalog).
 import { PO_MOQ } from "../lib";
 import type { Category, Closure, Product, Shape } from "./types";

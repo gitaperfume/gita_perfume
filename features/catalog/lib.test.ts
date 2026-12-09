@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { memoryCatalog } from "./data/memory";
-import { buildSearchIndex, getSizePage, productTitle } from "./lib";
+import { buildSearchIndex, getSizePage, productCardPath } from "./lib";
 
 const [en, id, catEn, catId] = await Promise.all([
   memoryCatalog.listProducts("en"),
@@ -30,8 +30,8 @@ describe("helpers", () => {
     expect(getSizePage("31ml")).toBeUndefined();
   });
 
-  it("builds the search title", async () => {
+  it("points a product at its card on its category page", async () => {
     const p = (await memoryCatalog.findProduct("adg-doff", "id"))!;
-    expect(productTitle(p, "id")).toBe("ADG Doff, Botol Spray Parfum 30ml, 50ml, 100ml");
+    expect(productCardPath(p)).toBe("/catalog/screw-spray-bottles#adg-doff");
   });
 });

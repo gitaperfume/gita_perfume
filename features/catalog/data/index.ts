@@ -1,6 +1,6 @@
 import { cacheLife, cacheTag } from "next/cache";
 import type { Lang } from "@/lib/i18n";
-import { buildSearchIndex } from "../lib";
+import { buildSearchIndex, productCardPath } from "../lib";
 import { memoryCatalog } from "./memory";
 import type { CatalogRepository } from "./repository";
 import type { Category, Product } from "./types";
@@ -53,11 +53,16 @@ export async function getProductsWithSize(size: string, lang: Lang): Promise<Pro
   return (await getProducts(lang)).filter((p) => p.sizes.includes(size));
 }
 
-/** Language-neutral slugs, for generateStaticParams and the sitemap. */
-export async function getProductSlugs(): Promise<string[]> {
-  return (await getProducts("en")).map((p) => p.slug);
+/**
+ * Where an old /products/<slug> link should go: the product's card on its category page, or the catalog when
+ * the product no longer exists. Language-neutral (use with href()).
+ */
+export async function findProductCardPath(slug: string): Promise<string> {
+  const p = await getProduct(slug, "en");
+  return p ? productCardPath(p) : "/catalog";
 }
 
+/** Language-neutral slugs, for generateStaticParams and the sitemap. */
 export async function getCategorySlugs(): Promise<string[]> {
   return (await getCategories("en")).map((c) => c.slug);
 }
