@@ -4,6 +4,13 @@
 import { PO_MOQ } from "../lib";
 import type { Category, Closure, Product, Shape } from "./types";
 
+/**
+ * When the catalog last changed (products added, removed or edited, or the catalog / category / size page text).
+ * Used as the sitemap lastmod of those pages, so Google re-crawls them only when something really changed.
+ * Update it together with the change.
+ */
+export const catalogUpdated = "2026-12-10";
+
 /** Category copy as written in the catalog data: English plus Indonesian. */
 type CategoryRow = Category & { nameId: string; blurbId: string; titleId: string };
 

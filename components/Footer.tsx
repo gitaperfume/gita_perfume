@@ -3,6 +3,7 @@ import Link from "next/link";
 import { getDict } from "@/lib/dictionaries";
 import { href, type Lang } from "@/lib/i18n";
 import { getCategories } from "@/features/catalog/data";
+import { sizePages } from "@/features/catalog/lib";
 import { container, smallCaps } from "@/lib/styles";
 import { cn } from "@/lib/utils";
 import { hoursText, navFor, site, waLink } from "@/lib/site";
@@ -34,6 +35,16 @@ export default async function Footer({ lang }: { lang: Lang }) {
               <li key={c.slug}>
                 <Link href={href(lang, `/catalog/${c.slug}`)} className={link}>
                   {c.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <h2 className={cn(heading, "mt-7")}>{t.sizes}</h2>
+          <ul className={list}>
+            {sizePages.map((s) => (
+              <li key={s.slug}>
+                <Link href={href(lang, `/catalog/${s.slug}`)} className={link}>
+                  {d.home.sizeLink(s.n)}
                 </Link>
               </li>
             ))}
