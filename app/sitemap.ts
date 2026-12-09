@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { href, locales } from "@/lib/i18n";
-import { guides } from "@/lib/guides";
 import { getCategorySlugs, getProductSlugs } from "@/features/catalog/data";
+import { getGuides } from "@/features/guides/data";
 import { sizePages } from "@/features/catalog/lib";
 import { site } from "@/lib/site";
 
@@ -12,7 +12,7 @@ type Entry = [path: string, freq: Freq, priority: number, lastModified?: Date];
 // as hreflang alternates so Google pairs them.
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
-  const [categorySlugs, productSlugs] = await Promise.all([getCategorySlugs(), getProductSlugs()]);
+  const [guides, categorySlugs, productSlugs] = await Promise.all([getGuides(), getCategorySlugs(), getProductSlugs()]);
   const u = (p: string) => `${site.url}${p}`;
   const pages: Entry[] = [
     ["/", "weekly", 1],

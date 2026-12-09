@@ -11,7 +11,7 @@ import Showroom from "@/components/Showroom";
 import Shipping from "@/components/Shipping";
 import Warehouse from "@/components/Warehouse";
 import { getDict } from "@/lib/dictionaries";
-import { guidesByDate } from "@/lib/guides";
+import { getGuidesByDate } from "@/features/guides/data";
 import { alternates, href, isLang } from "@/lib/i18n";
 import { getCategories, getProducts } from "@/features/catalog/data";
 import { sizePages } from "@/features/catalog/lib";
@@ -196,11 +196,9 @@ export default async function Home({ params }: Props) {
             </Link>
           </div>
           <div className="guide-grid">
-            {guidesByDate()
-              .slice(0, 3)
-              .map((g) => (
-                <GuideCard key={g.slug} g={g} lang={lang} headingLevel={3} />
-              ))}
+            {(await getGuidesByDate()).slice(0, 3).map((g) => (
+              <GuideCard key={g.slug} g={g} lang={lang} headingLevel={3} />
+            ))}
           </div>
         </div>
       </section>

@@ -7,7 +7,8 @@ import GuideCard from "@/components/GuideCard";
 import JsonLd from "@/components/JsonLd";
 import RichText from "@/components/RichText";
 import { getDict } from "@/lib/dictionaries";
-import { anchor, formatDate, getGuide, guides, plain, readingMinutes } from "@/lib/guides";
+import { getGuide, getGuides } from "@/features/guides/data";
+import { anchor, formatDate, plain, readingMinutes } from "@/features/guides/lib";
 import { alternates, href, isLang, locales, type Lang } from "@/lib/i18n";
 import { logoFile } from "@/lib/images";
 import { getCategory } from "@/features/catalog/data";
@@ -16,14 +17,15 @@ import { businessId, site, waLink } from "@/lib/site";
 
 type Params = { params: Promise<{ lang: string; slug: string }> };
 
-export function generateStaticParams() {
+export async function generateStaticParams() {
+  const guides = await getGuides();
   return locales.flatMap((lang) => guides.map((g) => ({ lang, slug: g.slug })));
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { lang, slug } = await params;
   if (!isLang(lang)) return {};
-  const g = getGuide(slug);
+  const g = await getGuide(slug);
   if (!g) return {};
   const t = g[lang];
   return {
@@ -53,13 +55,13 @@ async function catalogLabel(path: string, lang: Lang) {
 export default async function GuidePage({ params }: Params) {
   const { lang, slug } = await params;
   if (!isLang(lang)) notFound();
-  const g = getGuide(slug);
+  const g = await getGuide(slug);
   if (!g) notFound();
   const d = getDict(lang);
   const ui = d.guides;
   const t = g[lang];
   const url = `${site.url}${href(lang, `/panduan/${g.slug}`)}`;
-  const more = guides.filter((x) => x.slug !== g.slug).slice(0, 3);
+  const more = (await getGuides()).filter((x) => x.slug !== g.slug).slice(0, 3);
   const logo = logoFile();
   const catalogLinks = await Promise.all(
     g.catalog.map(async (path) => ({ path, label: await catalogLabel(path, lang) })),

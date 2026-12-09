@@ -1,7 +1,8 @@
 import Link from "next/link";
 import Image from "next/image";
 import { getDict } from "@/lib/dictionaries";
-import { readingMinutes, type Guide } from "@/lib/guides";
+import type { Guide } from "@/features/guides/data";
+import { readingMinutes } from "@/features/guides/lib";
 import { href, type Lang } from "@/lib/i18n";
 
 export default function GuideCard({ g, lang, headingLevel = 2 }: { g: Guide; lang: Lang; headingLevel?: 2 | 3 }) {

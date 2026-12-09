@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Fragment, type ReactNode } from "react";
 import { href, type Lang } from "@/lib/i18n";
 
-// Renders the small markup used in guide text (lib/guides.ts): **bold** and [text](/path).
+// Renders the small markup used in guide text (features/guides/data/seed.ts): **bold** and [text](/path).
 // Site paths get the page language added ("/catalog/30ml" -> "/id/catalog/30ml").
 const TOKEN = /\*\*(.+?)\*\*|\[([^\]]+)\]\(([^)]+)\)/g;
 

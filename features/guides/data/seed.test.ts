@@ -1,30 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { anchor, formatDate, guides, plain, type GuideText } from "./guides";
+import { guides } from "./seed";
+import type { GuideText } from "./types";
 import { memoryCatalog } from "@/features/catalog/data/memory";
 import { sizePages } from "@/features/catalog/lib";
 
 const categories = await memoryCatalog.listCategories("en");
 const products = await memoryCatalog.listProducts("en");
-
-describe("plain", () => {
-  it("removes bold and link markup", () => {
-    expect(plain("**Botol** kaca, lihat [katalog](/catalog).")).toBe("Botol kaca, lihat katalog.");
-  });
-});
-
-describe("anchor", () => {
-  it("turns a heading into a URL fragment", () => {
-    expect(anchor("Pilih ukuran botol")).toBe("pilih-ukuran-botol");
-    expect(anchor("Botol 30 ml & 50 ml?")).toBe("botol-30-ml-50-ml");
-  });
-});
-
-describe("formatDate", () => {
-  it("formats per language in UTC", () => {
-    expect(formatDate("2026-11-23", "id")).toBe("23 November 2026");
-    expect(formatDate("2026-11-23", "en")).toBe("November 23, 2026");
-  });
-});
 
 // Every page path a guide may link to (without the /id or /en prefix).
 const sitePaths = new Set<string>([

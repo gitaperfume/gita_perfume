@@ -8,48 +8,7 @@
 //   **bold**             -> bold text
 //   [link text](/path)   -> link to a page of the site, written without the language
 //                           ("/catalog/30ml", "/panduan/ukuran-botol-parfum"); /id or /en is added for you.
-import type { Lang } from "./i18n";
-
-export type GuideSection = {
-  /** Heading of the section (H2). */
-  h: string;
-  p?: string[];
-  list?: string[];
-  /** Numbered steps instead of bullets. */
-  ordered?: boolean;
-  /** Simple table: first row is the header. */
-  table?: string[][];
-  /** Paragraphs shown after the list or table. */
-  after?: string[];
-};
-
-export type GuideText = {
-  /** Page heading (H1). */
-  title: string;
-  /** Title in Google results and browser tab (the site name is added after it). */
-  seoTitle: string;
-  /** Meta description and the summary on guide cards. ~150 characters. */
-  description: string;
-  intro: string;
-  sections: GuideSection[];
-  faq: { q: string; a: string }[];
-  coverAlt: string;
-  /** Optional caption under the cover photo. */
-  coverCaption?: string;
-};
-
-export type Guide = {
-  slug: string;
-  published: string; // YYYY-MM-DD
-  updated: string; // YYYY-MM-DD
-  cover: string;
-  /** CSS object-position for the cover crop. */
-  coverPos?: string;
-  /** Catalog pages shown as "products in this guide" links. */
-  catalog: string[];
-  id: GuideText;
-  en: GuideText;
-};
+import type { Guide } from "./types";
 
 export const guides: Guide[] = [
   {
@@ -880,44 +839,3 @@ export const guides: Guide[] = [
     },
   },
 ];
-
-export const getGuide = (slug: string) => guides.find((g) => g.slug === slug);
-
-/** Newest first. */
-export const guidesByDate = () => [...guides].sort((a, b) => b.published.localeCompare(a.published));
-
-/** Plain text (markup removed), for JSON-LD and reading time. */
-export const plain = (s: string) => s.replace(/\*\*(.+?)\*\*/g, "$1").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1");
-
-/** Estimated reading time in minutes (200 words per minute). */
-export function readingMinutes(t: GuideText) {
-  const text = [
-    t.intro,
-    ...t.sections.flatMap((s) => [
-      s.h,
-      ...(s.p ?? []),
-      ...(s.list ?? []),
-      ...(s.after ?? []),
-      ...(s.table ?? []).flat(),
-    ]),
-    ...t.faq.flatMap((f) => [f.q, f.a]),
-  ].join(" ");
-  return Math.max(2, Math.round(plain(text).split(/\s+/).length / 200));
-}
-
-/** "2026-11-23" -> "23 November 2026" / "November 23, 2026". */
-export function formatDate(iso: string, lang: Lang) {
-  return new Intl.DateTimeFormat(lang === "id" ? "id-ID" : "en-US", { dateStyle: "long", timeZone: "UTC" }).format(
-    new Date(`${iso}T00:00:00Z`),
-  );
-}
-
-/** Anchor id for a section heading: "Pilih ukuran botol" -> "pilih-ukuran-botol". */
-export const anchor = (h: string) =>
-  h
-    .toLowerCase()
-    .normalize("NFKD")
-    .replace(/[^\w\s-]/g, "")
-    .trim()
-    .replace(/\s+/g, "-")
-    .replace(/-+/g, "-");

@@ -4,7 +4,7 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import GuideCard from "@/components/GuideCard";
 import JsonLd from "@/components/JsonLd";
 import { getDict } from "@/lib/dictionaries";
-import { guidesByDate } from "@/lib/guides";
+import { getGuidesByDate } from "@/features/guides/data";
 import { alternates, href, isLang } from "@/lib/i18n";
 import { site, waLink } from "@/lib/site";
 
@@ -27,7 +27,7 @@ export default async function GuidesPage({ params }: Props) {
   if (!isLang(lang)) notFound();
   const d = getDict(lang);
   const t = d.guides;
-  const list = guidesByDate();
+  const list = await getGuidesByDate();
   return (
     <>
       <section className="page-hero">
