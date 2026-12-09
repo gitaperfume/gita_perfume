@@ -1,4 +1,5 @@
 import { getDict } from "./dictionaries";
+import { hoursLabel, openingHoursSpec, type OpeningHours } from "./hours";
 import { href, type Lang } from "./i18n";
 
 // Central business info. Everything marked PLACEHOLDER must be confirmed by the client.
@@ -8,13 +9,13 @@ export const site = {
   name: "Gita Perfume Bottle",
   shortName: "Gita",
   tagline: "Perfume bottles & packaging, made to order",
-  description:
-    "Gita Perfume Bottle supplies glass perfume bottles, spray atomizers, roll-on bottles, caps and custom packaging for perfume brands, refill shops and resellers. No minimum order on ready stock, custom logo printing, nationwide shipping.",
   // Real domain goes in NEXT_PUBLIC_SITE_URL at launch. Until then, use the Vercel URL
   // so canonical links, sitemap and social previews point at a page that exists.
   url:
     process.env.NEXT_PUBLIC_SITE_URL ||
-    (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "https://gitaperfume.vercel.app"),
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : "https://gitaperfume.vercel.app"),
   // Search engines may index the PRODUCTION deployment only. Vercel preview builds (one per PR)
   // and local dev stay noindex so duplicates never reach Google.
   // Set NEXT_PUBLIC_ALLOW_INDEXING=0 in Vercel to hide production too.
@@ -29,7 +30,8 @@ export const site = {
     postalCode: "10140",
     country: "ID",
   },
-  hours: "Mon–Sat, 08:00–17:00 WIB", // PLACEHOLDER
+  // PLACEHOLDER: confirm with the client. The only place opening hours are written.
+  hours: { from: "Mo", to: "Sa", opens: "08:00", closes: "17:00" } as OpeningHours,
   founded: "2015", // PLACEHOLDER
   shopee: {
     url: shopeeUrl,
@@ -85,7 +87,7 @@ export function businessLd(lang: Lang, description: string, media: { image?: str
     email: site.email,
     telephone: site.phone,
     foundingDate: site.founded,
-    openingHours: "Mo-Sa 08:00-17:00", // PLACEHOLDER, same as site.hours
+    openingHours: openingHoursSpec(site.hours),
     hasMap: mapsLink,
     areaServed: { "@type": "Country", name: "Indonesia" },
     knowsAbout: ["botol parfum", "botol spray parfum", "botol parfum kaca", "tutup botol parfum", "perfume bottles"],
@@ -100,3 +102,6 @@ export function businessLd(lang: Lang, description: string, media: { image?: str
     sameAs: Object.values(site.socials),
   };
 }
+
+/** Opening hours as shown on the page, in the page language. */
+export const hoursText = (lang: Lang) => hoursLabel(site.hours, lang);

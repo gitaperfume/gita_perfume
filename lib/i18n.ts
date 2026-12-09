@@ -1,6 +1,6 @@
 // Languages of the site. Every page lives under /id/... (Indonesian) and /en/... (English).
-// Visitors who open "/" or an old unprefixed link are sent to their browser's language by middleware.ts
-// (Indonesian when the browser asks for neither). Keep this file free of Node APIs: middleware imports it.
+// Visitors who open "/" or an old unprefixed link are sent to their browser's language by proxy.ts
+// (Indonesian when the browser asks for neither). Keep this file free of Node APIs: proxy imports it.
 
 export const locales = ["id", "en"] as const;
 export type Lang = (typeof locales)[number];
@@ -27,7 +27,7 @@ export function href(lang: Lang, path: string) {
 
 /**
  * Canonical + hreflang alternates for a page, for Next's `metadata.alternates`.
- * `path` is the language-neutral path ("/", "/catalog", "/products/x").
+ * `path` is the language-neutral path ("/", "/catalog", "/catalog/30ml").
  * x-default points to "/" for the home page (which picks the visitor's language) and to the
  * Indonesian page elsewhere.
  */
@@ -62,4 +62,9 @@ export function langFromAcceptLanguage(header: string | null | undefined): Lang 
     if (t.base === "id" || t.base === "in" || t.base === "ms") return "id";
   }
   return defaultLocale;
+}
+
+/** Remembers a language picked with the switch (browser only), so "/" opens in it next time. */
+export function rememberLang(lang: Lang) {
+  document.cookie = `${LOCALE_COOKIE}=${lang}; path=/; max-age=31536000; samesite=lax`;
 }
