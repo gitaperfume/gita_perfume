@@ -5,7 +5,7 @@ import Breadcrumbs from "./Breadcrumbs";
 import JsonLd from "./JsonLd";
 import { getDict } from "@/lib/dictionaries";
 import { href, type Lang } from "@/lib/i18n";
-import { getCategories, sizePages, type Product } from "@/lib/products";
+import { getCategories, productCardPath, sizePages, type Product } from "@/lib/products";
 import { site } from "@/lib/site";
 
 type Props = { lang: Lang; title: string; intro: string; items: Product[]; active?: string };
@@ -68,7 +68,7 @@ export default function CatalogView({ lang, title, intro, items, active }: Props
           itemListElement: items.map((p, i) => ({
             "@type": "ListItem",
             position: i + 1,
-            url: `${site.url}${href(lang, `/products/${p.slug}`)}`,
+            url: `${site.url}${href(lang, productCardPath(p.slug))}`,
             name: p.name,
           })),
         }}

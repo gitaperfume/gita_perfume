@@ -145,6 +145,11 @@ a.lang-opt:hover { color: var(--gold); }
 .card-body .eyebrow { font-size: .68rem; margin-bottom: .3em; }
 .card-body h3 { font-size: 1.25rem; margin: 0 0 .25em; }
 .card-body p:last-child { margin: 0; }
+.card-body .small + .small { margin-top: -.6em; }
+.card-cta { margin-top: 12px; font-weight: 600; font-size: .88rem; color: var(--gold); }
+.card-cta::after { content: " \2192"; }
+.product-card { scroll-margin-top: 110px; }
+.product-card:target { outline: 2px solid var(--gold-2); outline-offset: 2px; }
 
 /* Steps */
 .steps { list-style: none; padding: 0; margin: 40px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; counter-reset: s; }
@@ -188,23 +193,6 @@ a.lang-opt:hover { color: var(--gold); }
 .note-box .btn { grid-column: 2; grid-row: 1 / span 2; }
 
 /* Product detail */
-.pdp { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 64px); align-items: start; }
-.pdp-gallery { position: sticky; top: 96px; }
-.pdp-main { background: linear-gradient(180deg, #f6efe3, #e8dcc8); border-radius: var(--radius); aspect-ratio: 1 / 1; display: grid; place-items: center; padding: 14%; }
-.pdp-main svg { width: 100%; height: 100%; }
-.pdp-thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 10px; }
-.pdp-thumb { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; aspect-ratio: 1; padding: 14%; }
-.pdp-thumb:first-child { border-color: var(--ink); }
-.pdp-info h1 { font-size: clamp(2rem, 4vw, 3rem); }
-.pdp-kind { margin: -8px 0 14px; color: var(--muted); font-size: 1.02rem; }
-.option-group { margin: 18px 0; }
-.option-label { font-weight: 600; font-size: .9rem; margin: 0 0 8px; }
-.pills { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-.pills li { padding: 7px 14px; border: 1px solid var(--line); background: var(--surface); border-radius: 999px; font-size: .9rem; }
-.spec-table { width: 100%; border-collapse: collapse; margin-top: 28px; font-size: .95rem; }
-.spec-table caption { text-align: left; font: 600 1.4rem var(--serif); margin-bottom: 8px; }
-.spec-table th, .spec-table td { text-align: left; padding: 12px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
-.spec-table th { font-weight: 500; color: var(--muted); width: 42%; padding-right: 12px; }
 
 /* About */
 .split { display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: center; }
@@ -324,10 +312,10 @@ header .guide-meta { margin: -4px 0 18px; }
 }
 /* Product shots: shown whole (no cropping) and multiplied onto the card, so a white studio
    background melts into the cream card instead of showing as a white box */
-.card-media.has-photo, .pdp-main.has-photo, .pdp-thumb.has-photo, .cat-photo {
+.card-media.has-photo, .cat-photo {
   background: linear-gradient(180deg, #f6efe3, #ece2d2);
 }
-.card-media.has-photo img, .pdp-main.has-photo img, .pdp-thumb.has-photo img, .cat-photo img {
+.card-media.has-photo img, .cat-photo img {
   object-fit: contain; mix-blend-mode: multiply; padding: 8%;
 }
 .hero-photo { position: relative; aspect-ratio: 4 / 5; width: 100%; max-width: 520px; justify-self: center; border-radius: 200px 200px var(--radius) var(--radius); overflow: hidden; background: var(--tint); }
@@ -431,9 +419,8 @@ header .guide-meta { margin: -4px 0 18px; }
   .header-inner { height: 64px; }
   .header-right { gap: 10px; }
   .nav-mobile nav { top: 64px; }
-  .hero-grid, .split, .pdp, .contact-grid { grid-template-columns: 1fr; }
+  .hero-grid, .split, .contact-grid { grid-template-columns: 1fr; }
   .hero-art, .hero-photo { max-width: 360px; order: -1; }
-  .pdp-gallery { position: static; }
   .quote-grid { grid-template-columns: 1fr; }
   .timeline, .gallery { grid-template-columns: repeat(2, 1fr); }
   .usp-grid.usp-3 { grid-template-columns: 1fr; }
