@@ -10,7 +10,8 @@ import { getDict } from "@/lib/dictionaries";
 import { anchor, formatDate, getGuide, guides, plain, readingMinutes } from "@/lib/guides";
 import { alternates, href, isLang, locales, type Lang } from "@/lib/i18n";
 import { logoFile } from "@/lib/images";
-import { getCategory, getSizePage } from "@/lib/products";
+import { getCategory } from "@/features/catalog/data";
+import { getSizePage } from "@/features/catalog/lib";
 import { businessId, site, waLink } from "@/lib/site";
 
 type Params = { params: Promise<{ lang: string; slug: string }> };
@@ -42,11 +43,11 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 }
 
 /** Label for a catalog link: category name, or "30 ml perfume bottles" for size pages. */
-function catalogLabel(path: string, lang: Lang) {
+async function catalogLabel(path: string, lang: Lang) {
   const slug = path.replace(/^\/catalog\/?/, "");
   const size = getSizePage(slug);
   if (size) return getDict(lang).home.sizeLink(size.n);
-  return getCategory(slug, lang)?.name ?? getDict(lang).common.catalog;
+  return (await getCategory(slug, lang))?.name ?? getDict(lang).common.catalog;
 }
 
 export default async function GuidePage({ params }: Params) {
@@ -60,6 +61,9 @@ export default async function GuidePage({ params }: Params) {
   const url = `${site.url}${href(lang, `/panduan/${g.slug}`)}`;
   const more = guides.filter((x) => x.slug !== g.slug).slice(0, 3);
   const logo = logoFile();
+  const catalogLinks = await Promise.all(
+    g.catalog.map(async (path) => ({ path, label: await catalogLabel(path, lang) })),
+  );
   return (
     <>
       <article>
@@ -173,15 +177,15 @@ export default async function GuidePage({ params }: Params) {
             );
           })}
 
-          {g.catalog.length > 0 && (
+          {catalogLinks.length > 0 && (
             <nav className="guide-products" aria-labelledby="gp-h">
               <h2 id="gp-h" className="guide-products-h">
                 {ui.products}
               </h2>
               <div className="chips chips-wrap">
-                {g.catalog.map((p) => (
-                  <Link key={p} href={href(lang, p)} className="chip">
-                    {catalogLabel(p, lang)}
+                {catalogLinks.map(({ path, label }) => (
+                  <Link key={path} href={href(lang, path)} className="chip">
+                    {label}
                   </Link>
                 ))}
               </div>

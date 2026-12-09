@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { anchor, formatDate, guides, plain, type GuideText } from "./guides";
-import { categories, products, sizePages } from "./products";
+import { memoryCatalog } from "@/features/catalog/data/memory";
+import { sizePages } from "@/features/catalog/lib";
+
+const categories = await memoryCatalog.listCategories("en");
+const products = await memoryCatalog.listProducts("en");
 
 describe("plain", () => {
   it("removes bold and link markup", () => {

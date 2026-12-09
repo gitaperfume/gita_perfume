@@ -1,5 +1,5 @@
 // All page copy in English and Indonesian. Product names and catalog codes stay as printed in the catalog;
-// product / category text lives in lib/products.ts. Indonesian is the default language of the site.
+// product / category text lives in features/catalog/data/seed.ts. Indonesian is the default language of the site.
 import type { Lang } from "./i18n";
 
 const en = {

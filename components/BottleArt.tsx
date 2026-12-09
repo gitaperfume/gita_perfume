@@ -1,4 +1,4 @@
-import type { Shape } from "@/lib/products";
+import type { Shape } from "@/features/catalog/data";
 
 // Placeholder product illustration (SVG). Swap for real product photos before launch.
 type Props = { shape: Shape; glass?: string; cap?: string; title?: string; className?: string };

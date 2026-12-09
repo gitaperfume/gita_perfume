@@ -3,22 +3,23 @@ import { notFound } from "next/navigation";
 import CatalogView from "@/components/CatalogView";
 import { getDict } from "@/lib/dictionaries";
 import { alternates, href, isLang, locales, type Lang } from "@/lib/i18n";
-import { categories, getCategory, getSizePage, productsIn, productsWithSize, sizePages } from "@/lib/products";
+import { getCategory, getCategorySlugs, getProductsInCategory, getProductsWithSize } from "@/features/catalog/data";
+import { getSizePage, sizePages } from "@/features/catalog/lib";
 
 type Params = { params: Promise<{ lang: string; category: string }> };
 
 // /catalog/<category> for the 7 closure categories, and /catalog/30ml, /50ml, /100ml for the size pages.
-export function generateStaticParams() {
-  const slugs = [...categories.map((c) => c.slug), ...sizePages.map((s) => s.slug)];
+export async function generateStaticParams() {
+  const slugs = [...(await getCategorySlugs()), ...sizePages.map((s) => s.slug)];
   return locales.flatMap((lang) => slugs.map((category) => ({ lang, category })));
 }
 
 /** Heading, intro and search description for a category or size page. */
-function pageFor(slug: string, lang: Lang) {
+async function pageFor(slug: string, lang: Lang) {
   const m = getDict(lang).meta;
   const size = getSizePage(slug);
   if (size) {
-    const items = productsWithSize(size.size, lang);
+    const items = await getProductsWithSize(size.size, lang);
     return {
       title: m.sizeTitle(size.n),
       intro: m.sizeIntro(size.n, items.length),
@@ -26,20 +27,20 @@ function pageFor(slug: string, lang: Lang) {
       items,
     };
   }
-  const c = getCategory(slug, lang);
+  const c = await getCategory(slug, lang);
   if (!c) return null;
   return {
     title: c.title,
     intro: c.blurb,
     description: m.categoryDesc(c.blurb, c.slug === "pre-order-bottles"),
-    items: productsIn(c.slug, lang),
+    items: await getProductsInCategory(c.slug, lang),
   };
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { lang, category } = await params;
   if (!isLang(lang)) return {};
-  const page = pageFor(category, lang);
+  const page = await pageFor(category, lang);
   if (!page) return {};
   return {
     title: page.title,
@@ -52,7 +53,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 export default async function CategoryPage({ params }: Params) {
   const { lang, category } = await params;
   if (!isLang(lang)) notFound();
-  const page = pageFor(category, lang);
+  const page = await pageFor(category, lang);
   if (!page) notFound();
   return <CatalogView lang={lang} title={page.title} intro={page.intro} items={page.items} active={category} />;
 }

@@ -5,15 +5,16 @@ import Breadcrumbs from "./Breadcrumbs";
 import JsonLd from "./JsonLd";
 import { getDict } from "@/lib/dictionaries";
 import { href, type Lang } from "@/lib/i18n";
-import { getCategories, sizePages, type Product } from "@/lib/products";
+import { getCategories, getSearchIndex, type Product } from "@/features/catalog/data";
+import { sizePages } from "@/features/catalog/lib";
 import { site } from "@/lib/site";
 
 type Props = { lang: Lang; title: string; intro: string; items: Product[]; active?: string };
 
-export default function CatalogView({ lang, title, intro, items, active }: Props) {
+export default async function CatalogView({ lang, title, intro, items, active }: Props) {
   const d = getDict(lang);
   const t = d.catalog;
-  const categories = getCategories(lang);
+  const [categories, searchIndex] = await Promise.all([getCategories(lang), getSearchIndex()]);
   const crumbs = [{ href: href(lang, "/catalog"), label: d.common.catalog }];
   if (active) crumbs.push({ href: href(lang, `/catalog/${active}`), label: title });
   return (
@@ -69,7 +70,7 @@ export default function CatalogView({ lang, title, intro, items, active }: Props
           <h2 className="sr-only">{t.listH}</h2>
           <div className="product-grid">
             {items.map((p) => (
-              <ProductCard key={p.slug} p={p} lang={lang} />
+              <ProductCard key={p.slug} p={p} lang={lang} search={searchIndex[p.slug]} />
             ))}
           </div>
           <aside className="note-box">

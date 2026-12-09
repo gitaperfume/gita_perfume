@@ -1,53 +1,11 @@
 // Catalog data from the client's catalog "Katalog Gita Parfum, Oktober 2026" (PDF).
 // Photos: public/images/products/<slug>.jpg (cut from the same PDF).
 // In Phase 2 this moves to a CMS / database (dynamic catalog).
-import type { Lang } from "./i18n";
-
-export type Shape =
-  | "round"
-  | "square"
-  | "tall"
-  | "flask"
-  | "rollon"
-  | "diffuser"
-  | "atomizer"
-  | "cap"
-  | "box";
-
-export type Category = {
-  slug: string;
-  name: string;
-  blurb: string;
-  /** Page heading and search title: the words buyers type into Google, e.g. "Botol Spray Parfum Drat". */
-  title: string;
-  shape: Shape;
-};
+import { PO_MOQ } from "../lib";
+import type { Category, Closure, Product, Shape } from "./types";
 
 /** Category copy as written in the catalog data: English plus Indonesian. */
 type CategoryRow = Category & { nameId: string; blurbId: string; titleId: string };
-
-/** Closure as written in the catalog: drat/ulir/putar = screw, easy pump/semi press, crimp/press, roll on. */
-export type Closure = "screw" | "easy-pump" | "crimp" | "roll-on" | "screw-or-semi-press" | "ask";
-
-export type Product = {
-  slug: string;
-  name: string;
-  /** The model name exactly as printed in the client's catalog, so buyers can quote it on WhatsApp. */
-  code: string;
-  category: string;
-  closure: Closure;
-  badge?: "New" | "Pre-order";
-  shape: Shape;
-  glass: string; // tint used by the placeholder illustration (only shown if a photo is missing)
-  cap: string;
-  sizes: string[];
-  material: string;
-  neck: string;
-  moq: string;
-  finishes: string[];
-  summary: string;
-  featured?: boolean;
-};
 
 const categoryRows: CategoryRow[] = [
   { slug: "screw-spray-bottles", name: "Screw-neck Spray Bottles", blurb: "Glass perfume spray bottles with a screw-on (drat/ulir) pump, 18 ml to 150 ml.", shape: "square",
@@ -381,10 +339,7 @@ function summaryIdOf(r: Row, sizes: string[]) {
   return lead + tail + " Bisa cetak logo.";
 }
 
-/** Minimum order for pre-order (PO) bottles. Ready stock has no minimum (1 pc). */
-export const PO_MOQ = { id: "10.000 pcs", en: "10,000 pcs" } as const;
-
-const productsEn: Product[] = rows.map((r) => {
+export const productsEn: Product[] = rows.map((r) => {
   const sizes = r.sizes.split("/").map((s) => `${s} ml`);
   return {
     ...r,
@@ -400,7 +355,7 @@ const productsEn: Product[] = rows.map((r) => {
   };
 });
 
-const productsId: Product[] = rows.map((r, i) => {
+export const productsId: Product[] = rows.map((r, i) => {
   const en = productsEn[i];
   return {
     ...en,
@@ -412,48 +367,5 @@ const productsId: Product[] = rows.map((r, i) => {
   };
 });
 
-const categoriesEn: Category[] = categoryRows.map(({ slug, name, blurb, title, shape }) => ({ slug, name, blurb, title, shape }));
-const categoriesId: Category[] = categoryRows.map(({ slug, nameId, blurbId, titleId, shape }) => ({ slug, name: nameId, blurb: blurbId, title: titleId, shape }));
-
-/** Category list in the given language. Slugs are the same in both languages. */
-export const getCategories = (lang: Lang) => (lang === "id" ? categoriesId : categoriesEn);
-/** All products in the given language (names and catalog codes stay as printed in the catalog). */
-export const getProducts = (lang: Lang) => (lang === "id" ? productsId : productsEn);
-export const getCategory = (slug: string, lang: Lang) => getCategories(lang).find((c) => c.slug === slug);
-export const getProduct = (slug: string, lang: Lang) => getProducts(lang).find((p) => p.slug === slug);
-export const productsIn = (cat: string, lang: Lang) => getProducts(lang).filter((p) => p.category === cat);
-
-/** Language-neutral lists (slugs only), for static params and the sitemap. */
-export const categories = categoriesEn;
-export const products = productsEn;
-
-/**
- * What kind of bottle a product is, in the words people search for
- * ("Botol Spray Parfum", "Botol Roll-on Parfum" / "Perfume Spray Bottle").
- */
-export function kindOf(p: Product, lang: Lang) {
-  if (p.closure === "roll-on") return lang === "id" ? "Botol Roll-on Parfum" : "Roll-on Perfume Bottle";
-  if (p.closure === "ask") return lang === "id" ? "Botol Parfum Kaca" : "Glass Perfume Bottle";
-  return lang === "id" ? "Botol Spray Parfum" : "Perfume Spray Bottle";
-}
-
-/** Sizes written the way people search them: "30ml, 50ml, 100ml". */
-export const sizesShort = (p: Product) => p.sizes.map((s) => s.replace(" ", "")).join(", ");
-
-/** Search title for a product page, e.g. "ADG Doff, Botol Spray Parfum 30ml, 50ml, 100ml". */
-export const productTitle = (p: Product, lang: Lang) => `${p.name}, ${kindOf(p, lang)} ${sizesShort(p)}`;
-
-/** Photo alt text, e.g. "ADG Doff, botol spray parfum kaca 30ml, 50ml, 100ml". */
-export function productAlt(p: Product, lang: Lang) {
-  const kind = kindOf(p, lang).toLowerCase();
-  const withGlass = lang === "id" ? (kind.includes("kaca") ? kind : `${kind} kaca`) : kind.startsWith("glass") ? kind : `glass ${kind}`;
-  return `${p.name}, ${withGlass} ${sizesShort(p)}`;
-}
-
-/**
- * Size pages (/catalog/30ml ...): the sizes people search for most ("botol parfum 30ml").
- * They share the /catalog/<slug> route with the categories.
- */
-export const sizePages = ["30", "50", "100"].map((n) => ({ slug: `${n}ml`, size: `${n} ml`, n }));
-export const getSizePage = (slug: string) => sizePages.find((s) => s.slug === slug);
-export const productsWithSize = (size: string, lang: Lang) => getProducts(lang).filter((p) => p.sizes.includes(size));
+export const categoriesEn: Category[] = categoryRows.map(({ slug, name, blurb, title, shape }) => ({ slug, name, blurb, title, shape }));
+export const categoriesId: Category[] = categoryRows.map(({ slug, nameId, blurbId, titleId, shape }) => ({ slug, name: nameId, blurb: blurbId, title: titleId, shape }));

@@ -13,7 +13,8 @@ import Warehouse from "@/components/Warehouse";
 import { getDict } from "@/lib/dictionaries";
 import { guidesByDate } from "@/lib/guides";
 import { alternates, href, isLang } from "@/lib/i18n";
-import { getCategories, getProducts, sizePages } from "@/lib/products";
+import { getCategories, getProducts } from "@/features/catalog/data";
+import { sizePages } from "@/features/catalog/lib";
 import { site, waLink } from "@/lib/site";
 
 type Props = { params: Promise<{ lang: string }> };
@@ -29,10 +30,8 @@ export default async function Home({ params }: Props) {
   if (!isLang(lang)) notFound();
   const t = getDict(lang);
   const h = t.home;
-  const categories = getCategories(lang);
-  const featured = getProducts(lang)
-    .filter((p) => p.featured)
-    .slice(0, 8);
+  const categories = await getCategories(lang);
+  const featured = (await getProducts(lang)).filter((p) => p.featured).slice(0, 8);
   const hero = heroPhoto();
   return (
     <>

@@ -2,14 +2,14 @@ import { cacheLife } from "next/cache";
 import Link from "next/link";
 import { getDict } from "@/lib/dictionaries";
 import { href, type Lang } from "@/lib/i18n";
-import { getCategories } from "@/lib/products";
+import { getCategories } from "@/features/catalog/data";
 import { hoursText, navFor, site, waLink } from "@/lib/site";
 import ShopeeIcon from "./ShopeeIcon";
 
-export default function Footer({ lang }: { lang: Lang }) {
+export default async function Footer({ lang }: { lang: Lang }) {
   const d = getDict(lang);
   const t = d.footer;
-  const categories = getCategories(lang);
+  const categories = await getCategories(lang);
   const nav = navFor(lang);
   return (
     <footer className="site-footer">

@@ -4,24 +4,19 @@ import { productPhotos } from "@/lib/images";
 import BottleArt from "./BottleArt";
 import { getDict } from "@/lib/dictionaries";
 import { href, type Lang } from "@/lib/i18n";
-import { getCategory, getProduct, productAlt, type Product } from "@/lib/products";
+import { getCategory, type Product } from "@/features/catalog/data";
+import { productAlt } from "@/features/catalog/lib";
 
-export default function ProductCard({ p, lang }: { p: Product; lang: Lang }) {
+type Props = {
+  p: Product;
+  lang: Lang;
+  /** Words the catalog search matches on (from getSearchIndex). Only set on catalog pages. */
+  search?: string;
+};
+
+export default async function ProductCard({ p, lang, search }: Props) {
   const photo = productPhotos(p.slug)[0];
-  // Words the catalog search matches on, in both languages.
-  const search = [
-    p.name,
-    p.code,
-    p.sizes.join(" "),
-    ...(["id", "en"] as const).flatMap((l) => [
-      getCategory(p.category, l)?.name,
-      getProduct(p.slug, l)?.neck,
-      ...(getProduct(p.slug, l)?.finishes ?? []),
-    ]),
-    p.badge === "Pre-order" ? "pre-order preorder po" : p.badge === "New" ? "new baru" : "",
-  ]
-    .filter(Boolean)
-    .join(" ");
+  const category = await getCategory(p.category, lang);
   return (
     <article className="card product-card" data-search={search}>
       <Link href={href(lang, `/products/${p.slug}`)} className="card-link">
@@ -39,7 +34,7 @@ export default function ProductCard({ p, lang }: { p: Product; lang: Lang }) {
         </div>
         <div className="card-body">
           <p className="eyebrow">
-            {getCategory(p.category, lang)?.name}
+            {category?.name}
             {p.badge === "New" && (
               <>
                 {" "}

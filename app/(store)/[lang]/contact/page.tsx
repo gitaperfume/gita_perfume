@@ -8,7 +8,7 @@ import WaForm from "@/components/WaForm";
 import { buildingPhoto } from "@/lib/images";
 import { getDict } from "@/lib/dictionaries";
 import { alternates, href, isLang } from "@/lib/i18n";
-import { getCategories } from "@/lib/products";
+import { getCategories } from "@/features/catalog/data";
 import { hoursText, site, waLink, mapsEmbed, mapsLink } from "@/lib/site";
 
 type Props = { params: Promise<{ lang: string }> };
@@ -32,7 +32,7 @@ export default async function ContactPage({ params }: Props) {
   const t = getDict(lang);
   const c = t.contact;
   const faqs = c.faqs;
-  const categories = getCategories(lang);
+  const categories = await getCategories(lang);
   const building = buildingPhoto();
   return (
     <>

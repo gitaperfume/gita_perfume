@@ -8,28 +8,21 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import ProductCard from "@/components/ProductCard";
 import { getDict } from "@/lib/dictionaries";
 import { alternates, href, isLang, locales } from "@/lib/i18n";
-import {
-  getCategory,
-  getProduct,
-  getProducts,
-  kindOf,
-  productAlt,
-  products,
-  productsIn,
-  productTitle,
-} from "@/lib/products";
+import { getCategory, getProduct, getProducts, getProductsInCategory, getProductSlugs } from "@/features/catalog/data";
+import { kindOf, productAlt, productTitle } from "@/features/catalog/lib";
 import { waLink } from "@/lib/site";
 
 type Params = { params: Promise<{ lang: string; slug: string }> };
 
-export function generateStaticParams() {
-  return locales.flatMap((lang) => products.map((p) => ({ lang, slug: p.slug })));
+export async function generateStaticParams() {
+  const slugs = await getProductSlugs();
+  return locales.flatMap((lang) => slugs.map((slug) => ({ lang, slug })));
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { lang, slug } = await params;
   if (!isLang(lang)) return {};
-  const p = getProduct(slug, lang);
+  const p = await getProduct(slug, lang);
   if (!p) return {};
   const description = getDict(lang).meta.productDesc(p.summary, p.sizes.join(", "), p.moq);
   const title = productTitle(p, lang);
@@ -46,13 +39,14 @@ export default async function ProductPage({ params }: Params) {
   if (!isLang(lang)) notFound();
   const t = getDict(lang);
   const tp = t.product;
-  const p = getProduct(slug, lang);
+  const p = await getProduct(slug, lang);
   if (!p) notFound();
-  const cat = getCategory(p.category, lang)!;
+  const cat = await getCategory(p.category, lang);
+  if (!cat) notFound();
   const photos = productPhotos(p.slug);
-  const related = productsIn(p.category, lang)
+  const related = (await getProductsInCategory(p.category, lang))
     .filter((x) => x.slug !== p.slug)
-    .concat(getProducts(lang).filter((x) => x.featured && x.category !== p.category))
+    .concat((await getProducts(lang)).filter((x) => x.featured && x.category !== p.category))
     .slice(0, 4);
   const specs: [string, string][] = [
     [tp.catalogName, p.code],
