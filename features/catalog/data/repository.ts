@@ -10,4 +10,6 @@ export interface CatalogRepository {
   listProducts(lang: Lang): Promise<Product[]>;
   findCategory(slug: string, lang: Lang): Promise<Category | null>;
   findProduct(slug: string, lang: Lang): Promise<Product | null>;
+  /** When the catalog last changed, as "YYYY-MM-DD" (sitemap lastmod of the catalog, category and size pages). */
+  lastUpdated(): Promise<string>;
 }

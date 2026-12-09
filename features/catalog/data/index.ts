@@ -45,6 +45,14 @@ export async function getProduct(slug: string, lang: Lang): Promise<Product | nu
   return repo.findProduct(slug, lang);
 }
 
+/** When the catalog last changed ("YYYY-MM-DD"), for the sitemap. */
+export async function getCatalogUpdated(): Promise<string> {
+  "use cache";
+  cacheLife("max");
+  cacheTag(catalogTags.categories, catalogTags.products);
+  return repo.lastUpdated();
+}
+
 export async function getProductsInCategory(category: string, lang: Lang): Promise<Product[]> {
   return (await getProducts(lang)).filter((p) => p.category === category);
 }

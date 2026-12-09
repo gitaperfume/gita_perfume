@@ -25,6 +25,7 @@ const byPage: Record<string, DriveFolder[]> = {
   "mini-travel-sprays": [f.mini],
   "roll-on-bottles": [f.rollOn],
   "pre-order-bottles": [f.preOrder],
+  "20ml": [f.drat20],
   "30ml": [f.drat30, f.easy30],
   "50ml": [f.drat50, f.easy50],
 };

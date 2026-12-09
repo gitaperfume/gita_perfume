@@ -6,7 +6,7 @@ const en = {
   meta: {
     homeTitle: "Perfume Bottle Supplier Indonesia | Gita Perfume Bottle",
     description:
-      "Wholesale perfume bottles from Jakarta, Indonesia: glass spray bottles, roll-ons and caps in 30, 50 and 100 ml. No minimum order, custom logo printing, shipping across Indonesia.",
+      "Wholesale glass perfume bottles from Jakarta, Indonesia: spray bottles and roll-ons, 3 to 150 ml. No minimum order, custom logo printing.",
     keywords: [
       "perfume bottle supplier Indonesia",
       "wholesale perfume bottles",
@@ -23,17 +23,17 @@ const en = {
     tagline: "Perfume bottles & packaging, made to order",
     aboutTitle: "About Us, Perfume Bottle Supplier in Jakarta",
     aboutDesc: (name: string, year: string) =>
-      `The story of ${name}: a perfume bottle and packaging supplier in Jakarta, Indonesia, selling wholesale perfume bottles to fragrance brands since ${year}.`,
+      `${name}: a perfume bottle and packaging supplier in Jakarta, Indonesia, selling wholesale bottles to fragrance brands since ${year}.`,
     contactTitle: "Contact & Location in Jakarta Pusat",
     contactDesc: (name: string, phone: string, email: string) =>
-      `Contact ${name}, perfume bottle supplier in Jakarta Pusat, Indonesia, for wholesale quotes, samples and custom packaging. WhatsApp ${phone}, email ${email}.`,
-    catalogTitle: "Wholesale Perfume Bottles Catalog, 30, 50 & 100 ml",
+      `${name}, perfume bottle supplier in Jakarta Pusat. Quotes, samples and custom packaging: WhatsApp ${phone}, email ${email}.`,
+    catalogTitle: "Perfume Bottle Catalog: Spray, Roll-on, Mini",
     catalogDesc:
-      "Browse 200+ wholesale glass perfume bottles: screw-neck, easy-pump and crimp spray bottles, mini travel sprays, roll-ons, frosted bottles and the GP pre-order series. No minimum order on ready stock, custom logo printing.",
+      "200+ glass perfume bottles: screw, easy-pump and crimp sprays, minis, roll-ons, frosted and the GP pre-order series. No minimum order, custom logo printing.",
     categoryDesc: (blurb: string, preorder = false) =>
       preorder
-        ? `${blurb} Custom logo printing available. Gita Perfume Bottle, perfume bottle supplier in Jakarta, Indonesia.`
-        : `${blurb} Wholesale with no minimum order and custom logo printing from Gita Perfume Bottle, perfume bottle supplier in Jakarta, Indonesia.`,
+        ? `${blurb} Custom logo printing. Gita Perfume Bottle, Jakarta.`
+        : `${blurb} No minimum order, logo printing. Gita Perfume Bottle, Jakarta.`,
     sizeTitle: (n: string) => `${n} ml Perfume Bottles`,
     sizeIntro: (n: string, count: number) =>
       `${count} glass perfume bottle models in ${n} ml from our catalog, ready stock and pre-order. Ready stock from 1 pc, pre-order (PO) from 10,000 pcs, logo printing available.`,
@@ -67,9 +67,9 @@ const en = {
     stock: "Hello Gita, I'd like to check stock for a bottle model.",
   },
   home: {
-    eyebrow: "Perfume bottle supplier in Indonesia",
-    h1a: "Wholesale perfume bottles, ",
-    h1em: "from 1 pc",
+    eyebrow: "Glass perfume bottles, sprays and roll-ons",
+    h1a: "Perfume bottle supplier in Jakarta, ",
+    h1em: "wholesale and retail",
     lead: (name: string) =>
       `${name} is a perfume bottle supplier in Jakarta, Indonesia: glass spray bottles, roll-ons, caps and custom packaging for perfume brands, refill shops and resellers. No minimum order on ready stock, custom logo, shipping across Indonesia.`,
     browse: "Browse the catalog",
@@ -270,15 +270,16 @@ const en = {
     blurb: (tagline: string) =>
       `${tagline}. Perfume bottle supplier in Jakarta, serving perfume brands, refill shops and resellers across Indonesia.`,
     products: "Products",
+    sizes: "Sizes",
     company: "Company",
     contact: "Contact",
     shopee: "Shop on Shopee",
     rights: (name: string) => `${name}. All rights reserved.`,
   },
   guides: {
-    indexTitle: "Perfume Bottle Guides: Choosing, Sizes and Spray Types",
+    indexTitle: "Perfume Bottle Guides: Sizes and Spray Types",
     indexDesc:
-      "Practical guides for buying perfume bottles: how to choose a bottle, 30/50/100 ml sizes, screw vs easy-pump vs crimp sprayers, filling bottles and custom logo printing.",
+      "Guides to buying perfume bottles: choosing a bottle, 30/50/100 ml sizes, screw vs easy-pump vs crimp sprayers, filling and logo printing.",
     eyebrow: "Guides",
     h1: "Perfume bottle guides",
     lead: "Answers to the questions we hear most from perfume sellers and brands: which bottle to pick, which size, which sprayer, and how to fill and brand them.",
@@ -293,6 +294,7 @@ const en = {
     askBtn: "Ask on WhatsApp",
     wa: "Hello Gita, I'd like help choosing a perfume bottle.",
     moreH: "More guides",
+    relatedH: "Related guides",
     homeEyebrow: "Guides",
     homeH: "Tips for choosing perfume bottles",
     allGuides: "All guides",
@@ -306,7 +308,7 @@ const id: Dict = {
   meta: {
     homeTitle: "Supplier Botol Parfum Jakarta, Grosir & Satuan | Gita Perfume Bottle",
     description:
-      "Jual botol parfum grosir dan satuan di Jakarta Pusat. Botol spray parfum, roll-on dan tutup botol parfum kaca ukuran 30ml, 50ml, 100ml. Harga murah, tanpa minimal order, bisa custom logo.",
+      "Jual botol parfum grosir dan satuan di Jakarta Pusat: botol spray, roll-on dan botol kaca 3–150ml. Tanpa minimal order, bisa custom logo.",
     keywords: [
       "botol parfum",
       "supplier botol parfum",
@@ -328,16 +330,16 @@ const id: Dict = {
     aboutTitle: "Tentang Kami, Supplier Botol Parfum Jakarta Pusat",
     aboutDesc: (name: string, year: string) =>
       `${name} adalah supplier botol parfum di Jakarta Pusat sejak ${year}. Jual botol parfum grosir dan satuan, kirim ke seluruh Indonesia.`,
-    contactTitle: "Kontak & Lokasi Toko di Jakarta Pusat",
+    contactTitle: "Alamat Toko Botol Parfum Gita di Jakarta Pusat",
     contactDesc: (name: string, phone: string, email: string) =>
-      `Toko botol parfum ${name} di Jakarta Pusat. WhatsApp ${phone}, email ${email}. Info harga grosir, sampel dan botol parfum custom.`,
-    catalogTitle: "Katalog Botol Parfum Kaca 30ml, 50ml, 100ml",
+      `Toko botol parfum ${name} di Jakarta Pusat. WhatsApp ${phone}, email ${email}. Info harga grosir, sampel dan custom.`,
+    catalogTitle: "Katalog Botol Parfum Kaca: Spray, Roll-on, Mini",
     catalogDesc:
-      "Lebih dari 200 model botol parfum kaca: botol spray parfum drat, easy pump dan crimp, spray mini, roll-on, botol frosted dan seri pre-order GP. Harga grosir, ready stock tanpa minimal order, bisa cetak logo.",
+      "200+ model botol parfum kaca: spray drat, easy pump, crimp, mini, roll-on, frosted dan seri pre-order GP. Ready stock tanpa minimal order, bisa cetak logo.",
     categoryDesc: (blurb: string, preorder = false) =>
       preorder
         ? `${blurb} Bisa cetak logo. Gita Perfume Bottle, Jakarta Pusat.`
-        : `${blurb} Jual grosir dan satuan, tanpa minimal order, bisa cetak logo. Gita Perfume Bottle, Jakarta Pusat.`,
+        : `${blurb} Grosir & satuan, tanpa minimal order, cetak logo. Jakarta Pusat.`,
     sizeTitle: (n: string) => `Botol Parfum ${n}ml`,
     sizeIntro: (n: string, count: number) =>
       `${count} model botol parfum kaca ukuran ${n} ml dari katalog kami, ready stock dan pre-order. Ready stock mulai 1 pcs, pre-order (PO) minimal 10.000 pcs, bisa cetak logo.`,
@@ -503,7 +505,7 @@ const id: Dict = {
     ctaBtn: "Hubungi kami",
   },
   contact: {
-    h1: "Kontak",
+    h1: "Alamat dan kontak toko",
     lead: "Untuk info harga, sampel dan custom kemasan, hubungi kami lewat WhatsApp, email atau datang langsung.",
     fastest: "Respon tercepat",
     orderOnline: "Belanja online",
@@ -584,13 +586,14 @@ const id: Dict = {
   footer: {
     blurb: (tagline: string) => `${tagline} di Jakarta Pusat. Grosir dan satuan, kirim ke seluruh Indonesia.`,
     products: "Produk",
+    sizes: "Ukuran",
     company: "Info",
     contact: "Kontak",
     shopee: "Belanja di Shopee",
     rights: (name: string) => `${name}.`,
   },
   guides: {
-    indexTitle: "Panduan Botol Parfum: Cara Memilih, Ukuran dan Jenis Spray",
+    indexTitle: "Panduan Botol Parfum: Ukuran dan Jenis Spray",
     indexDesc:
       "Panduan membeli botol parfum: cara memilih botol, ukuran 30ml/50ml/100ml, beda spray drat, easy pump dan crimp, cara mengisi botol, dan cetak logo custom.",
     eyebrow: "Panduan",
@@ -607,6 +610,7 @@ const id: Dict = {
     askBtn: "Tanya via WhatsApp",
     wa: "Halo Gita, saya mau tanya soal pilihan botol parfum.",
     moreH: "Panduan lainnya",
+    relatedH: "Panduan terkait",
     homeEyebrow: "Panduan",
     homeH: "Tips memilih botol parfum",
     allGuides: "Semua panduan",

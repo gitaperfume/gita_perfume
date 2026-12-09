@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import CatalogView from "@/features/catalog/components/CatalogView";
+import RelatedGuides from "@/features/guides/components/RelatedGuides";
+import { getGuidesForCatalogPage } from "@/features/guides/data";
 import { getDict } from "@/lib/dictionaries";
 import { alternates, href, isLang, locales, type Lang } from "@/lib/i18n";
 import { getCategory, getCategorySlugs, getProductsInCategory, getProductsWithSize } from "@/features/catalog/data";
@@ -55,5 +57,10 @@ export default async function CategoryPage({ params }: Params) {
   if (!isLang(lang)) notFound();
   const page = await pageFor(category, lang);
   if (!page) notFound();
-  return <CatalogView lang={lang} title={page.title} intro={page.intro} items={page.items} active={category} />;
+  return (
+    <>
+      <CatalogView lang={lang} title={page.title} intro={page.intro} items={page.items} active={category} />
+      <RelatedGuides lang={lang} guides={await getGuidesForCatalogPage(`/catalog/${category}`)} />
+    </>
+  );
 }

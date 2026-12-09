@@ -34,9 +34,10 @@ export function productAlt(p: Product, lang: Lang) {
 
 /**
  * Size pages (/catalog/30ml ...): the sizes people search for most ("botol parfum 30ml").
- * They share the /catalog/<slug> route with the categories.
+ * They share the /catalog/<slug> route with the categories. Only sizes with enough models to fill a page
+ * (20 ml has 16; 10 ml has only 4, spread over mini sprays and roll-ons, so it has no page).
  */
-export const sizePages = ["30", "50", "100"].map((n) => ({ slug: `${n}ml`, size: `${n} ml`, n }));
+export const sizePages = ["20", "30", "50", "100"].map((n) => ({ slug: `${n}ml`, size: `${n} ml`, n }));
 export const getSizePage = (slug: string) => sizePages.find((s) => s.slug === slug);
 
 /**
