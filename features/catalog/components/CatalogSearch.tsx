@@ -41,12 +41,12 @@ export default function CatalogSearch({
       if (hit) n++;
     }
     setShown(words.length ? n : null);
-    const count = scope.querySelector<HTMLElement>(".result-count");
+    const count = scope.querySelector<HTMLElement>("[data-result-count]");
     if (count) count.textContent = (n === 1 ? countLabel.one : countLabel.many).replace("{n}", String(n));
   }
 
   return (
-    <div className="catalog-search" ref={ref}>
+    <div className="mb-[18px]" ref={ref}>
       <label className="sr-only" htmlFor="catalog-q">
         {label}
       </label>
@@ -58,9 +58,10 @@ export default function CatalogSearch({
         placeholder={placeholder}
         autoComplete="off"
         enterKeyHint="search"
+        className="h-12 w-full max-w-[560px] rounded-full border border-line bg-surface bg-[url('data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%2718%27%20height=%2718%27%20fill=%27none%27%20stroke=%27%238a6a3a%27%20stroke-width=%272%27%20stroke-linecap=%27round%27%3E%3Ccircle%20cx=%278%27%20cy=%278%27%20r=%276%27/%3E%3Cpath%20d=%27m13%2013%204%204%27/%3E%3C/svg%3E')] bg-position-[18px_center] bg-no-repeat pr-[18px] pl-[46px] text-[1rem] text-ink focus:border-transparent focus:outline-2 focus:outline-offset-1 focus:outline-gold-soft"
       />
       {shown === 0 && (
-        <p className="muted catalog-empty" role="status">
+        <p className="mt-3 mb-0 text-ink-muted" role="status">
           {noResults}
         </p>
       )}

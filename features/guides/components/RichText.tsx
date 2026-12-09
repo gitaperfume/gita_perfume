@@ -3,7 +3,8 @@ import { Fragment, type ReactNode } from "react";
 import { href, type Lang } from "@/lib/i18n";
 
 // Renders the small markup used in guide text (features/guides/data/seed.ts): **bold** and [text](/path).
-// Site paths get the page language added ("/catalog/30ml" -> "/id/catalog/30ml").
+// Site paths get the page language added ("/catalog/30ml" -> "/id/catalog/30ml"). Links are gold and underlined.
+const link = "text-gold underline underline-offset-3";
 const TOKEN = /\*\*(.+?)\*\*|\[([^\]]+)\]\(([^)]+)\)/g;
 
 export default function RichText({ text, lang }: { text: string; lang: Lang }) {
@@ -16,11 +17,11 @@ export default function RichText({ text, lang }: { text: string; lang: Lang }) {
       const to = m[3];
       out.push(
         to.startsWith("/") ? (
-          <Link key={m.index} href={href(lang, to)}>
+          <Link key={m.index} href={href(lang, to)} className={link}>
             {m[2]}
           </Link>
         ) : (
-          <a key={m.index} href={to} target="_blank" rel="noopener">
+          <a key={m.index} href={to} target="_blank" rel="noopener" className={link}>
             {m[2]}
           </a>
         ),

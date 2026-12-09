@@ -14,6 +14,8 @@ const nextConfig = {
   cacheComponents: true,
   partialPrefetching: false,
   trailingSlash: false,
+  // AVIF first (smaller files), WebP for browsers without AVIF support.
+  images: { formats: ["image/avif", "image/webp"] },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

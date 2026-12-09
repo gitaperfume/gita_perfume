@@ -3,7 +3,7 @@
 Bilingual (Indonesian / English) catalog site for a perfume bottle supplier in Jakarta.
 Prices, stock, orders and pre-orders go through WhatsApp.
 
-Next.js 16 (App Router, Cache Components) · React 19 · TypeScript · plain CSS · deployed on Vercel.
+Next.js 16 (App Router, Cache Components) · React 19 · TypeScript · Tailwind CSS v4 + shadcn/ui · deployed on Vercel.
 
 ## Requirements
 
@@ -33,7 +33,7 @@ CI runs typecheck, lint, format check, tests and build on every pull request.
 - `app/(store)/[lang]/` — public pages under `/id/...` and `/en/...` (the route group does not appear in URLs)
 - `features/<feature>/` — everything one feature owns: `components/`, `data/` (types, repository, seed, cached
   `index.ts`) and `lib.ts`. Features: `catalog`, `guides`, `enquiry` (WhatsApp quote flow), `company`
-- `components/` — shared UI: header, footer, breadcrumbs, JSON-LD
+- `components/` — shared UI: header, footer, breadcrumbs, FAQ, JSON-LD; `components/ui/` — shadcn/ui components
 - `lib/` — cross-cutting: i18n, dictionaries, site info, opening hours, fonts, media (photos)
 - `proxy.ts` — language redirect (skips `/admin` and `/api`)
 - `docs/adr/` — architecture decisions · `docs/plans/` — work plans · `docs/audit/` — audit reports
@@ -41,6 +41,29 @@ CI runs typecheck, lint, format check, tests and build on every pull request.
 
 Pages read data only through `@/features/<feature>/data`. Today the data lives in `seed.ts` files (read-only,
 edited in code); a database can replace it behind the same functions (ADR 0003).
+
+## Styling
+
+Tailwind CSS v4 classes in the JSX, plus a few shadcn/ui components (ADR 0007). `app/globals.css` holds only the
+theme, a little base styling and the photo effects.
+
+- **Theme tokens** (`@theme` in `app/globals.css`): colours `cream`, `surface`, `tint`, `ink`, `ink-muted`,
+  `line`, `gold`, `gold-soft`, `gold-light`, `dark`, `whatsapp`, `shopee` (`bg-cream`, `text-ink`,
+  `border-line`, …); fonts `font-serif` (Cormorant Garamond) and `font-sans` (Jost); `rounded-card`,
+  `max-w-site`, `px-gutter`, `shadow-card`. Breakpoints follow the old layout and are used as `max-*`:
+  `max-sm:` ≤640px, `max-md:` ≤860px, `max-lg:` ≤1024px, `max-nav:` ≤1100px (menu button instead of the full menu).
+- **shadcn variables** (`:root` in `app/globals.css`) use the same Gita colours, so new shadcn components match
+  the site instead of the shadcn defaults.
+- **Photo effects** are custom utilities: `photo-grade` (warm grade, on the `<img>`), `photo-wash` (cream wash,
+  on the frame), `product-shot` (product photo on a cream card) and `photo-bronze`.
+- **Repeated patterns** (container, section spacing, eyebrow, lead, chips, button looks) are class lists in
+  `lib/styles.ts`. Combine and override them with `cn()` from `lib/utils.ts` in Server Components. Client
+  Components use plain strings, so `cn()` is not shipped to the browser.
+
+Adding a shadcn component: `npx shadcn@latest add <name>` (settings in `components.json`). It lands in
+`components/ui/`; then restyle it with the tokens above, drop `"use client"` if it has no interaction, and check
+that it does not bring JavaScript the page does not need. The CLI may also edit `app/globals.css` and
+`package.json`: keep only what the component really needs.
 
 ## Rendering
 

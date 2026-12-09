@@ -5,7 +5,13 @@ import { waLink } from "@/lib/site";
 export default function WhatsAppFab({ lang }: { lang: Lang }) {
   const t = getDict(lang);
   return (
-    <a className="wa-fab" href={waLink(t.wa.default)} target="_blank" rel="noopener" aria-label={t.common.waFab}>
+    <a
+      className="fixed right-5 bottom-5 z-60 grid size-[58px] place-items-center rounded-full bg-whatsapp text-white shadow-[0_10px_24px_-8px_#0006] transition-transform duration-200 ease-[ease] hover:scale-106 max-sm:right-3.5 max-sm:bottom-3.5 max-sm:size-[52px]"
+      href={waLink(t.wa.default)}
+      target="_blank"
+      rel="noopener"
+      aria-label={t.common.waFab}
+    >
       <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
         <path
           fill="currentColor"
