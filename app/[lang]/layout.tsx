@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import { notFound } from "next/navigation";
 import "../globals.css";
 import Header from "@/components/Header";
@@ -79,6 +80,7 @@ export default async function RootLayout({ children, params }: Props) {
         <WhatsAppFab lang={lang} />
         <JsonLd data={orgLd} />
         <JsonLd data={webLd} />
+        <Analytics />
       </body>
     </html>
   );
