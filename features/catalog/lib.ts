@@ -17,8 +17,12 @@ export function kindOf(p: Product, lang: Lang) {
 /** Sizes written the way people search them: "30ml, 50ml, 100ml". */
 export const sizesShort = (p: Product) => p.sizes.map((s) => s.replace(" ", "")).join(", ");
 
-/** Search title for a product page, e.g. "ADG Doff, Botol Spray Parfum 30ml, 50ml, 100ml". */
-export const productTitle = (p: Product, lang: Lang) => `${p.name}, ${kindOf(p, lang)} ${sizesShort(p)}`;
+/**
+ * Products have no page of their own (client's request, 2026-11-30): the catalog, category and size pages are
+ * the pages Google indexes. A product's address is its card on its category page, e.g.
+ * "/catalog/screw-spray-bottles#adg-doff" (language-neutral, use with href()).
+ */
+export const productCardPath = (p: Pick<Product, "slug" | "category">) => `/catalog/${p.category}#${p.slug}`;
 
 /** Photo alt text, e.g. "ADG Doff, botol spray parfum kaca 30ml, 50ml, 100ml". */
 export function productAlt(p: Product, lang: Lang) {

@@ -1,12 +1,13 @@
 import Link from "next/link";
 import CatalogSearch from "@/features/catalog/components/CatalogSearch";
+import DrivePhotos from "@/features/catalog/components/DrivePhotos";
 import ProductCard from "@/features/catalog/components/ProductCard";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import JsonLd from "@/components/JsonLd";
 import { getDict } from "@/lib/dictionaries";
 import { href, type Lang } from "@/lib/i18n";
 import { getCategories, getSearchIndex, type Product } from "@/features/catalog/data";
-import { sizePages } from "@/features/catalog/lib";
+import { productCardPath, sizePages } from "@/features/catalog/lib";
 import { site } from "@/lib/site";
 
 type Props = { lang: Lang; title: string; intro: string; items: Product[]; active?: string };
@@ -66,6 +67,7 @@ export default async function CatalogView({ lang, title, intro, items, active }:
               </Link>
             ))}
           </nav>
+          <DrivePhotos lang={lang} page={active} />
           <p className="muted small result-count">{t.count(items.length)}</p>
           <h2 className="sr-only">{t.listH}</h2>
           <div className="product-grid">
@@ -90,7 +92,7 @@ export default async function CatalogView({ lang, title, intro, items, active }:
           itemListElement: items.map((p, i) => ({
             "@type": "ListItem",
             position: i + 1,
-            url: `${site.url}${href(lang, `/products/${p.slug}`)}`,
+            url: `${site.url}${href(lang, productCardPath(p))}`,
             name: p.name,
           })),
         }}

@@ -14,7 +14,7 @@ describe("href", () => {
   it("prefixes the language", () => {
     expect(href("id", "/")).toBe("/id");
     expect(href("en", "/catalog")).toBe("/en/catalog");
-    expect(href("id", "/products/adg-doff")).toBe("/id/products/adg-doff");
+    expect(href("id", "/catalog/30ml")).toBe("/id/catalog/30ml");
   });
 });
 

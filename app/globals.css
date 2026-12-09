@@ -565,6 +565,25 @@ a.lang-opt:hover {
 .card-body p:last-child {
   margin: 0;
 }
+.card-body .small + .small {
+  margin-top: -0.6em;
+}
+.card-cta {
+  margin-top: 12px;
+  font-weight: 600;
+  font-size: 0.88rem;
+  color: var(--gold);
+}
+.card-cta::after {
+  content: " \2192";
+}
+.product-card {
+  scroll-margin-top: 110px;
+}
+.product-card:target {
+  outline: 2px solid var(--gold-2);
+  outline-offset: 2px;
+}
 
 /* Steps */
 .steps {
@@ -732,6 +751,49 @@ a.lang-opt:hover {
 .result-count {
   margin: 18px 0;
 }
+.drive-box {
+  margin: 8px 0 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px 22px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 18px;
+}
+.drive-icon {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--tint);
+  color: var(--gold);
+  display: grid;
+  place-items: center;
+}
+.drive-text {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+.drive-text h2 {
+  font-size: 1.35rem;
+  margin: 0;
+}
+.drive-text p {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.drive-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+}
+.drive-links .btn-ghost {
+  border-color: var(--line);
+}
 .note-box {
   margin-top: 48px;
   background: var(--tint);
@@ -755,101 +817,6 @@ a.lang-opt:hover {
 .note-box .btn {
   grid-column: 2;
   grid-row: 1 / span 2;
-}
-
-/* Product detail */
-.pdp {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: clamp(28px, 5vw, 64px);
-  align-items: start;
-}
-.pdp-gallery {
-  position: sticky;
-  top: 96px;
-}
-.pdp-main {
-  background: linear-gradient(180deg, #f6efe3, #e8dcc8);
-  border-radius: var(--radius);
-  aspect-ratio: 1 / 1;
-  display: grid;
-  place-items: center;
-  padding: 14%;
-}
-.pdp-main svg {
-  width: 100%;
-  height: 100%;
-}
-.pdp-thumbs {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
-  margin-top: 10px;
-}
-.pdp-thumb {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  aspect-ratio: 1;
-  padding: 14%;
-}
-.pdp-thumb:first-child {
-  border-color: var(--ink);
-}
-.pdp-info h1 {
-  font-size: clamp(2rem, 4vw, 3rem);
-}
-.pdp-kind {
-  margin: -8px 0 14px;
-  color: var(--muted);
-  font-size: 1.02rem;
-}
-.option-group {
-  margin: 18px 0;
-}
-.option-label {
-  font-weight: 600;
-  font-size: 0.9rem;
-  margin: 0 0 8px;
-}
-.pills {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.pills li {
-  padding: 7px 14px;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  border-radius: 999px;
-  font-size: 0.9rem;
-}
-.spec-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin-top: 28px;
-  font-size: 0.95rem;
-}
-.spec-table caption {
-  text-align: left;
-  font: 600 1.4rem var(--serif);
-  margin-bottom: 8px;
-}
-.spec-table th,
-.spec-table td {
-  text-align: left;
-  padding: 12px 0;
-  border-bottom: 1px solid var(--line);
-  vertical-align: top;
-}
-.spec-table th {
-  font-weight: 500;
-  color: var(--muted);
-  width: 42%;
-  padding-right: 12px;
 }
 
 /* About */
@@ -1381,14 +1348,10 @@ header .guide-meta {
 /* Product shots: shown whole (no cropping) and multiplied onto the card, so a white studio
    background melts into the cream card instead of showing as a white box */
 .card-media.has-photo,
-.pdp-main.has-photo,
-.pdp-thumb.has-photo,
 .cat-photo {
   background: linear-gradient(180deg, #f6efe3, #ece2d2);
 }
 .card-media.has-photo img,
-.pdp-main.has-photo img,
-.pdp-thumb.has-photo img,
 .cat-photo img {
   object-fit: contain;
   mix-blend-mode: multiply;
@@ -1794,7 +1757,6 @@ header .guide-meta {
   }
   .hero-grid,
   .split,
-  .pdp,
   .contact-grid {
     grid-template-columns: 1fr;
   }
@@ -1802,9 +1764,6 @@ header .guide-meta {
   .hero-photo {
     max-width: 360px;
     order: -1;
-  }
-  .pdp-gallery {
-    position: static;
   }
   .quote-grid {
     grid-template-columns: 1fr;
@@ -1890,6 +1849,21 @@ header .guide-meta {
   }
   .note-box {
     grid-template-columns: 1fr;
+  }
+  .drive-box {
+    padding: 16px;
+    align-items: flex-start;
+  }
+  .drive-icon {
+    width: 38px;
+    height: 38px;
+  }
+  .drive-links {
+    justify-content: flex-start;
+    width: 100%;
+  }
+  .drive-links .btn:last-child {
+    flex: 1 1 100%;
   }
   .note-box .btn {
     grid-column: 1;

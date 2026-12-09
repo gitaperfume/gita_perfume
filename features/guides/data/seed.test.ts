@@ -5,9 +5,8 @@ import { memoryCatalog } from "@/features/catalog/data/memory";
 import { sizePages } from "@/features/catalog/lib";
 
 const categories = await memoryCatalog.listCategories("en");
-const products = await memoryCatalog.listProducts("en");
 
-// Every page path a guide may link to (without the /id or /en prefix).
+// Every page path a guide may link to (without the /id or /en prefix). Products have no page of their own.
 const sitePaths = new Set<string>([
   "/",
   "/catalog",
@@ -17,7 +16,6 @@ const sitePaths = new Set<string>([
   ...guides.map((g) => `/panduan/${g.slug}`),
   ...categories.map((c) => `/catalog/${c.slug}`),
   ...sizePages.map((s) => `/catalog/${s.slug}`),
-  ...products.map((p) => `/products/${p.slug}`),
 ]);
 
 /** All text of one language version of a guide, where [text](/path) links can appear. */
