@@ -35,6 +35,8 @@ export const site = {
   // The only place opening hours are written. Keep them the same as the Google Business Profile.
   hours: { from: "Mo", to: "Su", opens: "08:00", closes: "20:00" } as OpeningHours,
   founded: "2015", // PLACEHOLDER
+  // Shown to Google as a price hint. The site lists no prices, so only the currency is given.
+  priceRange: "Rp",
   shopee: {
     url: shopeeUrl,
     handle: "gifanbotolgrosir",
@@ -98,6 +100,7 @@ export function businessLd(lang: Lang, description: string, media: { image?: str
     ...(media.logo ? { logo: abs(media.logo) } : {}),
     email: site.email,
     telephone: site.phone,
+    priceRange: site.priceRange,
     foundingDate: site.founded,
     openingHours: openingHoursSpec(site.hours),
     hasMap: mapsLink,
