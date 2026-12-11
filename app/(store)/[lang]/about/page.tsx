@@ -79,7 +79,7 @@ export default async function AboutPage({ params }: Props) {
             <p className={eyebrow}>{a.storyEyebrow}</p>
             <h2>{a.storyH}</h2>
             <p>{a.story1(site.name, site.founded)}</p>
-            <p>{a.story2}</p>
+            <p>{a.story2(site.googleMaps.name)}</p>
           </div>
           {story ? (
             <div className="relative isolate aspect-[4/5] overflow-hidden rounded-card bg-tint">

@@ -99,6 +99,7 @@ export default async function ContactPage({ params }: Props) {
                 {site.address.city} {site.address.postalCode}, Indonesia
               </span>
               <span className="text-[0.9rem] text-ink-muted">{hoursText(lang)}</span>
+              <span className="text-[0.9rem] text-ink-muted">{c.mapsListed(site.googleMaps.name)}</span>
             </div>
             <div className="grid gap-2">
               <iframe

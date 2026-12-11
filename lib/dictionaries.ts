@@ -163,8 +163,8 @@ const en = {
     storyH: "From a small reseller to a one-stop bottle partner",
     story1: (name: string, year: string) =>
       `${name} began in ${year} supplying bottles to neighbourhood perfume refill shops. As our customers grew into brands, we grew with them, adding custom printing, premium caps and packaging so they could source everything from one trusted partner.`,
-    story2:
-      "Today we serve independent perfumers, home-fragrance labels, refill shops and marketplace sellers across Indonesia, from first sample to repeat production.",
+    story2: (mapsName: string) =>
+      `Today we serve independent perfumers, home-fragrance labels, refill shops and marketplace sellers across Indonesia, from first sample to repeat production. On Google Maps, our shop is listed as ${mapsName}.`,
     photoAlt: (name: string) => `Glass perfume bottles with gold, rose-gold and black caps in the ${name} showroom`,
     headerAlt: (name: string) => `Shelves of perfume bottles on display in the ${name} showroom, Jakarta Pusat`,
     valuesEyebrow: "What we stand for",
@@ -196,6 +196,7 @@ const en = {
     showroom: "Warehouse & showroom",
     mapTitle: (name: string, street: string, city: string) => `Map: ${name} showroom, ${street}, ${city}`,
     openMaps: "Open in Google Maps",
+    mapsListed: (mapsName: string) => `On Google Maps: ${mapsName}`,
     buildingAlt: (name: string, street: string, city: string) => `Front of the ${name} building, ${street}, ${city}`,
     buildingH: "Look for this building",
     buildingP: "White three-storey building with grey shutters on the ground floor.",
@@ -482,7 +483,8 @@ const id: Dict = {
     storyH: "Cerita singkat",
     story1: (name: string, year: string) =>
       `${name} mulai berjualan botol parfum pada tahun ${year}, awalnya untuk toko-toko refill parfum. Sekarang kami juga menyediakan cetak logo, tutup dan kemasan.`,
-    story2: "Pelanggan kami antara lain brand parfum lokal, toko refill dan seller marketplace di seluruh Indonesia.",
+    story2: (mapsName: string) =>
+      `Pelanggan kami antara lain brand parfum lokal, toko refill dan seller marketplace di seluruh Indonesia. Di Google Maps, toko kami terdaftar dengan nama ${mapsName}.`,
     photoAlt: (name: string) => `Botol parfum kaca dengan tutup gold, rose gold dan hitam di showroom ${name}`,
     headerAlt: (name: string) => `Rak botol parfum di showroom ${name}, Jakarta Pusat`,
     valuesEyebrow: "Layanan",
@@ -514,6 +516,7 @@ const id: Dict = {
     showroom: "Gudang & showroom",
     mapTitle: (name: string, street: string, city: string) => `Peta showroom ${name}, ${street}, ${city}`,
     openMaps: "Buka di Google Maps",
+    mapsListed: (mapsName: string) => `Di Google Maps: ${mapsName}`,
     buildingAlt: (name: string, street: string, city: string) => `Gedung ${name} tampak depan, ${street}, ${city}`,
     buildingH: "Lokasi gedung",
     buildingP: "Gedung putih 3 lantai dengan rolling door abu-abu di lantai bawah.",
