@@ -839,4 +839,204 @@ export const guides: Guide[] = [
       ],
     },
   },
+  {
+    slug: "istilah-botol-parfum",
+    published: "2026-12-12",
+    updated: "2026-12-12",
+    cover: "/images/showroom/02-sample-and-meeting-room.jpg",
+    coverPos: "50% 55%",
+    // Not the spray categories: each already lists three guides, and only three are shown there.
+    catalog: [
+      "/catalog/roll-on-bottles",
+      "/catalog/mini-travel-sprays",
+      "/catalog/frosted-gradient-bottles",
+      "/catalog/pre-order-bottles",
+    ],
+    id: {
+      title: "Istilah botol parfum: drat, crimp, doff, frosted dan lainnya",
+      seoTitle: "Istilah Botol Parfum: Drat, Crimp, Doff, Frosted",
+      description:
+        "Arti istilah botol parfum yang sering dipakai penjual: drat, ulir, easy pump, crimp, roll-on, doff, frosted, gradasi, ready stock dan PO.",
+      intro:
+        "Saat memesan botol parfum, penjual dan pembeli sering memakai istilah yang membingungkan kalau baru pertama kali: drat, crimp, doff, PO, dan lainnya. Berikut arti istilah yang paling sering dipakai, dikelompokkan dari jenis spray sampai cara order, supaya lebih mudah memilih botol di katalog dan bertanya lewat WhatsApp.",
+      coverAlt:
+        "Rak berisi ratusan contoh botol parfum kaca berbagai bentuk dan warna di ruang sampel Gita Perfume Bottle",
+      sections: [
+        {
+          h: "Istilah jenis spray dan leher botol",
+          p: [
+            "Istilah ini menjelaskan cara spray dipasang ke leher botol. Jenis leher menentukan botol bisa diisi ulang atau tidak.",
+          ],
+          list: [
+            "**Drat, ulir, putar (screw):** tiga nama untuk hal yang sama. Leher botol berulir dan spray dipasang dengan cara diputar, jadi bisa dibuka dan diisi lagi. Lihat [botol spray drat](/catalog/screw-spray-bottles).",
+            "**Easy pump, semi press:** spray ditekan ke leher botol sampai terkunci, tanpa alat. Rapat, tapi tidak dibuat untuk sering dibuka. Lihat [botol spray easy pump](/catalog/easy-pump-spray-bottles).",
+            "**Crimp, press, crimping:** spray dijepit ke leher botol dengan alat crimping, lewat ring logam di sekeliling leher. Paling rapat dan permanen, seperti parfum pabrikan. Lihat [botol spray crimp](/catalog/crimp-spray-bottles).",
+            "**Leher botol:** bagian atas botol tempat spray dipasang. Ukuran spray harus cocok dengan ukuran leher.",
+            "**Selang:** pipa kecil di bawah spray yang menyedot parfum dari dasar botol. Panjangnya harus pas sampai dasar supaya parfum terpakai sampai habis.",
+            '**Tutup (cap):** penutup di atas spray. Di nama model kadang disebut bentuknya, misalnya "round cap" atau cap bulat.',
+          ],
+          after: [
+            "Perbandingan lengkap ketiga jenis spray ada di [perbedaan botol spray drat, easy pump dan crimp](/panduan/perbedaan-botol-spray-drat-easy-pump-crimp).",
+          ],
+        },
+        {
+          h: "Istilah jenis botol",
+          list: [
+            "**Roll-on:** botol kecil dengan bola di ujungnya. Parfum dioleskan, bukan disemprot. Cocok untuk parfum minyak dan attar. Lihat [botol roll-on 3–15 ml](/catalog/roll-on-bottles).",
+            "**Attar:** parfum berbahan minyak, tanpa alkohol. Biasanya dijual dalam botol roll-on.",
+            "**Pen spray:** botol spray kecil berbentuk seperti pulpen, misalnya Pen Kaca 3, 5 dan 10 ml. Mudah dibawa di saku atau tas.",
+            "**Mini, travel spray:** botol spray ukuran kecil untuk dibawa bepergian. Di katalog kami ada seri FX 13–15 ml dan pen spray, di kategori [spray mini & travel](/catalog/mini-travel-sprays).",
+            "**Decant:** parfum yang dipindahkan dari botol besar ke botol kecil, supaya bisa dijual atau dicoba dalam jumlah sedikit.",
+            "**Tester:** botol kecil berisi contoh aroma untuk dicoba pembeli sebelum membeli ukuran penuh.",
+          ],
+        },
+        {
+          h: "Istilah warna dan finishing",
+          p: ["Istilah ini sering muncul di nama model, jadi membantu saat mencari botol di katalog."],
+          list: [
+            '**Bening, trans:** kaca transparan, isi parfum terlihat dari luar. "Trans" di nama model seperti CBlue Trans Black artinya kaca bening.',
+            "**Frosted:** kaca dibuat buram sehingga tidak tembus pandang penuh, dan terasa halus saat dipegang. Lihat [botol frosted & gradasi](/catalog/frosted-gradient-bottles).",
+            "**Doff:** permukaan yang tidak mengkilap (matte), kebalikan dari shiny. Contohnya model ADG Doff dan Casa Doff Silver.",
+            "**Shiny, mengkilap:** permukaan yang memantulkan cahaya, misalnya seri FX Shiny.",
+            "**Gradasi, gradient:** warna yang berubah pelan dari satu warna ke warna lain, atau dari pekat ke bening. Contohnya Givan Gradient dan Inocu Pentol Gradient.",
+            "**Full black:** model yang tampil serba hitam, misalnya Lacoste Full Black dan 1294 Full Black.",
+            "**Warna, mix color:** model yang tersedia dalam beberapa pilihan warna, misalnya Casa Warna dan Gissah Screw Mix Color.",
+            "**Marble:** motif seperti batu marmer, misalnya Casa Marble.",
+          ],
+        },
+        {
+          h: "Istilah order",
+          list: [
+            "**Ready stock:** barang sudah ada di gudang dan bisa langsung dikirim. Botol ready stock kami tidak ada minimal order, bisa dibeli mulai 1 pcs.",
+            "**PO (pre-order):** botol dibuat atau didatangkan setelah dipesan. Di katalog kami, botol PO seperti seri GP minimal order 10.000 pcs. Lihat [botol pre-order](/catalog/pre-order-bottles).",
+            "**MOQ (minimum order quantity):** jumlah pembelian paling sedikit untuk satu pesanan.",
+            "**Grosir dan satuan:** grosir berarti beli dalam jumlah banyak, satuan berarti beli per pcs. Botol ready stock bisa dibeli dengan dua cara ini.",
+            "**Custom logo, sablon, hot stamping, grafir:** cara mencetak logo brand di botol. Penjelasan dan langkah ordernya ada di [panduan botol parfum custom logo](/panduan/cara-custom-logo-botol-parfum).",
+          ],
+        },
+        {
+          h: "Istilah ukuran",
+          p: [
+            "Ukuran botol ditulis dalam ml (mililiter), yaitu isi parfum yang muat di dalamnya. Ukuran yang paling banyak dicari adalah [30 ml](/catalog/30ml), [50 ml](/catalog/50ml) dan [100 ml](/catalog/100ml). Satu model bisa tersedia dalam beberapa ukuran, dan ukurannya tertulis di setiap produk di katalog.",
+            "Bingung memilih ukuran? Baca [panduan ukuran botol parfum](/panduan/ukuran-botol-parfum).",
+          ],
+        },
+      ],
+      faq: [
+        {
+          q: "Apa bedanya botol drat dan botol ulir?",
+          a: "Tidak ada bedanya. Drat, ulir dan putar adalah nama lain untuk leher botol berulir, tempat spray dipasang dengan cara diputar.",
+        },
+        {
+          q: "Apa arti doff pada botol parfum?",
+          a: "Doff artinya permukaan yang tidak mengkilap (matte). Kebalikannya adalah shiny atau mengkilap.",
+        },
+        {
+          q: "Apa beda botol frosted dan doff?",
+          a: "Keduanya sama-sama tidak mengkilap. Frosted biasanya dipakai untuk kaca yang dibuat buram sehingga tidak tembus pandang penuh, sedangkan doff dipakai untuk permukaan matte secara umum, termasuk warna botol atau tutup.",
+        },
+        {
+          q: "Apa arti PO pada botol parfum?",
+          a: "PO artinya pre-order: botol dibuat atau didatangkan setelah dipesan. Botol PO di katalog kami minimal order 10.000 pcs, sedangkan botol ready stock bisa dibeli mulai 1 pcs.",
+        },
+        {
+          q: "Apa itu decant parfum?",
+          a: "Decant adalah parfum yang dipindahkan dari botol besar ke botol kecil, biasanya 2–15 ml, supaya bisa dijual atau dicoba dalam jumlah sedikit.",
+        },
+      ],
+    },
+    en: {
+      title: "Perfume bottle terms explained: screw neck, crimp, matte, frosted and more",
+      seoTitle: "Perfume Bottle Terms: Screw, Crimp, Frosted",
+      description:
+        "What perfume bottle terms mean: screw neck (drat), easy pump, crimp, roll-on, matte (doff), frosted, gradient, ready stock and pre-order.",
+      intro:
+        "When you order perfume bottles, sellers use terms that can be confusing the first time: screw neck, crimp, matte, PO and more. In Indonesia many of them also have local names, such as drat or doff. Here is what the most common terms mean, grouped from spray types to ordering, so it is easier to choose bottles from the catalog and ask us on WhatsApp.",
+      coverAlt:
+        "Shelves with hundreds of sample glass perfume bottles in many shapes and colours in the Gita Perfume Bottle sample room",
+      sections: [
+        {
+          h: "Spray and neck terms",
+          p: [
+            "These terms describe how the sprayer is fitted to the bottle neck. The neck type decides whether the bottle can be refilled.",
+          ],
+          list: [
+            "**Screw neck (drat, ulir, putar):** the neck has a thread and the sprayer screws on, so it can be opened and refilled. See [screw-neck spray bottles](/catalog/screw-spray-bottles).",
+            "**Easy pump (semi-press):** the sprayer is pushed onto the neck until it locks, with no tool. Tight, but not made to be opened often. See [easy-pump spray bottles](/catalog/easy-pump-spray-bottles).",
+            "**Crimp (press, crimping):** the sprayer is clamped on with a crimping tool, through a metal ring around the neck. The tightest, permanent seal, like factory perfume. See [crimp spray bottles](/catalog/crimp-spray-bottles).",
+            "**Neck:** the top of the bottle where the sprayer is fitted. The sprayer size must match the neck size.",
+            "**Dip tube (selang):** the thin tube under the sprayer that draws perfume from the bottom of the bottle. It should reach the bottom so the perfume can be used to the last drop.",
+            '**Cap:** the cover over the sprayer. Model names sometimes describe its shape, for example "round cap".',
+          ],
+          after: [
+            "For a full comparison of the three spray types, read [screw-neck, easy-pump and crimp spray bottles compared](/panduan/perbedaan-botol-spray-drat-easy-pump-crimp).",
+          ],
+        },
+        {
+          h: "Bottle types",
+          list: [
+            "**Roll-on:** a small bottle with a ball at the top. The perfume is rolled on, not sprayed. Suits oil perfumes and attars. See [roll-on bottles from 3 to 15 ml](/catalog/roll-on-bottles).",
+            "**Attar:** an oil-based perfume without alcohol, usually sold in roll-on bottles.",
+            "**Pen spray:** a small spray bottle shaped like a pen, such as the Pen Kaca in 3, 5 and 10 ml. Easy to carry in a pocket or bag.",
+            "**Mini or travel spray:** a small spray bottle to take on the go. Our catalog has the FX series in 13–15 ml and pen sprays, under [mini & travel sprays](/catalog/mini-travel-sprays).",
+            "**Decant:** perfume moved from a large bottle into a small one, so it can be sold or tried in a small amount.",
+            "**Tester:** a small bottle with a sample of the scent for buyers to try before buying the full size.",
+          ],
+        },
+        {
+          h: "Colour and finish terms",
+          p: ["These terms often appear in model names, so they help when searching the catalog."],
+          list: [
+            '**Clear (bening, trans):** transparent glass, so the perfume shows through. "Trans" in a model name such as CBlue Trans Black means clear glass.',
+            "**Frosted:** glass made cloudy so it is not fully see-through, and smooth to the touch. See [frosted & gradient bottles](/catalog/frosted-gradient-bottles).",
+            "**Matte (doff):** a surface without shine, the opposite of shiny. Examples are the ADG Doff and Casa Doff Silver models.",
+            "**Shiny (mengkilap):** a surface that reflects light, such as the FX Shiny series.",
+            "**Gradient (gradasi):** colour that fades from one colour into another, or from deep colour to clear. Examples are Givan Gradient and Inocu Pentol Gradient.",
+            "**Full black:** a model that is black all over, such as Lacoste Full Black and 1294 Full Black.",
+            "**Warna, mix color:** a model that comes in several colours, such as Casa Warna and Gissah Screw Mix Color.",
+            "**Marble:** a pattern like marble stone, such as Casa Marble.",
+          ],
+        },
+        {
+          h: "Ordering terms",
+          list: [
+            "**Ready stock:** the bottles are in the warehouse and can ship straight away. Our ready-stock bottles have no minimum order, from 1 pc.",
+            "**PO (pre-order):** the bottles are made or brought in after you order. In our catalog, PO bottles such as the GP series have a minimum order of 10,000 pcs. See [pre-order bottles](/catalog/pre-order-bottles).",
+            "**MOQ (minimum order quantity):** the smallest quantity you can buy in one order.",
+            "**Wholesale and retail (grosir and satuan):** wholesale means buying in bulk, retail means buying per piece. Ready-stock bottles can be bought either way.",
+            "**Custom logo, screen printing, hot stamping, engraving:** ways to put a brand logo on the bottle. See the options and how to order in our [custom logo perfume bottle guide](/panduan/cara-custom-logo-botol-parfum).",
+          ],
+        },
+        {
+          h: "Size terms",
+          p: [
+            "Bottle sizes are given in ml (millilitres), the amount of perfume the bottle holds. The most searched sizes are [30 ml](/catalog/30ml), [50 ml](/catalog/50ml) and [100 ml](/catalog/100ml). One model can come in several sizes, and the sizes are listed on every product in the catalog.",
+            "Not sure which size to choose? Read our [perfume bottle size guide](/panduan/ukuran-botol-parfum).",
+          ],
+        },
+      ],
+      faq: [
+        {
+          q: "Is a drat bottle the same as a screw-neck bottle?",
+          a: "Yes. Drat, ulir and putar are Indonesian names for a threaded neck, where the sprayer is screwed on.",
+        },
+        {
+          q: "What does doff mean on a perfume bottle?",
+          a: "Doff means matte: a surface without shine. The opposite is shiny (mengkilap).",
+        },
+        {
+          q: "What is the difference between frosted and matte bottles?",
+          a: "Neither is shiny. Frosted usually means glass made cloudy so it is not fully see-through, while matte (doff) is used for any surface without shine, including the colour of the bottle or the cap.",
+        },
+        {
+          q: "What does PO mean for perfume bottles?",
+          a: "PO means pre-order: the bottles are made or brought in after you order. PO bottles in our catalog have a minimum order of 10,000 pcs, while ready-stock bottles can be bought from 1 pc.",
+        },
+        {
+          q: "What is a perfume decant?",
+          a: "A decant is perfume moved from a large bottle into a small one, usually 2–15 ml, so it can be sold or tried in a small amount.",
+        },
+      ],
+    },
+  },
 ];
