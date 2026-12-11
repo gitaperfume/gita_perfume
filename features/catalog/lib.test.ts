@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { getDict } from "@/lib/dictionaries";
 import { memoryCatalog } from "./data/memory";
 import { buildSearchIndex, getSizePage, productCardPath, sizePages } from "./lib";
 
@@ -34,6 +35,14 @@ describe("helpers", () => {
   // A size page with only a handful of bottles is a thin page for Google: keep it out of sizePages instead.
   it.each(sizePages.map((s) => [s.slug, s.size] as const))("size page %s has at least 10 models", (_slug, size) => {
     expect(id.filter((p) => p.sizes.includes(size)).length).toBeGreaterThanOrEqual(10);
+  });
+
+  // Every size page opens with its own text, so the size pages are not near-copies of one another.
+  it.each(["id", "en"] as const)("every size page has its own intro text (%s)", (lang) => {
+    const use = getDict(lang).meta.sizeUse;
+    const texts = sizePages.map((s) => use[s.n]);
+    texts.forEach((t) => expect(t?.length).toBeGreaterThan(60));
+    expect(new Set(texts).size).toBe(sizePages.length);
   });
 
   it("points a product at its card on its category page", async () => {

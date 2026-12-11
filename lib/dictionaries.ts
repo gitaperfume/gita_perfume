@@ -35,8 +35,17 @@ const en = {
         ? `${blurb} Custom logo printing. Gita Perfume Bottle, Jakarta.`
         : `${blurb} No minimum order, logo printing. Gita Perfume Bottle, Jakarta.`,
     sizeTitle: (n: string) => `${n} ml Perfume Bottles`,
+    // What each size is for, first in the size page intro. One sentence or two per size, each different, so the
+    // size pages do not read as copies of one another. Spray counts follow the size guide (about 0.1 ml a spray).
+    sizeUse: {
+      "20": "A 20 ml bottle sits between the mini sprays and 30 ml. It holds about 200 sprays, a good size for trial bottles, gift sets or perfume sold at a lower price.",
+      "30": "30 ml is the size most used for selling perfume, especially refills and local brands. It holds about 300 sprays, enough for one to two months, and keeps the price low for the buyer.",
+      "50": "50 ml suits buyers who already like the scent and want a bigger bottle, and it is a popular size for gifts and bundles. It holds about 500 sprays.",
+      "100":
+        "100 ml is usually for scents that already sell well. It holds about 1,000 sprays and costs the buyer less per ml, but the bottle is heavier, so shipping costs more.",
+    } as Record<string, string>,
     sizeIntro: (n: string, count: number) =>
-      `${count} glass perfume bottle models in ${n} ml from our catalog, ready stock and pre-order. Ready stock from 1 pc, pre-order (PO) from 10,000 pcs, logo printing available.`,
+      `Our catalog has ${count} glass bottle models in ${n} ml: ready stock from 1 pc, pre-order (PO) from 10,000 pcs, logo printing available.`,
     sizeDesc: (n: string, count: number) =>
       `Wholesale ${n} ml perfume bottles: ${count} glass spray bottle models, no minimum order on ready stock, custom logo printing. Gita Perfume Bottle, Jakarta, Indonesia.`,
   },
@@ -249,6 +258,7 @@ const en = {
     count: (n: number) => (n === 1 ? "{n} product" : "{n} products").replace("{n}", String(n)),
     listH: "Products",
     sizesAria: "Popular sizes",
+    sizeTypes: "Bottle types in this size:",
     searchLabel: "Search the catalog",
     searchPh: "Search by name, size or type, e.g. 30 ml, roll on, GP28",
     noResults: "No bottles match your search. Try another word, or ask us on WhatsApp.",
@@ -342,8 +352,15 @@ const id: Dict = {
         ? `${blurb} Bisa cetak logo. Gita Perfume Bottle, Jakarta Pusat.`
         : `${blurb} Grosir & satuan, tanpa minimal order, cetak logo. Jakarta Pusat.`,
     sizeTitle: (n: string) => `Botol Parfum ${n}ml`,
+    sizeUse: {
+      "20": "Botol 20 ml ukurannya di antara spray mini dan 30 ml. Muat sekitar 200 kali semprot, pas untuk botol coba-coba, paket hadiah, atau parfum yang dijual dengan harga lebih ringan.",
+      "30": "Ukuran 30 ml paling banyak dipakai untuk jualan parfum, terutama parfum refill dan brand lokal. Muat sekitar 300 kali semprot, cukup untuk satu sampai dua bulan, dan harganya ringan untuk pembeli.",
+      "50": "Botol 50 ml cocok untuk pembeli yang sudah suka dengan aromanya dan ingin ukuran lebih besar, juga sering dipilih untuk hadiah dan paket bundling. Muat sekitar 500 kali semprot.",
+      "100":
+        "Botol 100 ml biasanya untuk aroma yang sudah laris. Muat sekitar 1.000 kali semprot dan harga per ml-nya lebih hemat untuk pembeli, tetapi botolnya lebih berat sehingga ongkos kirimnya lebih besar.",
+    } as Record<string, string>,
     sizeIntro: (n: string, count: number) =>
-      `${count} model botol parfum kaca ukuran ${n} ml dari katalog kami, ready stock dan pre-order. Ready stock mulai 1 pcs, pre-order (PO) minimal 10.000 pcs, bisa cetak logo.`,
+      `Di katalog kami ada ${count} model botol kaca ${n} ml: ready stock mulai 1 pcs, pre-order (PO) minimal 10.000 pcs, bisa cetak logo.`,
     sizeDesc: (n: string, count: number) =>
       `Jual botol parfum ${n}ml: ${count} model botol spray parfum kaca. Harga grosir, ready stock tanpa minimal order, bisa custom logo. Gita Perfume Bottle, Jakarta Pusat.`,
   },
@@ -569,6 +586,7 @@ const id: Dict = {
     count: (n: number) => `${n} produk`,
     listH: "Daftar produk",
     sizesAria: "Ukuran populer",
+    sizeTypes: "Jenis botol di ukuran ini:",
     searchLabel: "Cari di katalog",
     searchPh: "Cari nama, ukuran atau jenis, misal 30 ml, roll on, GP28",
     noResults: "Botol tidak ditemukan. Coba kata lain atau tanya kami di WhatsApp.",

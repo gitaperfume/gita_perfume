@@ -32,8 +32,8 @@ export const site = {
     postalCode: "10140",
     country: "ID",
   },
-  // PLACEHOLDER: confirm with the client. The only place opening hours are written.
-  hours: { from: "Mo", to: "Sa", opens: "08:00", closes: "17:00" } as OpeningHours,
+  // The only place opening hours are written. Keep them the same as the Google Business Profile.
+  hours: { from: "Mo", to: "Su", opens: "08:00", closes: "20:00" } as OpeningHours,
   founded: "2015", // PLACEHOLDER
   shopee: {
     url: shopeeUrl,

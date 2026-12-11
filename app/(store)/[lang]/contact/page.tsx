@@ -7,8 +7,9 @@ import ShopeeIcon from "@/components/ShopeeIcon";
 import WaForm from "@/features/enquiry/components/WaForm";
 import { buildingPhoto } from "@/lib/media";
 import { getDict } from "@/lib/dictionaries";
-import { alternates, href, isLang } from "@/lib/i18n";
+import { href, isLang } from "@/lib/i18n";
 import { getCategories } from "@/features/catalog/data";
+import { pageMeta } from "@/lib/page-meta";
 import { hoursText, site, waLink, mapsEmbed, mapsLink } from "@/lib/site";
 import Faq from "@/components/Faq";
 import { Button } from "@/components/ui/button";
@@ -31,13 +32,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang } = await params;
   if (!isLang(lang)) return {};
   const t = getDict(lang).meta;
-  const description = t.contactDesc(site.name, site.phone, site.email);
-  return {
+  const photo = buildingPhoto();
+  return pageMeta({
+    lang,
+    path: "/contact",
     title: t.contactTitle,
-    description,
-    alternates: alternates(lang, "/contact"),
-    openGraph: { url: href(lang, "/contact"), title: t.contactTitle, description },
-  };
+    description: t.contactDesc(site.name, site.phone, site.email),
+    image: photo
+      ? { url: photo, alt: getDict(lang).contact.buildingAlt(site.name, site.address.street, site.address.city) }
+      : undefined,
+  });
 }
 
 export default async function ContactPage({ params }: Props) {

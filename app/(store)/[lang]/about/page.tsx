@@ -8,7 +8,8 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import Showroom from "@/features/company/components/Showroom";
 import Warehouse from "@/features/company/components/Warehouse";
 import { getDict } from "@/lib/dictionaries";
-import { alternates, href, isLang } from "@/lib/i18n";
+import { href, isLang } from "@/lib/i18n";
+import { pageMeta } from "@/lib/page-meta";
 import { site } from "@/lib/site";
 import { Button } from "@/components/ui/button";
 import CtaBand from "@/components/CtaBand";
@@ -22,13 +23,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang } = await params;
   if (!isLang(lang)) return {};
   const t = getDict(lang).meta;
-  const description = t.aboutDesc(site.name, site.founded);
-  return {
+  const photo = aboutPhoto();
+  return pageMeta({
+    lang,
+    path: "/about",
     title: t.aboutTitle,
-    description,
-    alternates: alternates(lang, "/about"),
-    openGraph: { url: href(lang, "/about"), title: t.aboutTitle, description },
-  };
+    description: t.aboutDesc(site.name, site.founded),
+    image: photo ? { url: photo, alt: getDict(lang).about.photoAlt(site.name) } : undefined,
+  });
 }
 
 export default async function AboutPage({ params }: Props) {
