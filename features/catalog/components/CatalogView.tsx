@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import Link from "next/link";
 import CatalogSearch from "@/features/catalog/components/CatalogSearch";
 import DrivePhotos from "@/features/catalog/components/DrivePhotos";
@@ -6,8 +7,8 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import JsonLd from "@/components/JsonLd";
 import { getDict } from "@/lib/dictionaries";
 import { href, type Lang } from "@/lib/i18n";
-import { getCategories, getSearchIndex, type Product } from "@/features/catalog/data";
-import { productCardPath, sizePages } from "@/features/catalog/lib";
+import { getCategories, getSearchIndex, type Category, type Product } from "@/features/catalog/data";
+import { getSizePage, productCardPath, sizePages } from "@/features/catalog/lib";
 import { site } from "@/lib/site";
 import NoteBox from "@/components/NoteBox";
 import { chip, chipActive, chips, container, lead, pageHero, productGrid, section, sectionTight } from "@/lib/styles";
@@ -15,12 +16,21 @@ import { cn } from "@/lib/utils";
 
 type Props = { lang: Lang; title: string; intro: string; items: Product[]; active?: string };
 
+/** Categories that have products in `items`, in catalog order, with how many each. */
+function typesIn(items: Product[], categories: Category[]) {
+  const count = new Map<string, number>();
+  for (const p of items) count.set(p.category, (count.get(p.category) ?? 0) + 1);
+  return categories.filter((c) => count.has(c.slug)).map((c) => ({ ...c, count: count.get(c.slug)! }));
+}
+
 export default async function CatalogView({ lang, title, intro, items, active }: Props) {
   const d = getDict(lang);
   const t = d.catalog;
   const [categories, searchIndex] = await Promise.all([getCategories(lang), getSearchIndex()]);
   const crumbs = [{ href: href(lang, "/catalog"), label: d.common.catalog }];
   if (active) crumbs.push({ href: href(lang, `/catalog/${active}`), label: title });
+  // Size pages list the bottle types found in that size, each linking to its category page.
+  const sizeTypes = active && getSizePage(active) ? typesIn(items, categories) : [];
   return (
     <>
       <section className={pageHero}>
@@ -28,6 +38,20 @@ export default async function CatalogView({ lang, title, intro, items, active }:
           <Breadcrumbs lang={lang} items={crumbs} />
           <h1>{title}</h1>
           <p className={lead}>{intro}</p>
+          {sizeTypes.length > 0 && (
+            <p className="mt-3 text-[0.95rem] text-ink-muted">
+              {t.sizeTypes}{" "}
+              {sizeTypes.map((c, i) => (
+                <Fragment key={c.slug}>
+                  {i > 0 && " · "}
+                  <Link href={href(lang, `/catalog/${c.slug}`)} className="text-ink underline">
+                    {c.name}
+                  </Link>{" "}
+                  ({c.count})
+                </Fragment>
+              ))}
+            </p>
+          )}
         </div>
       </section>
       <section className={cn(section, sectionTight)}>

@@ -8,8 +8,9 @@ import Footer from "@/components/Footer";
 import WhatsAppFab from "@/features/enquiry/components/WhatsAppFab";
 import JsonLd from "@/components/JsonLd";
 import { getDict } from "@/lib/dictionaries";
-import { alternates, isLang, locales, ogLocale, type Lang } from "@/lib/i18n";
+import { isLang, locales, type Lang } from "@/lib/i18n";
 import { heroPhoto, logoFile } from "@/lib/media";
+import { pageMeta } from "@/lib/page-meta";
 import { businessId, businessLd, site } from "@/lib/site";
 
 type Props = { children: React.ReactNode; params: Promise<{ lang: string }> };
@@ -22,23 +23,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang } = await params;
   if (!isLang(lang)) return {};
   const t = getDict(lang).meta;
+  // The home page's tags; every other page replaces them with its own pageMeta().
   return {
     metadataBase: new URL(site.url),
+    ...pageMeta({ lang, path: "/", title: t.homeTitle, description: t.description }),
     title: { default: t.homeTitle, template: `%s | ${site.name}` },
-    description: t.description,
     applicationName: site.name,
     keywords: t.keywords,
-    alternates: alternates(lang, "/"),
-    openGraph: {
-      type: "website",
-      siteName: site.name,
-      locale: ogLocale[lang],
-      alternateLocale: locales.filter((l) => l !== lang).map((l) => ogLocale[l]),
-      url: `/${lang}`,
-      title: t.homeTitle,
-      description: t.description,
-    },
-    twitter: { card: "summary_large_image", title: t.homeTitle, description: t.description },
     robots: site.allowIndexing ? { index: true, follow: true } : { index: false, follow: false },
   };
 }

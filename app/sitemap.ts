@@ -12,8 +12,8 @@ import { site } from "@/lib/site";
  */
 const pageUpdated = {
   home: "2026-12-10",
-  about: "2026-12-09",
-  contact: "2026-12-10",
+  about: "2026-12-12",
+  contact: "2026-12-12",
 };
 
 /** The later of two or more "YYYY-MM-DD" dates. */

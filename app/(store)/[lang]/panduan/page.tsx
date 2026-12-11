@@ -5,7 +5,8 @@ import GuideCard from "@/features/guides/components/GuideCard";
 import JsonLd from "@/components/JsonLd";
 import { getDict } from "@/lib/dictionaries";
 import { getGuidesByDate } from "@/features/guides/data";
-import { alternates, href, isLang } from "@/lib/i18n";
+import { href, isLang } from "@/lib/i18n";
+import { pageMeta } from "@/lib/page-meta";
 import { site, waLink } from "@/lib/site";
 import NoteBox from "@/components/NoteBox";
 import { container, eyebrow, guideGrid, lead, pageHero, section, sectionTight } from "@/lib/styles";
@@ -17,12 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang } = await params;
   if (!isLang(lang)) return {};
   const t = getDict(lang).guides;
-  return {
-    title: t.indexTitle,
-    description: t.indexDesc,
-    alternates: alternates(lang, "/panduan"),
-    openGraph: { url: href(lang, "/panduan"), title: t.indexTitle, description: t.indexDesc },
-  };
+  return pageMeta({ lang, path: "/panduan", title: t.indexTitle, description: t.indexDesc });
 }
 
 export default async function GuidesPage({ params }: Props) {

@@ -4,7 +4,9 @@ import CatalogView from "@/features/catalog/components/CatalogView";
 import RelatedGuides from "@/features/guides/components/RelatedGuides";
 import { getGuidesForCatalogPage } from "@/features/guides/data";
 import { getDict } from "@/lib/dictionaries";
-import { alternates, href, isLang, locales, type Lang } from "@/lib/i18n";
+import { isLang, locales, type Lang } from "@/lib/i18n";
+import { categoryPhoto } from "@/lib/media";
+import { pageMeta } from "@/lib/page-meta";
 import { getCategory, getCategorySlugs, getProductsInCategory, getProductsWithSize } from "@/features/catalog/data";
 import { getSizePage, sizePages } from "@/features/catalog/lib";
 
@@ -24,7 +26,7 @@ async function pageFor(slug: string, lang: Lang) {
     const items = await getProductsWithSize(size.size, lang);
     return {
       title: m.sizeTitle(size.n),
-      intro: m.sizeIntro(size.n, items.length),
+      intro: `${m.sizeUse[size.n] ?? ""} ${m.sizeIntro(size.n, items.length)}`.trim(),
       description: m.sizeDesc(size.n, items.length),
       items,
     };
@@ -44,12 +46,15 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (!isLang(lang)) return {};
   const page = await pageFor(category, lang);
   if (!page) return {};
-  return {
+  // Category pages share their category photo; size pages fall back to the home photo.
+  const photo = categoryPhoto(category);
+  return pageMeta({
+    lang,
+    path: `/catalog/${category}`,
     title: page.title,
     description: page.description,
-    alternates: alternates(lang, `/catalog/${category}`),
-    openGraph: { url: href(lang, `/catalog/${category}`), title: page.title, description: page.description },
-  };
+    image: photo ? { url: photo, alt: page.title } : undefined,
+  });
 }
 
 export default async function CategoryPage({ params }: Params) {

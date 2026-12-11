@@ -11,6 +11,13 @@ describe("hoursLabel", () => {
   it("writes English days and colon times", () => {
     expect(hoursLabel(h, "en")).toBe("Mon–Sat, 08:00–17:00 WIB");
   });
+
+  it("writes Monday to Sunday as every day", () => {
+    const daily: OpeningHours = { from: "Mo", to: "Su", opens: "08:00", closes: "20:00" };
+    expect(hoursLabel(daily, "id")).toBe("Setiap hari, 08.00–20.00 WIB");
+    expect(hoursLabel(daily, "en")).toBe("Daily, 08:00–20:00 WIB");
+    expect(openingHoursSpec(daily)).toBe("Mo-Su 08:00-20:00");
+  });
 });
 
 describe("openingHoursSpec", () => {

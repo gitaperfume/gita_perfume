@@ -11,10 +11,16 @@ const DAY: Record<Lang, Record<DayCode, string>> = {
   en: { Mo: "Mon", Tu: "Tue", We: "Wed", Th: "Thu", Fr: "Fri", Sa: "Sat", Su: "Sun" },
 };
 
-/** "Senin–Sabtu, 08.00–17.00 WIB" / "Mon–Sat, 08:00–17:00 WIB" (Indonesian writes times with a dot). */
+const EVERY_DAY: Record<Lang, string> = { id: "Setiap hari", en: "Daily" };
+
+/**
+ * "Senin–Sabtu, 08.00–17.00 WIB" / "Mon–Sat, 08:00–17:00 WIB" (Indonesian writes times with a dot).
+ * Monday to Sunday reads "Setiap hari" / "Daily".
+ */
 export function hoursLabel(h: OpeningHours, lang: Lang): string {
   const time = (t: string) => (lang === "id" ? t.replace(":", ".") : t);
-  return `${DAY[lang][h.from]}–${DAY[lang][h.to]}, ${time(h.opens)}–${time(h.closes)} WIB`;
+  const days = h.from === "Mo" && h.to === "Su" ? EVERY_DAY[lang] : `${DAY[lang][h.from]}–${DAY[lang][h.to]}`;
+  return `${days}, ${time(h.opens)}–${time(h.closes)} WIB`;
 }
 
 /** schema.org openingHours text: "Mo-Sa 08:00-17:00". */
