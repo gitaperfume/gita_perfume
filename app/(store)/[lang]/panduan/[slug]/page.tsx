@@ -9,8 +9,9 @@ import RichText from "@/features/guides/components/RichText";
 import { getDict } from "@/lib/dictionaries";
 import { getGuide, getGuides } from "@/features/guides/data";
 import { anchor, formatDate, plain, readingMinutes } from "@/features/guides/lib";
-import { alternates, href, isLang, locales, type Lang } from "@/lib/i18n";
+import { href, isLang, locales, type Lang } from "@/lib/i18n";
 import { logoFile } from "@/lib/media";
+import { pageMeta } from "@/lib/page-meta";
 import { getCategory } from "@/features/catalog/data";
 import { getSizePage } from "@/features/catalog/lib";
 import { businessId, site, waLink } from "@/lib/site";
@@ -52,20 +53,14 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const g = await getGuide(slug);
   if (!g) return {};
   const t = g[lang];
-  return {
+  return pageMeta({
+    lang,
+    path: `/panduan/${g.slug}`,
     title: t.seoTitle,
     description: t.description,
-    alternates: alternates(lang, `/panduan/${g.slug}`),
-    openGraph: {
-      type: "article",
-      url: href(lang, `/panduan/${g.slug}`),
-      title: t.seoTitle,
-      description: t.description,
-      images: [{ url: g.cover, alt: t.coverAlt }],
-      publishedTime: g.published,
-      modifiedTime: g.updated,
-    },
-  };
+    image: { url: g.cover, alt: t.coverAlt },
+    article: { published: g.published, updated: g.updated },
+  });
 }
 
 /** Label for a catalog link: category name, or "30 ml perfume bottles" for size pages. */

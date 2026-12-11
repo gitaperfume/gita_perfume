@@ -4,6 +4,8 @@ import { href, type Lang } from "./i18n";
 
 // Central business info. Everything marked PLACEHOLDER must be confirmed by the client.
 const shopeeUrl = "https://shopee.co.id/gifanbotolgrosir";
+// Stable link to the Google Business Profile (cid = the place id of the share link maps.app.goo.gl/XmP2Etc3jmF9wZyq6).
+const googleMapsUrl = "https://maps.google.com/?cid=9839572336848811611";
 
 export const site = {
   name: "Gita Perfume Bottle",
@@ -30,16 +32,26 @@ export const site = {
     postalCode: "10140",
     country: "ID",
   },
-  // PLACEHOLDER: confirm with the client. The only place opening hours are written.
-  hours: { from: "Mo", to: "Sa", opens: "08:00", closes: "17:00" } as OpeningHours,
+  // The only place opening hours are written. Keep them the same as the Google Business Profile.
+  hours: { from: "Mo", to: "Su", opens: "08:00", closes: "20:00" } as OpeningHours,
   founded: "2015", // PLACEHOLDER
   shopee: {
     url: shopeeUrl,
     handle: "gifanbotolgrosir",
   },
+  // The shop's Google Business Profile. Its name differs from site.name; keep it as is (the reviews and the local
+  // ranking belong to it). The website names it as an alternate name so Google links the two.
+  googleMaps: {
+    name: "Gita Parfume Jakarta",
+    url: googleMapsUrl,
+    embed:
+      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.7354150978995!2d106.8010317!3d-6.166175900000001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f7d6e75c1b41%3A0x888d2ee877a2365b!2sGita%20Parfume%20Jakarta!5e0!3m2!1sid!2sid!4v1797022325681!5m2!1sid!2sid",
+    geo: { latitude: -6.1661759, longitude: 106.8010317 },
+  },
   // Official profiles, used for JSON-LD sameAs. Add Instagram / TikTok here once the client shares them.
   socials: {
     shopee: shopeeUrl,
+    googleMaps: googleMapsUrl,
   } as Record<string, string>,
 };
 
@@ -55,10 +67,9 @@ export function navFor(lang: Lang) {
   ];
 }
 
-/** Google Maps search link for the showroom address (no API key needed). */
-export const mapsQuery = `${site.address.street}, ${site.address.city} ${site.address.postalCode}, Indonesia`;
-export const mapsLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapsQuery)}`;
-export const mapsEmbed = `https://www.google.com/maps?q=${encodeURIComponent(mapsQuery)}&output=embed`;
+/** The shop on Google Maps (its Business Profile, with reviews), as a link and as an embeddable map. */
+export const mapsLink = site.googleMaps.url;
+export const mapsEmbed = site.googleMaps.embed;
 
 /** WhatsApp chat link with a pre-filled message (defaults to a general enquiry in Indonesian). */
 export function waLink(text?: string) {
@@ -80,6 +91,7 @@ export function businessLd(lang: Lang, description: string, media: { image?: str
     "@type": "Store",
     "@id": businessId,
     name: site.name,
+    alternateName: site.googleMaps.name,
     url: `${site.url}/${lang}`,
     description,
     ...(media.image ? { image: abs(media.image) } : {}),
@@ -89,6 +101,7 @@ export function businessLd(lang: Lang, description: string, media: { image?: str
     foundingDate: site.founded,
     openingHours: openingHoursSpec(site.hours),
     hasMap: mapsLink,
+    geo: { "@type": "GeoCoordinates", ...site.googleMaps.geo },
     areaServed: { "@type": "Country", name: "Indonesia" },
     knowsAbout: ["botol parfum", "botol spray parfum", "botol parfum kaca", "tutup botol parfum", "perfume bottles"],
     address: {
